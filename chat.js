@@ -23,8 +23,7 @@
   let history = load();
 
   const css = `
-#sn-chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:13px 18px;background:#38BDF8;color:#0A1020;font:600 14px 'DM Sans',Arial,sans-serif;box-shadow:0 10px 30px #0008;cursor:pointer}
-#sn-chat-btn:hover{transform:translateY(-2px)}#sn-chat-btn svg{width:20px;height:20px}
+#sn-chat-btn{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#7DD3FC 0,#38BDF8 45%,#0284C7 100%);color:#fff;box-shadow:0 10px 28px #0284c766,0 0 0 4px #38bdf826;cursor:pointer;transition:transform .2s,box-shadow .2s}#sn-chat-btn:hover{transform:scale(1.07);box-shadow:0 14px 34px #0284c788,0 0 0 6px #38bdf833}#sn-chat-btn svg{width:32px;height:32px}#sn-chat-btn .dot{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#22C55E;border:2.5px solid #0A1020}#sn-chat-btn .lbl{position:absolute;right:74px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;background:#fff;color:#0A1020;font:600 13px 'DM Sans',Arial,sans-serif;padding:8px 13px;border-radius:999px;box-shadow:0 6px 20px #0005;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#sn-chat-btn:hover .lbl,#sn-chat-btn.hint .lbl{opacity:1;transform:translateY(-50%)}#sn-chat-btn::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #38BDF8;animation:snpulse 2.4s ease-out 3}@keyframes snpulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}#sn-chat .av{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#7DD3FC 0,#38BDF8 45%,#0284C7 100%);color:#fff}#sn-chat .av svg{width:20px;height:20px}
 #sn-chat{position:fixed;right:20px;bottom:20px;z-index:61;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 40px));display:none;flex-direction:column;background:#0F172A;color:#F8FAFC;border:1px solid #2A3E5E;border-radius:16px;box-shadow:0 20px 60px #000a;overflow:hidden;font:14px/1.55 'DM Sans',Arial,sans-serif}
 #sn-chat.open{display:flex}
 #sn-chat header{position:static;display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;background:#172554;border-bottom:1px solid #2A3E5E}
@@ -42,7 +41,7 @@
 #sn-chat form button{border:0;border-radius:10px;background:#38BDF8;color:#0A1020;font:600 13px inherit;padding:0 14px;cursor:pointer}
 #sn-chat form button:disabled{opacity:.5;cursor:wait}
 #sn-chat .note{margin:0;padding:0 12px 9px;font-size:10.5px;color:#8DA2BF}#sn-chat .note a{color:#AFC1D9;text-decoration:underline}
-@media(max-width:600px){#sn-chat{right:12px;bottom:12px;height:calc(100vh - 24px)}#sn-chat-btn{right:14px;bottom:14px;padding:12px 15px}#sn-chat-btn span{display:none}}`;
+@media(max-width:600px){#sn-chat{right:12px;bottom:12px;height:calc(100vh - 24px)}#sn-chat-btn{right:16px;bottom:16px;width:56px;height:56px}#sn-chat-btn .lbl{display:none}}`;
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // Text with **bold** and bare URLs: only sofortnetz.de links become clickable (plan links as a small button),
@@ -69,15 +68,19 @@
   function build(api) {
     const style = el('style'); style.textContent = css; document.head.appendChild(style);
     const btn = el('button'); btn.id = 'sn-chat-btn'; btn.type = 'button';
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
-    btn.appendChild(el('span', null, T.open));
+    const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12.5" width="4" height="6" rx="1.6" fill="currentColor" stroke="none"/><rect x="17.5" y="12.5" width="4" height="6" rx="1.6" fill="currentColor" stroke="none"/><path d="M19.5 18.5v.5a3 3 0 0 1-3 3H13"/><circle cx="12" cy="22" r="1.3" fill="currentColor" stroke="none"/><path d="M9.2 10.8h5.6M9.2 13.4h3.6" stroke-width="1.6"/></svg>';
+    btn.innerHTML = ICON + '<span class="dot" aria-hidden="true"></span>';
+    btn.appendChild(el('span', 'lbl', T.open));
+    // Show the label once, briefly, so visitors know what the round button is.
+    setTimeout(() => { btn.classList.add('hint'); setTimeout(() => btn.classList.remove('hint'), 4000); }, 2500);
     btn.setAttribute('aria-label', T.open);
     const box = el('section'); box.id = 'sn-chat'; box.setAttribute('aria-label', T.title); box.setAttribute('role', 'dialog');
     const head = el('header');
+    const av = el('span', 'av'); av.innerHTML = ICON;
     const info = el('div'); info.append(el('b', null, T.title), el('small', null, T.ai));
     const reset = el('button', null, T.reset); reset.type = 'button';
     const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', T.close);
-    head.append(info, reset, x);
+    head.append(av, info, reset, x);
     const log = el('div', 'log'); log.setAttribute('aria-live', 'polite');
     const form = el('form');
     const ta = el('textarea'); ta.placeholder = T.ph; ta.maxLength = 1500; ta.rows = 1; ta.setAttribute('aria-label', T.ph);
@@ -90,7 +93,7 @@
 
     const add = (role, text, cls) => { const m = el('div', 'm ' + (role === 'user' ? 'u' : 'a') + (cls ? ' ' + cls : '')); rich(m, text); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; };
     const render = () => { log.replaceChildren(); add('assistant', T.hello); for (const h of history) add(h.role, h.content); };
-    const open = () => { box.classList.add('open'); btn.style.display = 'none'; render(); setTimeout(() => ta.focus(), 50); };
+    const open = () => { box.classList.add('open'); btn.style.display = 'none'; btn.classList.remove('hint'); render(); setTimeout(() => ta.focus(), 50); };
     const close = () => { box.classList.remove('open'); btn.style.display = ''; };
     btn.addEventListener('click', open);
     x.addEventListener('click', close);
