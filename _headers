@@ -4,6 +4,43 @@
   X-Content-Type-Options: nosniff
   Cache-Control: public, max-age=0, must-revalidate
 
+# Caching. Pages (HTML) always revalidate, so new articles and fixes show at once.
+# Scripts and styles: 10 minutes, then the browser checks for a newer version (cheap 304 if unchanged).
+/app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+/checkout.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+/chat.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+/order.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+/api-config.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+/style.css
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+/theme-dark.css
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+/legacy-style.css
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+# Images, audio and the icon rarely change: 7 days. Give a changed image a new file name.
+/images/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+/audio/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
 # Repository files that are not part of the site.
 /README.md
   X-Robots-Tag: noindex
