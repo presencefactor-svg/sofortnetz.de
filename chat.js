@@ -34,7 +34,7 @@
 #sn-chat .m{max-width:86%;padding:9px 12px;border-radius:13px;white-space:pre-wrap;word-wrap:break-word}
 #sn-chat .m.a{background:#1E293B;align-self:flex-start;border-bottom-left-radius:4px}
 #sn-chat .m.u{background:#38BDF8;color:#0A1020;align-self:flex-end;border-bottom-right-radius:4px}
-#sn-chat .m a{color:#7DD3FC;text-decoration:underline;word-break:break-all}
+#sn-chat .m a{color:#7DD3FC;text-decoration:underline;word-break:break-all}#sn-chat .m a.plan-link{display:inline-block;margin:3px 0;padding:3px 10px;border-radius:999px;background:#38BDF8;color:#0A1020;text-decoration:none;font-weight:600;font-size:12.5px;word-break:normal}#sn-chat .m b{color:#fff}#sn-chat .m.u b{color:inherit}
 #sn-chat .m.w{opacity:.7;font-style:italic}
 #sn-chat form{display:flex;gap:8px;padding:10px;border-top:1px solid #2A3E5E}
 #sn-chat textarea{flex:1;resize:none;height:42px;max-height:110px;border:1px solid #2A3E5E;border-radius:10px;background:#0A1020;color:#F8FAFC;padding:10px 12px;font:inherit;outline:0}
@@ -45,19 +45,25 @@
 @media(max-width:600px){#sn-chat{right:12px;bottom:12px;height:calc(100vh - 24px)}#sn-chat-btn{right:14px;bottom:14px;padding:12px 15px}#sn-chat-btn span{display:none}}`;
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  // Text with bare URLs: only sofortnetz.de links become clickable, everything else stays plain text.
+  // Text with **bold** and bare URLs: only sofortnetz.de links become clickable (plan links as a small button),
+  // everything else stays plain text. Built with DOM nodes only, never innerHTML.
+  const linkLabel = (url) => /[?&]plan=/.test(url) ? (en ? 'View plan ↗' : 'Tarif ansehen ↗') : url.replace('https://sofortnetz.de', 'sofortnetz.de') + ' ↗';
+  const inline = (node, text) => {
+    const parts = text.split(/\*\*(.+?)\*\*/g);
+    parts.forEach((part, i) => { if (i % 2) node.appendChild(el('b', null, part)); else if (part) node.append(part); });
+  };
   const rich = (node, text) => {
     const re = /https:\/\/sofortnetz\.de\/[^\s)<>"']*/g;
     let last = 0, m;
     while ((m = re.exec(text))) {
-      let url = m[0].replace(/[.,;:!?]+$/, '');
-      node.append(text.slice(last, m.index));
-      const a = el('a', null, url.replace('https://sofortnetz.de', 'sofortnetz.de'));
+      const url = m[0].replace(/[.,;:!?]+$/, '');
+      inline(node, text.slice(last, m.index));
+      const a = el('a', /[?&]plan=/.test(url) ? 'plan-link' : null, linkLabel(url));
       a.href = url;
       node.append(a);
       last = m.index + url.length;
     }
-    node.append(text.slice(last));
+    inline(node, text.slice(last));
   };
 
   function build(api) {
