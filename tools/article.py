@@ -97,7 +97,8 @@ def list_on_index(meta, h1):
     if existing:
         s = s[:existing.start()] + card + s[existing.end():]
     else:
-        first = s.index('<a href="/blog/')
+        # The first article card; the nav also links to /blog/, so match the card layout, not just the href.
+        first = re.search(r'<a href="/blog/[^"]+">\n      <div>', s).start()
         s = s[:first] + card + s[first:]
     path.write_text(s, encoding="utf-8")
 
