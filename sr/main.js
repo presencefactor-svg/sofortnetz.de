@@ -53,8 +53,8 @@ if(deviceInput) {
 }
 
 // GOOGLE SHEET & PRICING
-const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1PVucI5G4wWM4EcoSm0P_H7NBnZQ0Wgks/gviz/tq?tqx=out:csv"; 
-const GOOGLE_SHEET_URL_GLOBAL = "https://docs.google.com/spreadsheets/d/1BcTMcXHP5Sj5_d5RjA2DaS6x2UUjTkDv/gviz/tq?tqx=out:csv";
+const GOOGLE_SHEET_URL = "https://sofortnetz-api-staging.interartmarketing.workers.dev/api/catalog?country=DE"; 
+const GOOGLE_SHEET_URL_GLOBAL = "https://sofortnetz-api-staging.interartmarketing.workers.dev/api/catalog?country=!GL";
 
 function createPlanCard(plan) {
     // Use the exact price provided (no currency conversion)
@@ -85,30 +85,11 @@ function createPlanCard(plan) {
 }
 
 async function fetchAndRender(url, containerId, loadingId) {
-    try {
-        const res = await fetch(url);
-        if(!res.ok) throw new Error("Fetch failed");
-        const txt = await res.text();
-        
-        Papa.parse(txt, {
-            header: true,
-            complete: (results) => {
-                 const plans = results.data.map(row => ({
-                    gb: row['GB'] || row['gb'],
-                    days: row['Days'] || row['days'],
-                    description: row['Description'] || row['description'],
-                    price: row['Price (EUR)'] || row['Price'] || row['price'],
-                    highlight: (row['Highlight?'] === 'TRUE' || row['Highlight'] === 'TRUE'),
-                    stripe_link: row['Stripe Link'] || row['stripe_link']
-                })).filter(p => p.gb);
-
-                const grid = document.getElementById(containerId);
-                grid.innerHTML = '';
-                plans.forEach(p => grid.appendChild(createPlanCard(p)));
-                document.getElementById(loadingId).classList.add('hidden');
-            }
-        });
-    } catch(e) { console.error(e); }
+ const grid=document.getElementById(containerId),loading=document.getElementById(loadingId);if(!grid)return;
+ try{const r=await fetch(url);if(!r.ok)throw Error('Catalogue unavailable');const x=await r.json();grid.innerHTML='';
+ const clean=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ x.plans.filter(p=>p.purchasable).sort((a,b)=>a.eur-b.eur).slice(0,8).forEach(p=>grid.appendChild(createPlanCard({gb:p.data,days:p.days,description:clean(p.name),price:p.eur,highlight:p.slug==='DE_20_30',stripe_link:'/tarife/?land='+encodeURIComponent(url.includes('country=DE')?'DE':'!GL')})));
+ }catch{grid.innerHTML='<a href="/tarife/">eSIM Tarife / Plans →</a>';}if(loading)loading.classList.add('hidden');
 }
 
 async function init() {

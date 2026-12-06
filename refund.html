@@ -1,98 +1,11 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SofortNetz.de | Rückerstattungsrichtlinie</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Use Inter font family -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a; /* Deep blue background */
-            color: #f8fafc; /* Light default text color */
-            overflow-x: hidden; 
-        }
-        /* Custom gradient for buttons */
-        .btn-primary {
-            background-image: linear-gradient(to right, #3b82f6, #1d4ed8);
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            background-image: linear-gradient(to right, #1d4ed8, #3b82f6);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-        }
-        /* Marquee Styling */
-        .marquee {
-            white-space: nowrap;
-            overflow: hidden;
-            box-sizing: border-box;
-            width: 100%;
-        }
-        .marquee span {
-            display: inline-block;
-            padding-left: 100%;
-            animation: marquee 30s linear infinite;
-        }
-        @keyframes marquee {
-            0%   { transform: translate(0, 0); }
-            100% { transform: translate(-100%, 0); }
-        }
-        /* Typography for text pages */
-        .prose h1, .prose h2, .prose h3 { color: #fff; margin-top: 1.5em; margin-bottom: 0.5em; font-weight: 700; }
-        .prose h1 { font-size: 1.5rem; }
-        @media (min-width: 768px) { .prose h1 { font-size: 2.25rem; } }
-        .prose h2 { font-size: 1.25rem; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; }
-        @media (min-width: 768px) { .prose h2 { font-size: 1.5rem; } }
-        .prose p { margin-bottom: 1em; line-height: 1.7; color: #cbd5e1; }
-        .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1em; color: #cbd5e1; }
-        .prose a { color: #3b82f6; text-decoration: underline; }
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SofortNetz.de | Rückerstattungsrichtlinie</title><meta name="description" content="SofortNetz.de | Rückerstattungsrichtlinie"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:type" content="website"><meta property="og:title" content="SofortNetz.de | Rückerstattungsrichtlinie"><meta property="og:description" content="SofortNetz.de | Rückerstattungsrichtlinie"><meta property="og:url" content="https://sofortnetz.de/refund"><meta property="og:image" content="https://sofortnetz.de/images/blog-hero.png"><link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261115-global-v3"><script src="/app.js?v=20261115-global-v3" defer></script><link rel="canonical" href="https://sofortnetz.de/refund"><meta property="og:url" content="https://sofortnetz.de/refund"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"></head><body><a class="skip" href="#main">Zum Inhalt</a><div class="announcement">Einfach verbunden. <span>Digitale eSIM · Kein Abo · Installationslink per E-Mail</span></div><header><div class="nav wrap"><a class="logo" href="/" aria-label="SofortNetz Startseite"><i class="brandmark">↗</i>sofort<span>netz</span><sup>®</sup></a><nav aria-label="Hauptnavigation"><a href="/esim/deutschland/">Deutschland</a><a href="/tarife/">Reiseziele</a><a href="/so-funktionierts/">So funktioniert’s</a><a href="/blog/">Ratgeber</a></nav><div class="nav-end"><a class="button small dark" href="/tarife/">eSIM finden <span>↗</span></a><button id="menu" class="menu" aria-label="Menü öffnen" aria-expanded="false">☰</button></div></div></header><main id="main"><section class="content-mast"><div class="wrap"><p class="eyebrow">TRANSPARENT & VERLÄSSLICH</p><p>Alle wichtigen Informationen auf einen Blick.</p></div></section><div class="wrap legal-content">
         
-        .footer-link {
-            font-size: 0.75rem; 
-            color: #94a3b8;
-            transition: color 0.2s;
-        }
-        .footer-link:hover {
-            color: #3b82f6; 
-        }
-    </style>
-</head>
-<body class="flex flex-col min-h-screen">
-
-    <!-- Header Section -->
-    <header class="bg-[#1e293b] shadow-lg">
-        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-            <!-- Title (Link back to Home) -->
-            <a href="index.html" class="text-3xl font-bold flex-shrink-0 hover:opacity-90 transition">
-                <span class="text-blue-400">Sofort</span>Netz<span class="text-blue-400">.de</span>
-            </a>
-            
-            <!-- Marquee -->
-            <div class="hidden md:block flex-grow ml-8 h-8">
-                <div class="marquee py-1 px-4 text-blue-300 text-sm font-semibold">
-                    <span class="tracking-wider">
-                        ⭐ SOFORT AKTIVIERT &ndash; KEIN VERTRAG &ndash; NIEDRIGSTER PREIS GARANTIERT &ndash; 5G BEREIT &ndash; MOBILE INTERNET FÜR ALLE REGIONEN &ndash; WELTWEITE ABDECKUNG
-                    </span>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Area -->
-    <main class="flex-grow max-w-4xl mx-auto py-16 px-4 sm:px-6 lg:px-8 w-full">
-        
-        <!-- Page Title -->
-        <!-- Reduced mobile font size to text-xl to prevent overflow -->
-        <h1 class="text-xl md:text-4xl font-bold text-white mb-8 border-l-4 border-blue-500 pl-4 break-words break-all hyphens-auto">
+        <h1>
             Rückerstattungsrichtlinie
         </h1>
 
-        <!-- Content Wrapper -->
-        <div class="bg-slate-800/50 p-4 md:p-8 rounded-xl border border-slate-700 shadow-xl prose max-w-none">
+        
+        <div>
             
             <p><strong>Factory Direct LTD</strong> ist bestrebt, sicherzustellen, dass Sie mit unseren eSIM-Diensten zufrieden sind. Aufgrund der digitalen Natur unserer Produkte gelten jedoch spezifische Bedingungen für Rückerstattungen.</p>
 
@@ -122,50 +35,4 @@
 
             <p><strong>Factory Direct LTD</strong><br>124 City Road, London, England, UK</p>
 
-        </div>
-
-    </main>
-
-    <!-- Footer Section -->
-    <footer class="py-8 bg-black/50 text-white text-center mt-auto">
-        
-        <!-- Added Logo -->
-        <div class="mb-6">
-            <h2 class="text-3xl font-bold">
-                <span class="text-blue-400">Sofort</span>Netz<span class="text-blue-400">.de</span>
-            </h2>
-        </div>
-
-        <p class="text-sm mb-2">© 2025 SofortNetz.de | Mobiles Internet in Deutschland.</p>
-        <p class="text-xs text-slate-400 mb-4">Powered by eSIM Technology (Mobile Internet, Kein Vertrag).</p>
-
-        <!-- Payment Methods Image -->
-        <div class="flex justify-center mb-6 mt-4">
-            <img src="images/payments.png" alt="Sichere Zahlungsmethoden: Visa, Mastercard, PayPal, Apple Pay, Google Pay" class="h-12 sm:h-16 w-auto opacity-100" onerror="this.style.display='none'">
-        </div>
-
-        <!-- Links -->
-        <div class="mt-4 flex flex-col md:flex-row justify-center items-center space-y-2 md:space-y-0 md:space-x-4">
-            <a href="datenschutz.html" class="footer-link uppercase tracking-wider">DATENSCHUTZRICHTLINIE</a>
-            <span class="footer-link hidden md:inline">–</span>
-            <a href="refund.html" class="footer-link uppercase tracking-wider">RÜCKERSTATTUNGSRICHTLINIE</a>
-            <span class="footer-link hidden md:inline">–</span>
-            <a href="#" class="footer-link uppercase tracking-wider">LIVE-SUPPORT</a>
-        </div>
-    </footer>
-
-    <!-- Audio Element -->
-    <audio id="bg-audio" src="audio/sofortnetz1.mp3" preload="auto" loop></audio>
-
-    <script>
-        // Audio Logic
-        document.addEventListener('click', function() {
-            const audio = document.getElementById('bg-audio');
-            if (audio) {
-                audio.play().catch(e => console.error("Audio play failed:", e));
-            }
-        }, { once: true });
-    </script>
-
-</body>
-</html>
+        </div></div></main><footer><div class="wrap footer-grid"><div><a class="logo" href="/"><i class="brandmark">↗</i>sofort<span>netz</span></a><p>Dein Ziel. Dein Tempo. Dein Netz.<br>Mobiles Internet, das mit dir mitgeht.</p><a class="text-link" href="mailto:support@sofortnetz.de">support@sofortnetz.de</a></div><div><b>Entdecken</b><a href="/esim/deutschland/">eSIM Deutschland</a><a href="/esim/europa/">eSIM Europa</a><a href="/tarife/">Alle Reiseziele</a><a href="/blog/">Ratgeber</a></div><div><b>Gut zu wissen</b><a href="/kompatibilitaet/">Gerät prüfen</a><a href="/so-funktionierts/">Installation</a><a href="/faq/">Häufige Fragen</a><a href="/datenschutz">Datenschutz</a><a href="/refund">Rückerstattung</a></div></div><div class="wrap footer-bottom"><span>© 2026 SofortNetz · Factory Direct LTD</span><div><a href="/datenschutz">Datenschutz</a><a href="/refund">Rückerstattung</a></div></div></footer></body></html>
