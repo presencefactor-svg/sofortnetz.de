@@ -1,3 +1,5 @@
+/* Cookie consent and the Google tag live in /consent.js, one file for all pages. */
+(function(){if(window.__snConsentLoader)return;window.__snConsentLoader=true;var s=document.createElement('script');s.src='/consent.js?v=20261207';s.async=true;document.head.appendChild(s);})();
 // DEVICE LIST & SEARCH LOGIC RESTORED HERE
 const compatibleDevices = [
     "iPhone 16", "iPhone 16 Pro", "iPhone 15", "iPhone 14", "iPhone 13", "iPhone 12", "iPhone 11", "iPhone XS", "iPhone XR", "iPhone SE (2020)",
