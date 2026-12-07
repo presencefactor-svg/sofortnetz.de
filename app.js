@@ -32,7 +32,7 @@ for(const el of document.querySelectorAll('.filters select'))el.addEventListener
       const small=document.createElement('small');small.textContent='einmalig';price.append(small);button.disabled=false;
     }).catch(()=>{price.textContent='Preis derzeit nicht verfügbar';}));
   });
-  const regions={'europa':'EU-42','tuerkei':'TR','usa':'US','schweiz':'CH','bosnien-herzegowina':'BA','spanien':'ES'};
+  const regions={'europa':'EU-42','tuerkei':'TR','usa':'US','schweiz':'CH','bosnien-herzegowina':'BA','spanien':'ES','serbien':'RS','japan':'JP','australien':'AU'};
   document.querySelectorAll('.destination').forEach(card=>{
     const country=regions[card.getAttribute('href').split('/').filter(Boolean).pop()];
     if(!country)return;
