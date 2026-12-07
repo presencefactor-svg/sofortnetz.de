@@ -12,15 +12,27 @@ preview adresu `<grana>.sofortnetz.pages.dev`.
 Vraćanje na raniju verziju: Cloudflare → Workers & Pages → sofortnetz → Deployments →
 željena verzija → „Rollback to this deployment".
 
-## Novi članak
+## Blog (Ratgeber)
 
-1. Napiši `articles/<slug>.md` (opis polja je na vrhu `tools/article.py`).
-2. `python3 tools/article.py articles/<slug>.md` napravi `blog/<slug>.html`, doda karticu na
-   `blog/index.html` i URL u `sitemap.xml`.
-3. Commit i push na `main`.
+Izvori članaka su u `articles/`: `<slug>.md` (Markdown) ili `<slug>.html` (gotov HTML tijela), oba sa
+zaglavljem između `---` linija. Opis svih polja je na vrhu `tools/article.py`.
 
-Zaglavlje i footer članaka su u `tools/templates/article.html`; nakon izmjene tamo
-`python3 tools/article.py --all` osvježi sve generisane članke.
+Novi članak:
+
+1. Napiši `articles/<slug>.md`.
+2. Naslovna slika (nije obavezna): `images/blog/<cover>.jpg` 1200×675 i `<cover>-640.jpg` 640×360.
+   Bez slike članak dobije `images/blog/placeholder.jpg`.
+3. `python3 tools/article.py` – uvijek gradi sve: članke, naslovnu bloga (`blog/index.html`, dalje
+   `blog/seite/<n>/`), RSS (`blog/feed.xml`, `blog/feed-en.xml`), blog unose u `sitemap.xml` i widget
+   „Neu im Ratgeber" na naslovnoj sajta (između oznaka `blog-widget` u `index.html`).
+4. Commit i push na `main`.
+
+Jezičke verzije istog članka imaju isto polje `story`; dijele jednu karticu na naslovnoj bloga i
+međusobno su povezane (hreflang). Članak s `draft: true` nema tekst: stranica dobije `noindex` i
+kratku obavijest i ne pojavljuje se na naslovnoj, u RSS-u ni u sitemapu.
+
+Zaglavlje i footer blog stranica su u `tools/templates/page.html`, izgled u `blog.css`. Nakon izmjene
+`blog.css` povećaj `CSS_VERSION` u `tools/article.py` i pokreni skriptu.
 
 ## Šta nije u ovom repozitoriju
 

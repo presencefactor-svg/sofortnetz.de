@@ -30,6 +30,9 @@
 /legacy-style.css
   ! Cache-Control
   Cache-Control: public, max-age=600, must-revalidate
+/blog.css
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
 # Images, audio and the icon rarely change: 7 days. Give a changed image a new file name.
 /images/*
   ! Cache-Control
