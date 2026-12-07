@@ -1,1 +1,1 @@
-Izvori članaka u Markdownu. `python3 tools/article.py articles/<slug>.md` pravi `blog/<slug>.html`.
+Izvori članaka (Markdown ili HTML sa zaglavljem). `python3 tools/article.py` gradi cijeli blog; vidi README u korijenu.

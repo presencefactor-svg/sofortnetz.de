@@ -5,7 +5,9 @@ description: "SofortNetz und Airalo im Vergleich: Preise für USA, Japan, Austra
 teaser: "Airalo ist der bekannteste Name bei Reise-eSIMs. Wir vergleichen Preise, Laufzeiten und Unlimited-Tarife – mit Daten eines unabhängigen Vergleichsportals."
 lang: de
 date: 2026-12-06
-alternates: {en: sofortnetz-vs-airalo-en}
+story: sofortnetz-vs-airalo
+category: vergleich
+cover_alt: "SofortNetz vs Airalo im Preisvergleich: 5 GB für die USA kosten bei SofortNetz 7,11 $ und bei Airalo 13,00 $"
 ---
 
 Airalo ist der bekannteste Anbieter für Reise-eSIMs – große App, viele Länder, viel Werbung. Aber ist der Bekannteste auch der Günstigste? Wir haben SofortNetz und Airalo nebeneinandergestellt. Damit der Vergleich nicht nur unsere eigene Sicht zeigt, stützen wir uns auf die Preisdaten von [esimcompare.co](https://esimcompare.co/vs/airalo-vs-sofortnetz){: rel="nofollow noopener" target="_blank"}, einem unabhängigen Vergleichsportal, das die Tarife beider Anbieter regelmäßig prüft.
@@ -27,6 +29,8 @@ Airalo ist der bekannteste Anbieter für Reise-eSIMs – große App, viele Länd
 | Australien | 5 GB / 30 Tage – **5,94 $** | 5 GB / 15 Tage – 10,50 $ |
 | Thailand | 5 GB / 30 Tage – **5,94 $** | 10 GB / 15 Tage – 10,00 $ |
 | Einstiegspreis | ab **0,66 $** (0,5 GB, 7 Tage) | ab 4,00 $ (1 GB, 3 Tage) |
+
+![Balkendiagramm: Preise von SofortNetz und Airalo für USA, Japan, Australien und Thailand](/images/blog/sofortnetz-vs-airalo-preise.jpg "Dieselben Preise als Diagramm. Beachte das unterschiedliche Datenvolumen bei Japan und Thailand.")
 
 *Quelle: esimcompare.co, Preise geprüft vom 3. bis 5. Dezember 2026, in US-Dollar. Bei SofortNetz kannst du in Euro oder US-Dollar bezahlen; aktuelle Preise findest du in der [Tarifübersicht](/tarife/).*
 

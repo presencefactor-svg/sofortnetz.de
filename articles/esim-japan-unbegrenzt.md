@@ -5,6 +5,9 @@ description: "Unbegrenzte Daten in Japan per eSIM: Tarife im KDDI-Netz ab 3 Tage
 teaser: "Unlimited-eSIM für Japan im KDDI-Netz: welche Variante passt, was sie kostet und wie du sie vor dem Abflug einrichtest."
 lang: de
 date: 2026-12-06
+story: esim-japan-unbegrenzt
+category: reiseziele
+cover_alt: "Illustration: Fuji vor roter Sonne – unbegrenzte eSIM für Japan im KDDI-Netz"
 ---
 
 Wer in Japan unterwegs ist, nutzt das Handy ständig: Google Maps in Tokios U-Bahn-Labyrinth, Übersetzer-App im Restaurant, Zugverbindungen für den Shinkansen, dazu Fotos und Videos. Ein festes Datenvolumen ist da schnell aufgebraucht. Eine **eSIM mit unbegrenzten Daten** nimmt dir die Rechnerei ab – du installierst sie vor dem Abflug und bist bei der Landung online.
