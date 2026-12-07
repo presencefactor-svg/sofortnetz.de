@@ -78,7 +78,8 @@ a.pill-lang:hover{border-color:var(--cyan);color:var(--cyan)}
 .dest-links a:hover{background:#172554;border-color:var(--cyan)}
 
 /* ---------- article ---------- */
-.post-head{max-width:1000px;padding-top:34px;padding-bottom:30px}
+/* style.css makes every <header> a sticky bar; the article's own header must scroll with the page. */
+.post-head{position:static;z-index:auto;background:none;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;max-width:1000px;padding-top:34px;padding-bottom:30px}
 .crumbs{display:flex;flex-wrap:wrap;gap:9px;font-size:12px;color:var(--dim);margin-bottom:34px}
 .crumbs a{color:var(--soft)}
 .crumbs a:hover{color:var(--cyan)}
