@@ -2,7 +2,7 @@
    Nothing is loaded from Google and no analytics cookie is set until the visitor clicks "Akzeptieren"
    (basic consent mode). The choice is kept in localStorage and can be changed any time through the
    "Cookie-Einstellungen" link this script adds to the footer, or any element with data-cookie-settings.
-   Loaded on every page by app.js, order.js and the main.js of en/, tr/, sr/ and mk/. */
+   Loaded on every page by app.js and order.js. */
 (function () {
   'use strict';
   if (window.__snConsent) return;

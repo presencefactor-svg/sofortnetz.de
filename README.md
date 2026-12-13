@@ -50,3 +50,13 @@ Na adresi `*.pages.dev` Worker se ne izvršava, pa tamo nema `partner.js` ni Imp
 - Od juna do 6.12.2026. sajt je objavljivan direktnim uploadom; commit
   „Mirror live production deployment e80eccdd" vraća repozitorij na stanje produkcije od
   15.11.2026.
+
+## Jezičke početne stranice (en/tr/sr/mk)
+
+`en/`, `tr/`, `sr/` i `mk/index.html` se generišu iz njemačkog `index.html`, nemoj ih uređivati ručno.
+
+1. Promijeni `index.html` (njemački).
+2. `python3 tools/i18n_home.py` — prevodi tekst preko `tools/i18n/<jezik>.json` (njemački tekst → prijevod; `keep.json` = ostaje isto). Ako nekog prijevoda nema, skripta stane i ispiše koje tekstove treba dodati (`--strings` ispisuje sve).
+3. `python3 tools/article.py` — popunjava blok "Neu im Ratgeber" na svim početnim stranicama (članak na tom jeziku ako postoji, inače glavna verzija).
+
+Tekstovi koje ubacuju `app.js` i `checkout.js` (cijene, kartice, kupovina) prevode se u tim fajlovima prema `<html lang>`.

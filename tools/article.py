@@ -494,29 +494,49 @@ def sitemap(articles, index_files):
 WIDGET_START, WIDGET_END = "<!--blog-widget:start-->", "<!--blog-widget:end-->"
 
 
+WIDGET_TEXT = {
+    "de": ("RATGEBER &amp; NEWS", "Neu im Ratgeber.", "Weiterlesen ↗", "Alle Artikel ↗"),
+    "en": ("GUIDES &amp; NEWS", "New in our guides.", "Read more ↗", "All articles ↗"),
+    "tr": ("REHBER &amp; HABERLER", "Rehberde yeni.", "Devamını oku ↗", "Tüm yazılar ↗"),
+    "sr": ("VODIČ I VESTI", "Novo u vodiču.", "Pročitaj više ↗", "Svi članci ↗"),
+    "mk": ("ВОДИЧ И ВЕСТИ", "Ново во водичот.", "Прочитај повеќе ↗", "Сите статии ↗"),
+}
+
+
 def homepage_widget(stories):
-    items = story_list(stories)[:WIDGET_STORIES]
+    for lang in LANG_ORDER:
+        path = ROOT / "index.html" if lang == "de" else ROOT / lang / "index.html"
+        if path.exists():
+            _widget_into(path, stories, lang)
+
+
+def _widget_into(path, stories, lang):
+    """Newest stories, each in this page's language when that version is live, else its main version."""
+    items = []
+    for a in story_list(stories)[:WIDGET_STORIES]:
+        live = {l: v for l, v in stories[a["story"]].items() if not v["draft"]}
+        items.append(live.get(lang) or a)
+    eyebrow, heading, more, all_link = WIDGET_TEXT[lang]
 
     def tile(a, hidden=False):
         cat = CATEGORY[a["category"]][a["lang"]]
-        return (f'<a class="news-tile" href="{a["url"]}"' + (' aria-hidden="true" tabindex="-1"' if hidden else "") + '>'
+        return (f'<a class="news-tile" href="{a["url"]}" lang="{a["lang"]}"' + (' aria-hidden="true" tabindex="-1"' if hidden else "") + '>'
                 f'{picture(a, sizes="320px")}<span class="news-tile-body"><span class="card-meta"><span class="card-cat">{e(cat)}</span>'
                 f'<time datetime="{a["date"]}">{nice_date(a["date"], a["lang"])}</time></span>'
-                f'<strong>{e(a["h1"])}</strong><span class="news-more">Weiterlesen ↗</span></span></a>')
+                f'<strong>{e(a["h1"])}</strong><span class="news-more">{more}</span></span></a>')
 
     track = "".join(tile(a) for a in items) + "".join(tile(a, hidden=True) for a in items)
     block = (f'{WIDGET_START}<section class="section news-widget" aria-labelledby="news-title"><div class="wrap section-heading"><div>'
-             f'<p class="eyebrow">RATGEBER &amp; NEWS</p><h2 id="news-title">Neu im Ratgeber.</h2></div>'
-             f'<a class="text-link" href="/blog/">Alle Artikel ↗</a></div>'
+             f'<p class="eyebrow">{eyebrow}</p><h2 id="news-title">{heading}</h2></div>'
+             f'<a class="text-link" href="/blog/">{all_link}</a></div>'
              f'<div class="news-window"><div class="news-track" style="--n:{len(items)}">{track}</div></div></section>{WIDGET_END}')
-    path = ROOT / "index.html"
     s = path.read_text(encoding="utf-8")
     if WIDGET_START in s:
         s = re.sub(re.escape(WIDGET_START) + ".*?" + re.escape(WIDGET_END), lambda m: block, s, flags=re.S)
     else:
         anchor = '<section class="compat-banner wrap">'
         if anchor not in s:
-            sys.exit("index.html: no place for the blog widget (compat-banner section not found)")
+            sys.exit(f"{path}: no place for the blog widget (compat-banner section not found)")
         s = s.replace(anchor, block + anchor, 1)
     link = f'<link rel="stylesheet" href="/blog.css?v={CSS_VERSION}">'
     if "/blog.css" in s:
