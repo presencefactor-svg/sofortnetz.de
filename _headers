@@ -51,3 +51,6 @@
   X-Robots-Tag: noindex
 /articles/*
   X-Robots-Tag: noindex
+/newsletter.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
