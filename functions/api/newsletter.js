@@ -7,8 +7,8 @@
 const SITE = 'sofortnetz.de';           // host of this site, e.g. sofortnetz.de
 const LIST_ID = 14;                // Brevo list "Subscribers"
 const DOI_TEMPLATES = {"de": 13, "en": 14}; // Brevo double opt-in template id per mail language
-const MAIL_LANG = {"de": "de", "en": "en", "tr": "en", "sr": "en", "mk": "en"};      // page language -> mail language (welcome automation branches on it)
-const HOME = {"de": "/", "en": "/en/", "tr": "/tr/", "sr": "/sr/", "mk": "/mk/"};             // homepage per language
+const MAIL_LANG = {"de": "de", "en": "en", "tr": "en", "sr": "en", "mk": "en", "pl": "en"};      // page language -> mail language (welcome automation branches on it)
+const HOME = {"de": "/", "en": "/en/", "tr": "/tr/", "sr": "/sr/", "mk": "/mk/", "pl": "/pl/"};             // homepage per language
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }

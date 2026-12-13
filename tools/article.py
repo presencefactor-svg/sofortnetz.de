@@ -17,7 +17,7 @@ with front matter between --- lines:
     h1:           headline on the page (default: title without " | SofortNetz")
     description:  meta description, 120–160 characters
     teaser:       one or two sentences for cards and the line under the headline (default: description)
-    lang:         de | en | tr | sr | mk
+    lang:         de | en | tr | sr | mk | pl
     date:         first publication, YYYY-MM-DD
     updated:      last real change, YYYY-MM-DD (default: date)
     category:     vergleich | reiseziele | staedte | arbeiten | ratgeber (default: ratgeber)
@@ -50,22 +50,24 @@ SHELL = (ROOT / "tools/templates/page.html").read_text(encoding="utf-8")
 CSS_VERSION = "20261207a"
 PER_PAGE = 24          # stories on one front page
 WIDGET_STORIES = 6     # stories in the homepage widget
-LANG_ORDER = ["de", "en", "tr", "sr", "mk"]
-LANG_NAME = {"de": "Deutsch", "en": "English", "tr": "Türkçe", "sr": "Srpski", "mk": "Македонски"}
-OG_LOCALE = {"de": "de_DE", "en": "en_US", "tr": "tr_TR", "sr": "sr_RS", "mk": "mk_MK"}
+LANG_ORDER = ["de", "en", "tr", "sr", "mk", "pl"]
+MAIN_LANGS = ("de", "en")  # a story needs one of these to lead the front page or show on other languages' homepages
+LANG_NAME = {"de": "Deutsch", "en": "English", "tr": "Türkçe", "sr": "Srpski", "mk": "Македонски", "pl": "Polski"}
+OG_LOCALE = {"de": "de_DE", "en": "en_US", "tr": "tr_TR", "sr": "sr_RS", "mk": "mk_MK", "pl": "pl_PL"}
 MONTHS = {
     "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
     "sr": ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"],
     "mk": ["јануари", "февруари", "март", "април", "мај", "јуни", "јули", "август", "септември", "октомври", "ноември", "декември"],
+    "pl": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
 }
 CATEGORY = {
-    "vergleich": {"de": "Vergleich", "en": "Comparison", "tr": "Karşılaştırma", "sr": "Poređenje", "mk": "Споредба"},
-    "reiseziele": {"de": "Reiseziele", "en": "Destinations", "tr": "Destinasyonlar", "sr": "Destinacije", "mk": "Дестинации"},
-    "staedte": {"de": "Städte", "en": "Cities", "tr": "Şehirler", "sr": "Gradovi", "mk": "Градови"},
-    "arbeiten": {"de": "Arbeiten & Reisen", "en": "Work & Travel", "tr": "Çalışma & Seyahat", "sr": "Posao i putovanja", "mk": "Работа и патување"},
-    "ratgeber": {"de": "Ratgeber", "en": "Guide", "tr": "Rehber", "sr": "Vodič", "mk": "Водич"},
+    "vergleich": {"de": "Vergleich", "en": "Comparison", "tr": "Karşılaştırma", "sr": "Poređenje", "mk": "Споредба", "pl": "Porównanie"},
+    "reiseziele": {"de": "Reiseziele", "en": "Destinations", "tr": "Destinasyonlar", "sr": "Destinacije", "mk": "Дестинации", "pl": "Kierunki"},
+    "staedte": {"de": "Städte", "en": "Cities", "tr": "Şehirler", "sr": "Gradovi", "mk": "Градови", "pl": "Miasta"},
+    "arbeiten": {"de": "Arbeiten & Reisen", "en": "Work & Travel", "tr": "Çalışma & Seyahat", "sr": "Posao i putovanja", "mk": "Работа и патување", "pl": "Praca i podróże"},
+    "ratgeber": {"de": "Ratgeber", "en": "Guide", "tr": "Rehber", "sr": "Vodič", "mk": "Водич", "pl": "Poradnik"},
 }
 T = {  # texts around the article, per language
     "de": dict(home="Startseite", blog="Ratgeber", published="Veröffentlicht", updated="Aktualisiert", read="{m} Min. Lesezeit",
@@ -93,8 +95,13 @@ T = {  # texts around the article, per language
                related="Прочитај повеќе", cta_h="Веќе си на пат? Онлајн за 3 минути.", cta_p="Избери eSIM, плати и добиј QR-код по е-пошта. Без договор, без апликација.",
                cta_b="Најди eSIM", about_h="Редакција на SofortNetz", about_p="Продаваме eSIM пакети за повеќе од 200 дестинации и овде пишуваме за она што го гледаме секој ден: тарифи, мрежи и поставување. Цените ги проверуваме пред објава; кога споредуваме, го наведуваме изворот.",
                draft="Оваа статија се преработува и наскоро повторно ќе биде објавена.", draft_b="Тарифи за Германија", all="Сите статии"),
+    "pl": dict(home="Strona główna", blog="Poradnik", published="Opublikowano", updated="Zaktualizowano", read="{m} min czytania",
+               by="Redakcja SofortNetz", toc="Spis treści", also="Ten artykuł jest też dostępny w wersji", share="Udostępnij", copy="Kopiuj link", copied="Skopiowano",
+               related="Czytaj dalej", cta_h="Już w drodze? Online w 3 minuty.", cta_p="Wybierz eSIM, zapłać i odbierz kod QR e-mailem. Bez umowy, bez aplikacji.",
+               cta_b="Znajdź eSIM", about_h="Redakcja SofortNetz", about_p="Sprzedajemy pakiety danych eSIM na ponad 200 kierunków i piszemy tu o tym, co widzimy na co dzień: taryfy, sieci i konfiguracja. Ceny sprawdzamy przed publikacją; gdy porównujemy, podajemy źródło.",
+               draft="Ten artykuł jest właśnie aktualizowany i wkrótce pojawi się ponownie.", draft_b="Pakiety na Niemcy", all="Wszystkie artykuły"),
 }
-PLANS_URL = {"de": "/tarife/", "en": "/tarife/", "tr": "/tarife/", "sr": "/tarife/", "mk": "/tarife/"}
+PLANS_URL = {"de": "/tarife/", "en": "/tarife/", "tr": "/tarife/", "sr": "/tarife/", "mk": "/tarife/", "pl": "/tarife/"}
 DESTINATIONS = [("Deutschland", "/esim/deutschland/"), ("Europa", "/esim/europa/"), ("Türkei", "/esim/tuerkei/"), ("USA", "/esim/usa/"),
                 ("Schweiz", "/esim/schweiz/"), ("Spanien", "/esim/spanien/"), ("Thailand", "/esim/thailand/"), ("Bosnien & Herzegowina", "/esim/bosnien-herzegowina/")]
 
@@ -206,7 +213,10 @@ def primary(versions):
 def story_list(stories):
     """One entry per story (its main language version), newest first; drafts are left out."""
     live = [primary({l: a for l, a in v.items() if not a["draft"]}) for v in stories.values() if any(not a["draft"] for a in v.values())]
-    return sorted(live, key=lambda a: (a["date"], a["updated"], a["words"], a["slug"]), reverse=True)
+    live.sort(key=lambda a: (a["date"], a["updated"], a["words"], a["slug"]), reverse=True)
+    # Stories that exist only in a language other than German or English follow the rest,
+    # so the German front page never opens with a headline its readers cannot read.
+    return sorted(live, key=lambda a: a["lang"] not in MAIN_LANGS)
 
 
 # ---------------------------------------------------------------- shared pieces
@@ -500,6 +510,7 @@ WIDGET_TEXT = {
     "tr": ("REHBER &amp; HABERLER", "Rehberde yeni.", "Devamını oku ↗", "Tüm yazılar ↗"),
     "sr": ("VODIČ I VESTI", "Novo u vodiču.", "Pročitaj više ↗", "Svi članci ↗"),
     "mk": ("ВОДИЧ И ВЕСТИ", "Ново во водичот.", "Прочитај повеќе ↗", "Сите статии ↗"),
+    "pl": ("PORADNIK I NOWOŚCI", "Nowe w poradniku.", "Czytaj dalej ↗", "Wszystkie artykuły ↗"),
 }
 
 
@@ -513,9 +524,13 @@ def homepage_widget(stories):
 def _widget_into(path, stories, lang):
     """Newest stories, each in this page's language when that version is live, else its main version."""
     items = []
-    for a in story_list(stories)[:WIDGET_STORIES]:
+    for a in story_list(stories):
         live = {l: v for l, v in stories[a["story"]].items() if not v["draft"]}
+        if lang not in live and a["lang"] not in MAIN_LANGS:
+            continue  # e.g. a Polish-only story does not go on the German homepage
         items.append(live.get(lang) or a)
+    # this page's own language first, then by date as listed
+    items = sorted(items, key=lambda a: a["lang"] != lang)[:WIDGET_STORIES] if lang not in MAIN_LANGS else items[:WIDGET_STORIES]
     eyebrow, heading, more, all_link = WIDGET_TEXT[lang]
 
     def tile(a, hidden=False):

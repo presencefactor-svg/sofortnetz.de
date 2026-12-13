@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the language homepages (en/, tr/, sr/, mk/) from the German homepage index.html.
+"""Build the language homepages (en/, tr/, sr/, mk/, pl/) from the German homepage index.html.
 
 Usage:
     python3 tools/i18n_home.py            build all languages
@@ -17,9 +17,9 @@ with the articles in that page's language.
 import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LANGS = ["en", "tr", "sr", "mk"]
-NAMES = {"de": "Deutsch", "en": "English", "tr": "Türkçe", "sr": "Srpski", "mk": "Македонски"}
-HOME = {"de": "/", "en": "/en/", "tr": "/tr/", "sr": "/sr/", "mk": "/mk/"}
+LANGS = ["en", "tr", "sr", "mk", "pl"]
+NAMES = {"de": "Deutsch", "en": "English", "tr": "Türkçe", "sr": "Srpski", "mk": "Македонски", "pl": "Polski"}
+HOME = {"de": "/", "en": "/en/", "tr": "/tr/", "sr": "/sr/", "mk": "/mk/", "pl": "/pl/"}
 ATTRS = ("alt", "title", "aria-label", "placeholder")
 WIDGET = re.compile(r"(<!--blog-widget:start-->).*?(<!--blog-widget:end-->)", re.S)
 LETTER = re.compile(r"[A-Za-zÄÖÜäöüß]")
@@ -104,6 +104,7 @@ def main():
             print(f"{lang}: {len(missing)} text(s) without translation:")
             for m in missing: print("   ", m)
             continue
+        (ROOT / lang).mkdir(exist_ok=True)
         (ROOT / lang / "index.html").write_text(page, encoding="utf-8")
         print(f"{lang}/index.html written")
     if failed:

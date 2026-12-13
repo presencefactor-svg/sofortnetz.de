@@ -159,6 +159,30 @@
   "copied": "Копирано ✓",
   "doneHint": "Кодот ти го праќаме и по е-пошта. Не може да се комбинира со други кодови.",
   "shop": "Види тарифи"
+ },
+ "pl": {
+  "badge": "10% rabatu",
+  "title": "10% rabatu na pierwszą eSIM",
+  "lead": "Zapisz się do newslettera: porady podróżne, nowe kierunki i oferty tylko dla subskrybentów, najwyżej dwa razy w miesiącu. W podziękowaniu dostaniesz kod na 10%.",
+  "placeholder": "Twój adres e-mail",
+  "button": "Odbierz kod",
+  "sending": "Wysyłanie…",
+  "consent": "Chcę otrzymywać newsletter e-mailem. Możesz zrezygnować w każdej chwili jednym kliknięciem. Szczegóły w",
+  "privacy": "polityce prywatności",
+  "later": "Nie, dziękuję",
+  "close": "Zamknij",
+  "errEmail": "Podaj prawidłowy adres e-mail.",
+  "errConsent": "Potwierdź, że chcesz otrzymywać newsletter.",
+  "errServer": "Niestety coś poszło nie tak. Spróbuj ponownie później.",
+  "checkTitle": "Już prawie!",
+  "checkBody": "Wysłaliśmy e-mail na adres {email}. Kliknij w nim link potwierdzający, a pokażemy Ci kod na 10%. Nic nie przyszło? Sprawdź folder ze spamem.",
+  "ok": "Rozumiem",
+  "doneTitle": "Dziękujemy, jesteś na liście!",
+  "doneBody": "Oto Twój kod na 10%. Wpisz go przy płatności na stronie Stripe w polu „Dodaj kod promocyjny”.",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano ✓",
+  "doneHint": "Kod wyślemy Ci też e-mailem. Nie łączy się z innymi kodami.",
+  "shop": "Zobacz pakiety"
  }
 };
   var lang = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase();
