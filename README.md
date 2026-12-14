@@ -74,3 +74,5 @@ Tekstovi koje ubacuju `app.js` i `checkout.js` (cijene, kartice, kupovina) prevo
   daje Excel pregled po putniku i PDF (naslovna s listom + stranica po putniku s QR kodom).
   `--guides` pravi PDF uputstvo, `--templates` praznu listu za narudžbu, na šest jezika.
   CSV i izlaz nikad ne idu u ovaj repozitorij (javan je).
+- Footer „Entdecken" ima link na B2B stranicu: njemačke stranice i blog šablon (`tools/templates/*.html`) → `/reisebueros/`,
+  jezičke početne → B2B stranica tog jezika (mapa `B2B` u `tools/i18n_home.py`, tekst u `tools/i18n/<jezik>.json`).
