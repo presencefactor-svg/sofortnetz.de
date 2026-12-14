@@ -60,3 +60,17 @@ Na adresi `*.pages.dev` Worker se ne izvršava, pa tamo nema `partner.js` ni Imp
 3. `python3 tools/article.py` — popunjava blok "Neu im Ratgeber" na svim početnim stranicama (članak na tom jeziku ako postoji, inače glavna verzija).
 
 Tekstovi koje ubacuju `app.js` i `checkout.js` (cijene, kartice, kupovina) prevode se u tim fajlovima prema `<html lang>`.
+
+## B2B: stranice za agencije i grupne narudžbe
+
+- Stranice `/reisebueros/`, `/en/travel-agencies/`, `/tr/seyahat-acenteleri/`, `/sr/turisticke-agencije/`,
+  `/mk/turisticki-agencii/`, `/pl/biura-podrozy/` se grade iz `tools/b2b.py` (de/en tekstovi) i
+  `tools/b2b_i18n.py` (tr/sr/mk/pl): `python3 tools/b2b.py`. Ne uređuj generisani HTML ručno.
+- Forma šalje na `functions/api/b2b.js`: mail na support@ (reply-to = agencija), potvrda agenciji na
+  njenom jeziku, Brevo lista Partners (#13) samo ako je označena kućica za partnerske vijesti.
+- Grupne narudžbe (od 20 eSIM-ova: 25 %, od 51: 30 %) idu ručno: faktura → uplata → kupovina eSIM-ova →
+  predaja. Fajlove za predaju pravi `tools/bulk_order.py` iz CSV-a (name, plan, iccid, lpa):
+  `python3 tools/bulk_order.py lista.csv --order SN-G-0001 --agency "Ime" --lang sr --out ~/izlaz`
+  daje Excel pregled po putniku i PDF (naslovna s listom + stranica po putniku s QR kodom).
+  `--guides` pravi PDF uputstvo, `--templates` praznu listu za narudžbu, na šest jezika.
+  CSV i izlaz nikad ne idu u ovaj repozitorij (javan je).
