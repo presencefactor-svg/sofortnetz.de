@@ -12,7 +12,7 @@
   var CODE = 'WELCOME10';
   var DELAY = 6000;
   var SNOOZE_DAYS = 30;
-  var SKIP = /^\/(bestellung|meine-esims|en\/my-esims|checkout|impressum|datenschutz|rueckerstattung|refund)/;
+  var SKIP = /^\/(bestellung|meine-esims|en\/my-esims|checkout|impressum|datenschutz|rueckerstattung|refund|reisebueros|en\/travel-agencies)/;
   var PRIVACY = '/datenschutz#newsletter';
 
   var TEXT = {

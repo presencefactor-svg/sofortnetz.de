@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""B2B landing page for travel agencies and tour operators.
+
+Builds reisebueros/index.html (de) and en/travel-agencies/index.html (en) from the texts below.
+The form posts to functions/api/b2b.js (Brevo). Run: python3 tools/b2b.py
+"""
+import html, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PATHS = {"de": "/reisebueros/", "en": "/en/travel-agencies/"}
+CSS = """
+.b2b-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.b2b-hero .page-intro{padding-bottom:30px}
+.b2b-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.b2b-card{background:linear-gradient(160deg,#162A52,#111C33);border:1px solid #38BDF8;border-radius:20px;padding:30px;box-shadow:0 30px 70px rgba(2,8,23,.5)}
+.b2b-card .eyebrow{margin-bottom:14px}
+.b2b-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.b2b-card li{display:flex;gap:14px;align-items:flex-start;color:#DCE6F2;font-size:15px;line-height:1.55}
+.b2b-card li b{display:block;color:#F8FAFC}
+.b2b-card li i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(56,189,248,.14);color:#7DD3FC;font-style:normal;font-weight:700}
+.b2b-offers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.b2b-offers article{background:#111C33;border:1px solid #2A3E5E;border-radius:16px;padding:28px;display:flex;flex-direction:column}
+.b2b-offers article>span{color:#38BDF8;font-size:12px;letter-spacing:.1em;font-weight:700}
+.b2b-offers h3{font-size:23px;margin:18px 0 12px}
+.b2b-offers p{font-size:14px;line-height:1.75;margin:0 0 18px}
+.b2b-offers .text-link{margin-top:auto}
+.b2b-uses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.b2b-uses div{border-top:1px solid #365173;padding-top:20px}
+.b2b-uses h3{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}
+.b2b-uses p{font-size:13.5px;line-height:1.7;margin:0}
+.b2b-uses a{color:#7DD3FC;text-decoration:underline;text-underline-offset:3px}
+.b2b-form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.b2b-form{background:#0D172B;border:1px solid #2A3E5E;border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.b2b-form label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;color:#9FB5D1}
+.b2b-form .full{grid-column:1/-1}
+.b2b-form input,.b2b-form select,.b2b-form textarea{padding:13px 14px;border-radius:10px;border:1px solid #365173;background:#111C33;color:#F8FAFC;font:inherit;font-size:15px;font-weight:400}
+.b2b-form textarea{min-height:110px;resize:vertical}
+.b2b-form input:focus,.b2b-form select:focus,.b2b-form textarea:focus{outline:none;border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56,189,248,.2)}
+.b2b-form fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.b2b-form legend{font-size:12px;font-weight:600;color:#9FB5D1;margin-bottom:9px;padding:0}
+.b2b-form .chip{flex-direction:row;align-items:center;gap:8px;padding:9px 13px;border:1px solid #365173;border-radius:999px;font-weight:500;color:#DCE6F2;cursor:pointer;font-size:13px}
+.b2b-form .chip:has(input:checked){border-color:#38BDF8;background:rgba(56,189,248,.12)}
+.b2b-form .chip input,.b2b-form .check input{flex:none;margin:2px 0 0;accent-color:#38BDF8;padding:0;width:16px;height:16px}
+.b2b-form .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:12.5px;line-height:1.6;color:#AFC1D9}
+.b2b-form .check a{color:#7DD3FC;text-decoration:underline}
+.b2b-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.b2b-form button{justify-self:start}
+.b2b-status{grid-column:1/-1;margin:0;font-size:14px}
+.b2b-status.ok{color:#6EE7B7}.b2b-status.err{color:#FCA5A5}
+.b2b-contact{margin-top:26px;font-size:14px;line-height:1.8}
+.b2b-contact a{color:#7DD3FC;text-decoration:underline}
+@media(max-width:900px){.b2b-hero,.b2b-form-wrap{grid-template-columns:1fr;gap:24px}.b2b-offers{grid-template-columns:1fr}.b2b-uses{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.b2b-form{grid-template-columns:1fr;padding:22px 16px}.b2b-uses{grid-template-columns:1fr}.b2b-card{padding:22px}}
+"""
+
+T = {
+ "de": dict(
+  title="eSIM für Reisebüros & Reiseveranstalter | SofortNetz",
+  desc="eSIM-Datenpakete für Reisegruppen: kostenlose Test-eSIM, eigener Rabattcode und Provision für Reisebüros, Gruppenanfragen für Busreisen und Rundreisen.",
+  skip="Zum Inhalt",
+  eyebrow="FÜR REISEBÜROS, REISEVERANSTALTER &amp; BUSREISEN",
+  h1="Mobiles Internet für eure Gruppen.<br><em>Ab der ersten Minute.</em>",
+  intro="Eure Reisenden installieren die eSIM vor der Abfahrt und sind bei der Ankunft online – ohne SIM-Kauf vor Ort und ohne Roaming-Überraschung. Ihr bekommt dafür eine Test-eSIM, einen eigenen Rabattcode und eine Provision.",
+  cta1="Partneranfrage senden", cta2="Test-eSIM anfordern",
+  card_eyebrow="WAS IHR BEKOMMT",
+  card=[("1","Kostenlose Test-eSIM","Zum Ausprobieren im Team, bevor ihr sie empfehlt."),
+        ("%","Eigener Rabattcode","Für eure Kundinnen und Kunden, dazu Provision auf jede Buchung über euren Link."),
+        ("↗","Gruppenangebot","Ziel, Termin und Teilnehmerzahl nennen – ihr bekommt ein Angebot.")],
+  offers_eyebrow="DREI WEGE ZUR ZUSAMMENARBEIT", offers_h2="Fangt klein an. <em>Oder gleich mit der ganzen Gruppe.</em>",
+  offers=[("01","Test-eSIM","Wir schicken euch eine kostenlose eSIM für ein Reiseziel eurer Wahl. So seht ihr selbst, wie Kauf, QR-Code und Installation ablaufen.","Test-eSIM anfordern ↗","test"),
+          ("02","Rabattcode &amp; Provision","Ihr bekommt einen eigenen Code für eure Reisenden und einen Partnerlink. Für jede Buchung über euren Link erhaltet ihr eine Provision. Konditionen stimmen wir mit euch ab.","Code anfragen ↗","code"),
+          ("03","Gruppenanfrage","Für eine konkrete Reise stellen wir die eSIMs gesammelt zusammen: ein Angebot, eine Zahlung, die QR-Codes für alle Teilnehmenden.","Gruppe anfragen ↗","group")],
+  uses_eyebrow="TYPISCHE EINSÄTZE", uses_h2="Wo eine eSIM der Gruppe am meisten hilft.",
+  uses=[("Balkan-Rundreisen","Eine eSIM für 11 Länder der Region, statt an jeder Grenze neu zu suchen. 3 GB ab 10 €.","/tarife/?land=BALK-11","Balkan-Paket ansehen"),
+        ("Gruppen nach Deutschland","Für Incoming-Gruppen aus dem Ausland: Daten im deutschen Netz ab der Landung.","/esim/deutschland/","eSIM Deutschland"),
+        ("Europa-Rundreisen","Ein Paket für mehrere EU-Länder – praktisch bei Bus- und Städtereisen.","/esim/europa/","eSIM Europa"),
+        ("Klassen- &amp; Vereinsfahrten","Kein Vertrag und kein Abo: Jede Person bekommt nur das Paket für die Reise.","/tarife/","Alle Reiseziele")],
+  form_eyebrow="PARTNERANFRAGE", form_h2="Erzählt uns kurz von euren Reisen.",
+  form_intro="Wir melden uns innerhalb eines Werktags per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
+  contact='Lieber direkt? Schreibt an <a href="mailto:support@sofortnetz.de?subject=Partneranfrage%20Reiseb%C3%BCro">support@sofortnetz.de</a>. Wir antworten auf Deutsch, Englisch und Bosnisch/Kroatisch/Serbisch.',
+  f_company="Firma *", f_name="Ansprechperson *", f_email="E-Mail *", f_country="Land *",
+  f_type="Art des Unternehmens *",
+  types=["Reisebüro","Reiseveranstalter","Busreiseunternehmen","Incoming-Agentur","Schule / Verein","Sonstiges"],
+  f_groups="Gruppen pro Jahr",
+  groups=["unter 5","5–20","20–50","über 50"],
+  f_dest="Hauptreiseziele", f_dest_ph="z. B. Kroatien, Montenegro, Deutschland",
+  f_phone="Telefon / WhatsApp", f_phone_ph="mit Ländervorwahl, optional",
+  f_interest="Interesse an",
+  interest=[("test","Test-eSIM"),("code","Rabattcode &amp; Provision"),("group","Gruppenanfrage")],
+  f_msg="Nachricht", f_msg_ph="Nächste Reise, Termin, Teilnehmerzahl …",
+  f_consent='Ich bin einverstanden, dass SofortNetz meine Angaben zur Bearbeitung dieser Anfrage speichert und mich dazu kontaktiert. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>. *',
+  f_news="Ich möchte gelegentlich Partner-Infos und Angebote per E-Mail erhalten (jederzeit abbestellbar).",
+  submit="Anfrage senden", choose="Bitte wählen",
+  sending="Wird gesendet …",
+  ok="Danke! Eure Anfrage ist angekommen. Wir melden uns innerhalb eines Werktags.",
+  err="Das hat leider nicht geklappt. Bitte schreibt uns direkt an support@sofortnetz.de.",
+  err_fields="Bitte füllt alle Pflichtfelder aus und bestätigt die Einwilligung.",
+  faq_eyebrow="HÄUFIGE FRAGEN", faq_h2="Was Reisebüros meistens wissen wollen.",
+  faq=[("Was kostet die Zusammenarbeit?","Nichts. Es gibt keine Grundgebühr und keine Mindestabnahme. Eure Reisenden zahlen nur das Paket, das sie buchen."),
+       ("Welche Handys funktionieren?","Das Gerät muss eSIM unterstützen und darf keine Netzsperre haben. Mit unserem <a href=\"/kompatibilitaet/\">Geräte-Check</a> prüft ihr über 400 Modelle."),
+       ("Wie bekommen die Reisenden ihre eSIM?","Nach der Zahlung kommt der QR-Code mit Installationsanleitung per E-Mail, meist innerhalb weniger Minuten. Ein Versand ist nicht nötig."),
+       ("Ist eine Telefonnummer dabei?","Nein. Unsere Pakete sind reine Datentarife. Anrufe und Nachrichten laufen über Apps wie WhatsApp, die eigene Nummer bleibt auf der normalen SIM erreichbar."),
+       ("Für welche Länder gibt es Pakete?","Für Deutschland, Europa, den Balkan und viele weitere Reiseziele. Die aktuelle Liste mit Preisen findet ihr unter <a href=\"/tarife/\">Reiseziele</a>.")],
+ ),
+ "en": dict(
+  title="eSIM for travel agencies & tour operators | SofortNetz",
+  desc="eSIM data plans for travel groups: a free test eSIM, your own discount code and commission for travel agencies, and group quotes for coach tours and round trips.",
+  skip="Skip to content",
+  eyebrow="FOR TRAVEL AGENCIES, TOUR OPERATORS &amp; COACH TOURS",
+  h1="Mobile data for your groups.<br><em>From the first minute.</em>",
+  intro="Your travellers install the eSIM before departure and are online when they land – no SIM shopping on arrival and no roaming surprises. You get a test eSIM, your own discount code and commission.",
+  cta1="Send a partner request", cta2="Request a test eSIM",
+  card_eyebrow="WHAT YOU GET",
+  card=[("1","Free test eSIM","Try it in your team before you recommend it."),
+        ("%","Your own discount code","For your customers, plus commission on every booking through your link."),
+        ("↗","Group quote","Tell us destination, dates and group size – we send you an offer.")],
+  offers_eyebrow="THREE WAYS TO WORK TOGETHER", offers_h2="Start small. <em>Or with the whole group.</em>",
+  offers=[("01","Test eSIM","We send you a free eSIM for a destination of your choice, so you can see for yourself how buying, the QR code and installation work.","Request a test eSIM ↗","test"),
+          ("02","Discount code &amp; commission","You get your own code for your travellers and a partner link. Every booking through your link earns you a commission. We agree the terms with you.","Ask for a code ↗","code"),
+          ("03","Group request","For a specific trip we put the eSIMs together for you: one offer, one payment, QR codes for every participant.","Request a group offer ↗","group")],
+  uses_eyebrow="TYPICAL USES", uses_h2="Where an eSIM helps a group most.",
+  uses=[("Balkan round trips","One eSIM for 11 countries in the region instead of a new SIM at every border. 3 GB from €10.","/tarife/?land=BALK-11","See the Balkan plan"),
+        ("Groups visiting Germany","For incoming groups from abroad: data on a German network from landing.","/esim/deutschland/","eSIM Germany"),
+        ("Europe tours","One plan for several EU countries – handy for coach and city tours.","/esim/europa/","eSIM Europe"),
+        ("School &amp; club trips","No contract, no subscription: each person only gets the plan for the trip.","/tarife/","All destinations")],
+  form_eyebrow="PARTNER REQUEST", form_h2="Tell us briefly about your trips.",
+  form_intro="We reply within one working day by email with a proposal. The request is not binding.",
+  contact='Prefer email? Write to <a href="mailto:support@sofortnetz.de?subject=Partner%20request%20travel%20agency">support@sofortnetz.de</a>. We reply in English, German and Bosnian/Croatian/Serbian.',
+  f_company="Company *", f_name="Contact person *", f_email="Email *", f_country="Country *",
+  f_type="Type of business *",
+  types=["Travel agency","Tour operator","Coach tour company","Incoming agency","School / club","Other"],
+  f_groups="Groups per year",
+  groups=["under 5","5–20","20–50","over 50"],
+  f_dest="Main destinations", f_dest_ph="e.g. Croatia, Montenegro, Germany",
+  f_phone="Phone / WhatsApp", f_phone_ph="with country code, optional",
+  f_interest="Interested in",
+  interest=[("test","Test eSIM"),("code","Discount code &amp; commission"),("group","Group request")],
+  f_msg="Message", f_msg_ph="Next trip, dates, group size …",
+  f_consent='I agree that SofortNetz stores my details to handle this request and contacts me about it. More in the <a href="/datenschutz">privacy policy</a>. *',
+  f_news="I would like to receive occasional partner news and offers by email (unsubscribe at any time).",
+  submit="Send request", choose="Please choose",
+  sending="Sending …",
+  ok="Thank you! Your request has arrived. We will get back to you within one working day.",
+  err="Sorry, that did not work. Please write to us directly at support@sofortnetz.de.",
+  err_fields="Please fill in all required fields and confirm your consent.",
+  faq_eyebrow="FAQ", faq_h2="What travel agencies usually ask.",
+  faq=[("What does working with you cost?","Nothing. There is no fee and no minimum volume. Your travellers only pay for the plan they book."),
+       ("Which phones work?","The device must support eSIM and must not be network-locked. Our <a href=\"/kompatibilitaet/\">device check</a> covers more than 400 models."),
+       ("How do travellers get their eSIM?","After payment the QR code with installation instructions arrives by email, usually within a few minutes. Nothing is shipped."),
+       ("Is a phone number included?","No. Our plans are data only. Calls and messages work through apps such as WhatsApp, and the traveller's own number stays reachable on their normal SIM."),
+       ("Which countries are covered?","Germany, Europe, the Balkans and many other destinations. The current list with prices is under <a href=\"/tarife/\">Destinations</a>.")],
+ ),
+}
+
+def chrome(lang):
+    src = (ROOT / ("index.html" if lang == "de" else "en/index.html")).read_text()
+    a = src.index('<a class="skip"'); b = src.index("</header>") + len("</header>")
+    c = src.index("<footer>"); d = src.index("</footer>") + len("</footer>")
+    header, footer = src[a:b], src[c:d]
+    # language switcher: point DE/EN at the twin page
+    if lang == "de":
+        header = header.replace('href="https://sofortnetz.de/en/">English', 'href="/en/travel-agencies/" hreflang="en" lang="en">English')
+    else:
+        header = header.replace('href="https://sofortnetz.de/" hreflang="de" lang="de">Deutsch', 'href="/reisebueros/" hreflang="de" lang="de">Deutsch')
+    return header, footer
+
+def page(lang):
+    t = T[lang]; e = html.escape
+    url = "https://sofortnetz.de" + PATHS[lang]
+    header, footer = chrome(lang)
+    card = "".join(f"<li><i>{i}</i><span><b>{h}</b>{p}</span></li>" for i, h, p in t["card"])
+    offers = "".join(f'<article><span>{n}</span><h3>{h}</h3><p>{p}</p><a class="text-link" href="#anfrage" data-interest="{k}">{l}</a></article>' for n, h, p, l, k in t["offers"])
+    uses = "".join(f'<div><h3>{h}</h3><p>{p} <a href="{href}">{l} ↗</a></p></div>' for h, p, href, l in t["uses"])
+    types = "".join(f"<option>{x}</option>" for x in t["types"])
+    groups = "".join(f"<option>{x}</option>" for x in t["groups"])
+    interest = "".join(f'<label class="chip"><input type="checkbox" name="interest" value="{k}">{l}</label>' for k, l in t["interest"])
+    faq = "".join(f"<details><summary>{q}<span>+</span></summary><p>{a}</p></details>" for q, a in t["faq"])
+    msgs = {k: t[k] for k in ("sending", "ok", "err", "err_fields")}
+    import json
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}, ensure_ascii=False)
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}"><link rel="alternate" hreflang="de" href="https://sofortnetz.de/reisebueros/"><link rel="alternate" hreflang="en" href="https://sofortnetz.de/en/travel-agencies/"><link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/travel-agencies/"><link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261213-i18n" defer></script><script src="/b2b.js?v=20261214" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
+<section class="wrap b2b-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions"><a class="button green" href="#anfrage">{t['cta1']} <span>↗</span></a><a class="button outline" href="#anfrage" data-interest="test">{t['cta2']}</a></div></div><aside class="b2b-card"><p class="eyebrow">{t['card_eyebrow']}</p><ul>{card}</ul></aside></section>
+<section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['offers_eyebrow']}</p><h2>{t['offers_h2']}</h2></div></div><div class="b2b-offers">{offers}</div></section>
+<section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['uses_eyebrow']}</p><h2>{t['uses_h2']}</h2></div></div><div class="b2b-uses">{uses}</div></section>
+<section class="section wrap b2b-form-wrap" id="anfrage"><div><p class="eyebrow">{t['form_eyebrow']}</p><h2>{t['form_h2']}</h2><p>{t['form_intro']}</p><p class="b2b-contact">{t['contact']}</p></div>
+<form class="b2b-form" id="b2b-form" novalidate data-msgs='{e(json.dumps(msgs, ensure_ascii=False))}'>
+<label>{t['f_company']}<input name="company" required maxlength="120" autocomplete="organization"></label>
+<label>{t['f_name']}<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>{t['f_email']}<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label>{t['f_country']}<input name="country" required maxlength="60" autocomplete="country-name"></label>
+<label>{t['f_type']}<select name="type" required><option value="">{t['choose']}</option>{types}</select></label>
+<label>{t['f_groups']}<select name="groups"><option value="">{t['choose']}</option>{groups}</select></label>
+<label>{t['f_dest']}<input name="destinations" maxlength="200" placeholder="{t['f_dest_ph']}"></label>
+<label>{t['f_phone']}<input name="phone" type="tel" maxlength="30" placeholder="{t['f_phone_ph']}" autocomplete="tel"></label>
+<fieldset class="full"><legend>{t['f_interest']}</legend>{interest}</fieldset>
+<label class="full">{t['f_msg']}<textarea name="message" maxlength="2000" placeholder="{t['f_msg_ph']}"></textarea></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="check full"><input type="checkbox" name="consent" required><span>{t['f_consent']}</span></label>
+<label class="check full"><input type="checkbox" name="news"><span>{t['f_news']}</span></label>
+<button class="button green" type="submit">{t['submit']} <span>↗</span></button>
+<p class="b2b-status" role="status" aria-live="polite"></p>
+</form></section>
+<section class="section wrap faq-section"><div><p class="eyebrow">{t['faq_eyebrow']}</p><h2>{t['faq_h2']}</h2></div><div class="faq-list">{faq}</div></section>
+</main>{footer}<dialog id="purchase"><button class="close" aria-label="×">×</button><div id="purchase-content"></div></dialog></body></html>
+"""
+
+for lang, path in PATHS.items():
+    out = ROOT / path.strip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page(lang))
+    print("wrote", out.relative_to(ROOT))
