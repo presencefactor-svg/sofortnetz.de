@@ -6,7 +6,7 @@ The form posts to functions/api/b2b.js (Brevo). Run: python3 tools/b2b.py
 """
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from b2b_i18n import T_MORE
+from b2b_i18n import T_MORE, VALIDITY
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATHS = {"de": "/reisebueros/", "en": "/en/travel-agencies/", "tr": "/tr/seyahat-acenteleri/",
@@ -35,6 +35,11 @@ CSS = """
 .b2b-tiers span{display:block;font-size:13px;color:#9FB5D1;margin-bottom:6px}
 .b2b-tiers b{font-family:Manrope,Arial,sans-serif;font-size:44px;letter-spacing:-.04em;color:#F8FAFC;line-height:1.1}
 .b2b-note{font-size:13px;line-height:1.7;margin:0}
+.b2b-note.small{font-size:12px;color:#8FA3BF;margin-top:10px}
+.b2b-tiers b{white-space:nowrap}.b2b-tiers .deal{grid-column:1/-1}.b2b-tiers .deal b{font-size:22px;line-height:1.3;display:block;padding-top:4px}
+.b2b-valid{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.b2b-valid li{position:relative;padding-left:28px;font-size:14.5px;line-height:1.6;color:#DCE6F2}
+.b2b-valid li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:rgba(52,211,153,.16);color:#6EE7B7;font-size:12px;display:grid;place-items:center}
 .b2b-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
 .b2b-steps li{counter-increment:st;display:flex;gap:16px;background:#111C33;border:1px solid #2A3E5E;border-radius:14px;padding:18px 20px}
 .b2b-steps li::before{content:counter(st);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(56,189,248,.14);color:#7DD3FC;font-weight:700}
@@ -188,6 +193,13 @@ T = {
  ),
 }
 T.update(T_MORE)
+for _l, _v in VALIDITY.items():
+    _t = T[_l]
+    _t["valid"], _t["valid_x"] = _v["valid"], _v["valid_x"]
+    _t["tiers"] = _t["tiers"] + [_v["tier3"]]
+    _t["card"] = _t["card"][:2] + [(_t["card"][2][0], _t["card"][2][1], _v["card"])]
+    _t["grp_note"] = re.sub(r"\s*[^.]*100[^.]*\.$", "", _t["grp_note"])  # drop the old "over 100: on request" sentence
+    _t["faq"] = _t["faq"][:3] + [_v["faq"]] + _t["faq"][3:]
 
 def chrome(lang):
     src = (ROOT / HOMES[lang]).read_text()
@@ -212,7 +224,8 @@ def page(lang):
     types = "".join(f"<option>{x}</option>" for x in t["types"])
     groups = "".join(f"<option>{x}</option>" for x in t["groups"])
     interest = "".join(f'<label class="chip"><input type="checkbox" name="interest" value="{k}">{l}</label>' for k, l in t["interest"])
-    tiers = "".join(f"<div><span>{a}</span><b>{b}</b></div>" for a, b in t["tiers"])
+    tiers = "".join(f"<div{' class=\"deal\"' if i == 2 else ''}><span>{a}</span><b>{b}</b></div>" for i, (a, b) in enumerate(t["tiers"]))
+    valid = "".join(f"<li>{v}</li>" for v in t["valid"])
     steps = "".join(f"<li><span><b>{h}</b><p>{p}</p></span></li>" for h, p in t["steps"])
     faq = "".join(f"<details><summary>{q}<span>+</span></summary><p>{a}</p></details>" for q, a in t["faq"])
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://sofortnetz.de{p}">' for l, p in PATHS.items()) + '<link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/travel-agencies/">'
@@ -222,7 +235,7 @@ def page(lang):
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261213-i18n" defer></script><script src="/b2b.js?v=20261214" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
 <section class="wrap b2b-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions"><a class="button green" href="#anfrage">{t['cta1']} <span>↗</span></a><a class="button outline" href="#anfrage" data-interest="test">{t['cta2']}</a></div></div><aside class="b2b-card"><p class="eyebrow">{t['card_eyebrow']}</p><ul>{card}</ul></aside></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['offers_eyebrow']}</p><h2>{t['offers_h2']}</h2></div></div><div class="b2b-offers">{offers}</div></section>
-<section class="section wrap b2b-group" id="gruppen"><div><p class="eyebrow">{t['grp_eyebrow']}</p><h2>{t['grp_h2']}</h2><div class="b2b-tiers">{tiers}</div><p class="b2b-note">{t['grp_note']}</p></div><ol class="b2b-steps">{steps}</ol></section>
+<section class="section wrap b2b-group" id="gruppen"><div><p class="eyebrow">{t['grp_eyebrow']}</p><h2>{t['grp_h2']}</h2><div class="b2b-tiers">{tiers}</div><p class="b2b-note">{t['grp_note']}</p><ul class="b2b-valid">{valid}</ul><p class="b2b-note small">{t['valid_x']}</p></div><ol class="b2b-steps">{steps}</ol></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['uses_eyebrow']}</p><h2>{t['uses_h2']}</h2></div></div><div class="b2b-uses">{uses}</div></section>
 <section class="section wrap b2b-form-wrap" id="anfrage"><div><p class="eyebrow">{t['form_eyebrow']}</p><h2>{t['form_h2']}</h2><p>{t['form_intro']}</p><p class="b2b-contact">{t['contact']}</p></div>
 <form class="b2b-form" id="b2b-form" novalidate data-msgs='{e(json.dumps(msgs, ensure_ascii=False))}'>
