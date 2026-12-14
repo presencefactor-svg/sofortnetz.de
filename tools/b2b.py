@@ -24,6 +24,17 @@ CSS = """
 .b2b-offers h3{font-size:23px;margin:18px 0 12px}
 .b2b-offers p{font-size:14px;line-height:1.75;margin:0 0 18px}
 .b2b-offers .text-link{margin-top:auto}
+.b2b-group{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.b2b-tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 14px}
+.b2b-tiers div{background:linear-gradient(160deg,#162A52,#111C33);border:1px solid #38BDF8;border-radius:16px;padding:22px}
+.b2b-tiers span{display:block;font-size:13px;color:#9FB5D1;margin-bottom:6px}
+.b2b-tiers b{font-family:Manrope,Arial,sans-serif;font-size:44px;letter-spacing:-.04em;color:#F8FAFC;line-height:1.1}
+.b2b-note{font-size:13px;line-height:1.7;margin:0}
+.b2b-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
+.b2b-steps li{counter-increment:st;display:flex;gap:16px;background:#111C33;border:1px solid #2A3E5E;border-radius:14px;padding:18px 20px}
+.b2b-steps li::before{content:counter(st);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(56,189,248,.14);color:#7DD3FC;font-weight:700}
+.b2b-steps b{display:block;color:#F8FAFC;margin-bottom:3px}
+.b2b-steps p{margin:0;font-size:14px;line-height:1.65}
 .b2b-uses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .b2b-uses div{border-top:1px solid #365173;padding-top:20px}
 .b2b-uses h3{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}
@@ -49,7 +60,7 @@ CSS = """
 .b2b-status.ok{color:#6EE7B7}.b2b-status.err{color:#FCA5A5}
 .b2b-contact{margin-top:26px;font-size:14px;line-height:1.8}
 .b2b-contact a{color:#7DD3FC;text-decoration:underline}
-@media(max-width:900px){.b2b-hero,.b2b-form-wrap{grid-template-columns:1fr;gap:24px}.b2b-offers{grid-template-columns:1fr}.b2b-uses{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.b2b-hero,.b2b-form-wrap,.b2b-group{grid-template-columns:1fr;gap:24px}.b2b-offers{grid-template-columns:1fr}.b2b-uses{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.b2b-form{grid-template-columns:1fr;padding:22px 16px}.b2b-uses{grid-template-columns:1fr}.b2b-card{padding:22px}}
 """
 
@@ -60,34 +71,41 @@ T = {
   skip="Zum Inhalt",
   eyebrow="FÜR REISEBÜROS, REISEVERANSTALTER &amp; BUSREISEN",
   h1="Mobiles Internet für eure Gruppen.<br><em>Ab der ersten Minute.</em>",
-  intro="Eure Reisenden installieren die eSIM vor der Abfahrt und sind bei der Ankunft online – ohne SIM-Kauf vor Ort und ohne Roaming-Überraschung. Ihr bekommt dafür eine Test-eSIM, einen eigenen Rabattcode und eine Provision.",
+  intro="Eure Reisenden installieren die eSIM vor der Abfahrt und sind bei der Ankunft online – ohne SIM-Kauf vor Ort und ohne Roaming-Überraschung. Ihr bekommt dafür eine Test-eSIM, einen eigenen Rabattcode und ab 20 eSIMs bis zu 30 % Mengenrabatt.",
   cta1="Partneranfrage senden", cta2="Test-eSIM anfordern",
   card_eyebrow="WAS IHR BEKOMMT",
   card=[("1","Kostenlose Test-eSIM","Zum Ausprobieren im Team, bevor ihr sie empfehlt."),
         ("%","Eigener Rabattcode","Für eure Kundinnen und Kunden, dazu Provision auf jede Buchung über euren Link."),
-        ("↗","Gruppenangebot","Ziel, Termin und Teilnehmerzahl nennen – ihr bekommt ein Angebot.")],
+        ("↗","Mengenrabatt","20–50 eSIMs: 25 % Rabatt. 51–100 eSIMs: 30 % Rabatt auf die Preise im Shop.")],
   offers_eyebrow="DREI WEGE ZUR ZUSAMMENARBEIT", offers_h2="Fangt klein an. <em>Oder gleich mit der ganzen Gruppe.</em>",
   offers=[("01","Test-eSIM","Wir schicken euch eine kostenlose eSIM für ein Reiseziel eurer Wahl. So seht ihr selbst, wie Kauf, QR-Code und Installation ablaufen.","Test-eSIM anfordern ↗","test"),
           ("02","Rabattcode &amp; Provision","Ihr bekommt einen eigenen Code für eure Reisenden und einen Partnerlink. Für jede Buchung über euren Link erhaltet ihr eine Provision. Konditionen stimmen wir mit euch ab.","Code anfragen ↗","code"),
-          ("03","Gruppenanfrage","Für eine konkrete Reise stellen wir die eSIMs gesammelt zusammen: ein Angebot, eine Zahlung, die QR-Codes für alle Teilnehmenden.","Gruppe anfragen ↗","group")],
+          ("03","Gruppenbestellung","Ab 20 eSIMs bestellt ihr gesammelt mit Mengenrabatt: eine Rechnung, eine Zahlung, alle eSIMs mit Übersicht und Anleitung.","Gruppe bestellen ↗","group")],
+  grp_eyebrow="GRUPPENBESTELLUNG", grp_h2="Ab 20 eSIMs <em>mit Mengenrabatt.</em>",
+  grp_note="Rabatt auf die Preise, die im Shop für das jeweilige Paket angezeigt werden. Über 100 eSIMs: Preis auf Anfrage.",
+  tiers=[("20–50 eSIMs","−25 %"),("51–100 eSIMs","−30 %")],
+  steps=[("Bestellliste","Ihr nennt Reiseziel, Paket, Anzahl und Reisetermin – gern mit Namen der Teilnehmenden."),
+         ("Rechnung","Wir schicken euch die Rechnung mit dem Mengenrabatt."),
+         ("eSIMs","Nach Zahlungseingang kaufen wir die eSIMs für eure Gruppe."),
+         ("Übergabe","Ihr bekommt alle QR-Codes, eine Übersicht wer welche eSIM hat und eine Installationsanleitung zum Weiterleiten.")],
   uses_eyebrow="TYPISCHE EINSÄTZE", uses_h2="Wo eine eSIM der Gruppe am meisten hilft.",
   uses=[("Balkan-Rundreisen","Eine eSIM für 11 Länder der Region, statt an jeder Grenze neu zu suchen. 3 GB ab 10 €.","/tarife/?land=BALK-11","Balkan-Paket ansehen"),
-        ("Gruppen nach Deutschland","Für Incoming-Gruppen aus dem Ausland: Daten im deutschen Netz ab der Landung.","/esim/deutschland/","eSIM Deutschland"),
+        ("Fernreisen","Pakete für einzelne Länder wie USA, Japan, Thailand oder Türkei – für Gruppen- und Studienreisen.","/tarife/","Reiseziele ansehen"),
         ("Europa-Rundreisen","Ein Paket für mehrere EU-Länder – praktisch bei Bus- und Städtereisen.","/esim/europa/","eSIM Europa"),
-        ("Klassen- &amp; Vereinsfahrten","Kein Vertrag und kein Abo: Jede Person bekommt nur das Paket für die Reise.","/tarife/","Alle Reiseziele")],
+        ("Klassen- &amp; Vereinsfahrten","Kein Vertrag und kein Abo: Jede Person bekommt nur das Paket für die Reise.","/kompatibilitaet/","Geräte prüfen")],
   form_eyebrow="PARTNERANFRAGE", form_h2="Erzählt uns kurz von euren Reisen.",
   form_intro="Wir melden uns innerhalb eines Werktags per E-Mail mit einem Vorschlag. Die Anfrage ist unverbindlich.",
   contact='Lieber direkt? Schreibt an <a href="mailto:support@sofortnetz.de?subject=Partneranfrage%20Reiseb%C3%BCro">support@sofortnetz.de</a>. Wir antworten auf Deutsch, Englisch und Bosnisch/Kroatisch/Serbisch.',
   f_company="Firma *", f_name="Ansprechperson *", f_email="E-Mail *", f_country="Land *",
   f_type="Art des Unternehmens *",
   types=["Reisebüro","Reiseveranstalter","Busreiseunternehmen","Incoming-Agentur","Schule / Verein","Sonstiges"],
-  f_groups="Gruppen pro Jahr",
-  groups=["unter 5","5–20","20–50","über 50"],
+  f_groups="eSIMs pro Reise (ca.)",
+  groups=["unter 20","20–50","51–100","über 100"],
   f_dest="Hauptreiseziele", f_dest_ph="z. B. Kroatien, Montenegro, Deutschland",
   f_phone="Telefon / WhatsApp", f_phone_ph="mit Ländervorwahl, optional",
   f_interest="Interesse an",
-  interest=[("test","Test-eSIM"),("code","Rabattcode &amp; Provision"),("group","Gruppenanfrage")],
-  f_msg="Nachricht", f_msg_ph="Nächste Reise, Termin, Teilnehmerzahl …",
+  interest=[("test","Test-eSIM"),("code","Rabattcode &amp; Provision"),("group","Gruppenbestellung (ab 20 eSIMs)")],
+  f_msg="Nachricht", f_msg_ph="Reiseziel, Termin, Anzahl eSIMs, gewünschtes Paket …",
   f_consent='Ich bin einverstanden, dass SofortNetz meine Angaben zur Bearbeitung dieser Anfrage speichert und mich dazu kontaktiert. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>. *',
   f_news="Ich möchte gelegentlich Partner-Infos und Angebote per E-Mail erhalten (jederzeit abbestellbar).",
   submit="Anfrage senden", choose="Bitte wählen",
@@ -97,6 +115,8 @@ T = {
   err_fields="Bitte füllt alle Pflichtfelder aus und bestätigt die Einwilligung.",
   faq_eyebrow="HÄUFIGE FRAGEN", faq_h2="Was Reisebüros meistens wissen wollen.",
   faq=[("Was kostet die Zusammenarbeit?","Nichts. Es gibt keine Grundgebühr und keine Mindestabnahme. Eure Reisenden zahlen nur das Paket, das sie buchen."),
+       ("Wie wird eine Gruppenbestellung bezahlt?","Per Rechnung, die wir nach eurer Bestellliste erstellen. Erst nach Zahlungseingang kaufen wir die eSIMs und schicken sie euch."),
+       ("Wie verteilen wir die eSIMs an die Gruppe?","Ihr bekommt alle QR-Codes, eine Übersicht, welche eSIM zu welcher Person gehört, und eine Installationsanleitung zum Weiterleiten. So gebt ihr jeder Person genau ihre eSIM."),
        ("Welche Handys funktionieren?","Das Gerät muss eSIM unterstützen und darf keine Netzsperre haben. Mit unserem <a href=\"/kompatibilitaet/\">Geräte-Check</a> prüft ihr über 400 Modelle."),
        ("Wie bekommen die Reisenden ihre eSIM?","Nach der Zahlung kommt der QR-Code mit Installationsanleitung per E-Mail, meist innerhalb weniger Minuten. Ein Versand ist nicht nötig."),
        ("Ist eine Telefonnummer dabei?","Nein. Unsere Pakete sind reine Datentarife. Anrufe und Nachrichten laufen über Apps wie WhatsApp, die eigene Nummer bleibt auf der normalen SIM erreichbar."),
@@ -108,34 +128,41 @@ T = {
   skip="Skip to content",
   eyebrow="FOR TRAVEL AGENCIES, TOUR OPERATORS &amp; COACH TOURS",
   h1="Mobile data for your groups.<br><em>From the first minute.</em>",
-  intro="Your travellers install the eSIM before departure and are online when they land – no SIM shopping on arrival and no roaming surprises. You get a test eSIM, your own discount code and commission.",
+  intro="Your travellers install the eSIM before departure and are online when they land – no SIM shopping on arrival and no roaming surprises. You get a test eSIM, your own discount code and up to 30 % volume discount from 20 eSIMs.",
   cta1="Send a partner request", cta2="Request a test eSIM",
   card_eyebrow="WHAT YOU GET",
   card=[("1","Free test eSIM","Try it in your team before you recommend it."),
         ("%","Your own discount code","For your customers, plus commission on every booking through your link."),
-        ("↗","Group quote","Tell us destination, dates and group size – we send you an offer.")],
+        ("↗","Volume discount","20–50 eSIMs: 25 % off. 51–100 eSIMs: 30 % off the prices in our shop.")],
   offers_eyebrow="THREE WAYS TO WORK TOGETHER", offers_h2="Start small. <em>Or with the whole group.</em>",
   offers=[("01","Test eSIM","We send you a free eSIM for a destination of your choice, so you can see for yourself how buying, the QR code and installation work.","Request a test eSIM ↗","test"),
           ("02","Discount code &amp; commission","You get your own code for your travellers and a partner link. Every booking through your link earns you a commission. We agree the terms with you.","Ask for a code ↗","code"),
-          ("03","Group request","For a specific trip we put the eSIMs together for you: one offer, one payment, QR codes for every participant.","Request a group offer ↗","group")],
+          ("03","Group order","From 20 eSIMs you order in one go with a volume discount: one invoice, one payment, every eSIM with an overview and instructions.","Place a group order ↗","group")],
+  grp_eyebrow="GROUP ORDERS", grp_h2="From 20 eSIMs <em>with a volume discount.</em>",
+  grp_note="Discount on the price shown in our shop for each plan. Over 100 eSIMs: price on request.",
+  tiers=[("20–50 eSIMs","−25 %"),("51–100 eSIMs","−30 %")],
+  steps=[("Order list","Tell us destination, plan, quantity and travel dates – with participants' names if you like."),
+         ("Invoice","We send you the invoice with the volume discount."),
+         ("eSIMs","Once the payment has arrived, we buy the eSIMs for your group."),
+         ("Hand-over","You get every QR code, an overview of who has which eSIM and installation instructions to pass on.")],
   uses_eyebrow="TYPICAL USES", uses_h2="Where an eSIM helps a group most.",
   uses=[("Balkan round trips","One eSIM for 11 countries in the region instead of a new SIM at every border. 3 GB from €10.","/tarife/?land=BALK-11","See the Balkan plan"),
-        ("Groups visiting Germany","For incoming groups from abroad: data on a German network from landing.","/esim/deutschland/","eSIM Germany"),
+        ("Long-haul trips","Single-country plans such as the USA, Japan, Thailand or Turkey – for group and study tours.","/tarife/","See destinations"),
         ("Europe tours","One plan for several EU countries – handy for coach and city tours.","/esim/europa/","eSIM Europe"),
-        ("School &amp; club trips","No contract, no subscription: each person only gets the plan for the trip.","/tarife/","All destinations")],
+        ("School &amp; club trips","No contract, no subscription: each person only gets the plan for the trip.","/kompatibilitaet/","Check devices")],
   form_eyebrow="PARTNER REQUEST", form_h2="Tell us briefly about your trips.",
   form_intro="We reply within one working day by email with a proposal. The request is not binding.",
   contact='Prefer email? Write to <a href="mailto:support@sofortnetz.de?subject=Partner%20request%20travel%20agency">support@sofortnetz.de</a>. We reply in English, German and Bosnian/Croatian/Serbian.',
   f_company="Company *", f_name="Contact person *", f_email="Email *", f_country="Country *",
   f_type="Type of business *",
   types=["Travel agency","Tour operator","Coach tour company","Incoming agency","School / club","Other"],
-  f_groups="Groups per year",
-  groups=["under 5","5–20","20–50","over 50"],
+  f_groups="eSIMs per trip (approx.)",
+  groups=["under 20","20–50","51–100","over 100"],
   f_dest="Main destinations", f_dest_ph="e.g. Croatia, Montenegro, Germany",
   f_phone="Phone / WhatsApp", f_phone_ph="with country code, optional",
   f_interest="Interested in",
-  interest=[("test","Test eSIM"),("code","Discount code &amp; commission"),("group","Group request")],
-  f_msg="Message", f_msg_ph="Next trip, dates, group size …",
+  interest=[("test","Test eSIM"),("code","Discount code &amp; commission"),("group","Group order (20+ eSIMs)")],
+  f_msg="Message", f_msg_ph="Destination, dates, number of eSIMs, preferred plan …",
   f_consent='I agree that SofortNetz stores my details to handle this request and contacts me about it. More in the <a href="/datenschutz">privacy policy</a>. *',
   f_news="I would like to receive occasional partner news and offers by email (unsubscribe at any time).",
   submit="Send request", choose="Please choose",
@@ -145,6 +172,8 @@ T = {
   err_fields="Please fill in all required fields and confirm your consent.",
   faq_eyebrow="FAQ", faq_h2="What travel agencies usually ask.",
   faq=[("What does working with you cost?","Nothing. There is no fee and no minimum volume. Your travellers only pay for the plan they book."),
+       ("How is a group order paid?","By invoice, which we prepare from your order list. We buy the eSIMs and send them to you once the payment has arrived."),
+       ("How do we hand the eSIMs out to the group?","You get every QR code, an overview of which eSIM belongs to which person, and installation instructions to pass on. That way each person gets exactly their eSIM."),
        ("Which phones work?","The device must support eSIM and must not be network-locked. Our <a href=\"/kompatibilitaet/\">device check</a> covers more than 400 models."),
        ("How do travellers get their eSIM?","After payment the QR code with installation instructions arrives by email, usually within a few minutes. Nothing is shipped."),
        ("Is a phone number included?","No. Our plans are data only. Calls and messages work through apps such as WhatsApp, and the traveller's own number stays reachable on their normal SIM."),
@@ -174,6 +203,8 @@ def page(lang):
     types = "".join(f"<option>{x}</option>" for x in t["types"])
     groups = "".join(f"<option>{x}</option>" for x in t["groups"])
     interest = "".join(f'<label class="chip"><input type="checkbox" name="interest" value="{k}">{l}</label>' for k, l in t["interest"])
+    tiers = "".join(f"<div><span>{a}</span><b>{b}</b></div>" for a, b in t["tiers"])
+    steps = "".join(f"<li><span><b>{h}</b><p>{p}</p></span></li>" for h, p in t["steps"])
     faq = "".join(f"<details><summary>{q}<span>+</span></summary><p>{a}</p></details>" for q, a in t["faq"])
     msgs = {k: t[k] for k in ("sending", "ok", "err", "err_fields")}
     import json
@@ -182,6 +213,7 @@ def page(lang):
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}"><link rel="alternate" hreflang="de" href="https://sofortnetz.de/reisebueros/"><link rel="alternate" hreflang="en" href="https://sofortnetz.de/en/travel-agencies/"><link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/travel-agencies/"><link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261213-i18n" defer></script><script src="/b2b.js?v=20261214" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
 <section class="wrap b2b-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions"><a class="button green" href="#anfrage">{t['cta1']} <span>↗</span></a><a class="button outline" href="#anfrage" data-interest="test">{t['cta2']}</a></div></div><aside class="b2b-card"><p class="eyebrow">{t['card_eyebrow']}</p><ul>{card}</ul></aside></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['offers_eyebrow']}</p><h2>{t['offers_h2']}</h2></div></div><div class="b2b-offers">{offers}</div></section>
+<section class="section wrap b2b-group" id="gruppen"><div><p class="eyebrow">{t['grp_eyebrow']}</p><h2>{t['grp_h2']}</h2><div class="b2b-tiers">{tiers}</div><p class="b2b-note">{t['grp_note']}</p></div><ol class="b2b-steps">{steps}</ol></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['uses_eyebrow']}</p><h2>{t['uses_h2']}</h2></div></div><div class="b2b-uses">{uses}</div></section>
 <section class="section wrap b2b-form-wrap" id="anfrage"><div><p class="eyebrow">{t['form_eyebrow']}</p><h2>{t['form_h2']}</h2><p>{t['form_intro']}</p><p class="b2b-contact">{t['contact']}</p></div>
 <form class="b2b-form" id="b2b-form" novalidate data-msgs='{e(json.dumps(msgs, ensure_ascii=False))}'>

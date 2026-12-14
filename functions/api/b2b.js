@@ -14,7 +14,7 @@ const CONFIRM = {
   en: { subject: 'Your partner request at SofortNetz',
         body: (n) => `<p>Hello ${n},</p><p>thank you for your request. It has reached us and we will get back to you within one working day with a proposal.</p><p>Best regards<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` }
 };
-const INTEREST = { test: 'Test-eSIM', code: 'Rabattcode & Provision', group: 'Gruppenanfrage' };
+const INTEREST = { test: 'Test-eSIM', code: 'Rabattcode & Provision', group: 'Gruppenbestellung (ab 20)' };
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
@@ -61,7 +61,7 @@ export async function onRequestPost({ request, env }) {
 
   const rows = [
     ['Firma', r.company], ['Ansprechperson', r.name], ['E-Mail', r.email], ['Land', r.country],
-    ['Art', r.type], ['Gruppen pro Jahr', r.groups], ['Reiseziele', r.destinations], ['Telefon/WhatsApp', r.phone],
+    ['Art', r.type], ['eSIMs pro Reise', r.groups], ['Reiseziele', r.destinations], ['Telefon/WhatsApp', r.phone],
     ['Interesse', r.interest.map((k) => INTEREST[k]).join(', ')], ['Partner-Infos per E-Mail', r.news ? 'ja' : 'nein'],
     ['Seite', r.lang === 'de' ? '/reisebueros/' : '/en/travel-agencies/'], ['Nachricht', r.message]
   ];
