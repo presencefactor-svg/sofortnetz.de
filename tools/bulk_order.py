@@ -12,11 +12,12 @@ writes into out/:
     python3 tools/bulk_order.py --guides --out out/     installation guide PDF, every language
     python3 tools/bulk_order.py --templates --out out/  empty order list (XLSX) to send to the agency, every language
 
-CSV columns (header names are not case-sensitive): name, plan, iccid, and either lpa
+CSV columns (header names are not case-sensitive): name, plan, iccid, optional link (one-click install link;
+without it the Apple universal link is built from the LPA), and either lpa
 (LPA:1$smdp.address$ACTIVATIONCODE, as in the supplier's export) or smdp + code.
 Customer data never goes into this repository: keep CSVs and output outside it.
 """
-import argparse, csv, datetime, pathlib, sys
+import argparse, csv, datetime, pathlib, sys, urllib.parse
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -42,7 +43,8 @@ INK, MUTED, BLUE, LINE, SOFT = HexColor("#0A1020"), HexColor("#55657A"), HexColo
 SUPPORT = "support@sofortnetz.de"
 
 L = {
- "en": dict(cover="eSIM group order", order="Order", agency="Agency", date="Date", count="eSIMs",
+ "en": dict(oneclick="One-click installation on iPhone (iOS 17.4 or newer): tap the link on your phone.", oneclick_link="Install eSIM now",
+   cover="eSIM group order", order="Order", agency="Agency", date="Date", count="eSIMs",
    th=["No.", "Traveller", "Plan", "ICCID"], your="Your eSIM",
    scan="Scan this QR code with the phone you will travel with. Install the eSIM before departure, on Wi-Fi.",
    manual="Manual installation (if scanning is not possible)", smdp="SM-DP+ address", code="Activation code",
@@ -52,10 +54,11 @@ L = {
    tips=["Each QR code can be installed only once – do not delete the eSIM after installing it.", "The plan is mobile data only. Your number stays on your own SIM; calls and messages work through apps such as WhatsApp."],
    support="Questions: " + SUPPORT, guide_title="Installing your eSIM",
    guide_intro="Your travel company has given you a personal eSIM with a QR code. Install it before departure while you are connected to Wi-Fi.",
-   sheet=["No.", "Traveller", "Plan", "ICCID", "SM-DP+ address", "Activation code", "Handed over", "Installed", "Notes"],
+   sheet=["No.", "Traveller", "Plan", "ICCID", "SM-DP+ address", "Activation code", "Install link", "Handed over", "Installed", "Notes"],
    orderlist=["No.", "Traveller name", "Destination / plan", "Travel date", "Phone model (optional)", "Email (optional)"],
    orderlist_title="eSIM group order – order list", orderlist_note="One row per traveller. Send the completed list to " + SUPPORT + "."),
- "de": dict(cover="eSIM-Gruppenbestellung", order="Bestellung", agency="Reisebüro", date="Datum", count="eSIMs",
+ "de": dict(oneclick="Ein-Klick-Installation auf dem iPhone (iOS 17.4 oder neuer): Link auf dem Handy antippen.", oneclick_link="eSIM jetzt installieren",
+   cover="eSIM-Gruppenbestellung", order="Bestellung", agency="Reisebüro", date="Datum", count="eSIMs",
    th=["Nr.", "Reisende/r", "Paket", "ICCID"], your="Deine eSIM",
    scan="Scanne diesen QR-Code mit dem Handy, mit dem du reist. Installiere die eSIM vor der Abreise im WLAN.",
    manual="Manuelle Installation (falls Scannen nicht möglich ist)", smdp="SM-DP+-Adresse", code="Aktivierungscode",
@@ -65,10 +68,11 @@ L = {
    tips=["Jeder QR-Code lässt sich nur einmal installieren – die eSIM nach der Installation nicht löschen.", "Das Paket enthält nur mobile Daten. Deine Nummer bleibt auf deiner eigenen SIM; Anrufe und Nachrichten laufen über Apps wie WhatsApp."],
    support="Fragen: " + SUPPORT, guide_title="So installierst du deine eSIM",
    guide_intro="Dein Reiseveranstalter hat dir eine persönliche eSIM mit QR-Code gegeben. Installiere sie vor der Abreise, während du mit dem WLAN verbunden bist.",
-   sheet=["Nr.", "Reisende/r", "Paket", "ICCID", "SM-DP+-Adresse", "Aktivierungscode", "Übergeben", "Installiert", "Notizen"],
+   sheet=["Nr.", "Reisende/r", "Paket", "ICCID", "SM-DP+-Adresse", "Aktivierungscode", "Installationslink", "Übergeben", "Installiert", "Notizen"],
    orderlist=["Nr.", "Name", "Reiseziel / Paket", "Reisedatum", "Handymodell (optional)", "E-Mail (optional)"],
    orderlist_title="eSIM-Gruppenbestellung – Bestellliste", orderlist_note="Eine Zeile pro reisende Person. Die ausgefüllte Liste an " + SUPPORT + " senden."),
- "sr": dict(cover="Grupna eSIM narudžba", order="Narudžba", agency="Agencija", date="Datum", count="eSIM-ova",
+ "sr": dict(oneclick="Instalacija jednim klikom na iPhoneu (iOS 17.4 ili noviji): dodirnite link na telefonu.", oneclick_link="Instalirajte eSIM",
+   cover="Grupna eSIM narudžba", order="Narudžba", agency="Agencija", date="Datum", count="eSIM-ova",
    th=["Br.", "Putnik", "Paket", "ICCID"], your="Vaš eSIM",
    scan="Skenirajte ovaj QR kod telefonom s kojim putujete. Instalirajte eSIM pre polaska, preko Wi-Fi mreže.",
    manual="Ručna instalacija (ako skeniranje nije moguće)", smdp="SM-DP+ adresa", code="Aktivacioni kod",
@@ -78,10 +82,11 @@ L = {
    tips=["Svaki QR kod može se instalirati samo jednom – ne brišite eSIM posle instalacije.", "Paket sadrži samo mobilne podatke. Vaš broj ostaje na vašoj SIM kartici; pozivi i poruke idu preko aplikacija kao što je WhatsApp."],
    support="Pitanja: " + SUPPORT, guide_title="Kako da instalirate eSIM",
    guide_intro="Vaša turistička agencija vam je dala lični eSIM s QR kodom. Instalirajte ga pre polaska, dok ste povezani na Wi-Fi.",
-   sheet=["Br.", "Putnik", "Paket", "ICCID", "SM-DP+ adresa", "Aktivacioni kod", "Predato", "Instalirano", "Napomena"],
+   sheet=["Br.", "Putnik", "Paket", "ICCID", "SM-DP+ adresa", "Aktivacioni kod", "Link za instalaciju", "Predato", "Instalirano", "Napomena"],
    orderlist=["Br.", "Ime i prezime", "Destinacija / paket", "Datum putovanja", "Model telefona (opciono)", "E-mail (opciono)"],
    orderlist_title="Grupna eSIM narudžba – lista", orderlist_note="Jedan red po putniku. Popunjenu listu pošaljite na " + SUPPORT + "."),
- "tr": dict(cover="Grup eSIM siparişi", order="Sipariş", agency="Acente", date="Tarih", count="eSIM",
+ "tr": dict(oneclick="iPhone'da tek tıkla kurulum (iOS 17.4 veya üstü): bağlantıya telefonunuzda dokunun.", oneclick_link="eSIM'i şimdi kurun",
+   cover="Grup eSIM siparişi", order="Sipariş", agency="Acente", date="Tarih", count="eSIM",
    th=["No", "Yolcu", "Paket", "ICCID"], your="eSIM'iniz",
    scan="Bu QR kodunu seyahat edeceğiniz telefonla tarayın. eSIM'i yola çıkmadan önce Wi-Fi'ye bağlıyken kurun.",
    manual="Manuel kurulum (tarama mümkün değilse)", smdp="SM-DP+ adresi", code="Etkinleştirme kodu",
@@ -91,10 +96,11 @@ L = {
    tips=["Her QR kodu yalnızca bir kez kurulabilir – kurulumdan sonra eSIM'i silmeyin.", "Paket yalnızca mobil veri içerir. Numaranız kendi SIM kartınızda kalır; aramalar ve mesajlar WhatsApp gibi uygulamalarla yapılır."],
    support="Sorular: " + SUPPORT, guide_title="eSIM'inizi nasıl kurarsınız",
    guide_intro="Seyahat acenteniz size QR kodlu kişisel bir eSIM verdi. Yola çıkmadan önce, Wi-Fi'ye bağlıyken kurun.",
-   sheet=["No", "Yolcu", "Paket", "ICCID", "SM-DP+ adresi", "Etkinleştirme kodu", "Teslim edildi", "Kuruldu", "Notlar"],
+   sheet=["No", "Yolcu", "Paket", "ICCID", "SM-DP+ adresi", "Etkinleştirme kodu", "Kurulum bağlantısı", "Teslim edildi", "Kuruldu", "Notlar"],
    orderlist=["No", "Ad soyad", "Destinasyon / paket", "Seyahat tarihi", "Telefon modeli (isteğe bağlı)", "E-posta (isteğe bağlı)"],
    orderlist_title="Grup eSIM siparişi – sipariş listesi", orderlist_note="Her yolcu için bir satır. Doldurulan listeyi " + SUPPORT + " adresine gönderin."),
- "mk": dict(cover="Групна eSIM нарачка", order="Нарачка", agency="Агенција", date="Датум", count="eSIM",
+ "mk": dict(oneclick="Инсталација со еден клик на iPhone (iOS 17.4 или понов): допрете го линкот на телефонот.", oneclick_link="Инсталирајте го eSIM",
+   cover="Групна eSIM нарачка", order="Нарачка", agency="Агенција", date="Датум", count="eSIM",
    th=["Бр.", "Патник", "Пакет", "ICCID"], your="Вашиот eSIM",
    scan="Скенирајте го овој QR-код со телефонот со кој патувате. Инсталирајте го eSIM пред поаѓање, преку Wi-Fi.",
    manual="Рачна инсталација (ако скенирањето не е можно)", smdp="SM-DP+ адреса", code="Код за активација",
@@ -104,10 +110,11 @@ L = {
    tips=["Секој QR-код може да се инсталира само еднаш – не го бришете eSIM по инсталацијата.", "Пакетот содржи само мобилни податоци. Вашиот број останува на вашата SIM-картичка; повиците и пораките одат преку апликации како WhatsApp."],
    support="Прашања: " + SUPPORT, guide_title="Како да го инсталирате eSIM",
    guide_intro="Вашата туристичка агенција ви даде личен eSIM со QR-код. Инсталирајте го пред поаѓање, додека сте поврзани на Wi-Fi.",
-   sheet=["Бр.", "Патник", "Пакет", "ICCID", "SM-DP+ адреса", "Код за активација", "Предадено", "Инсталирано", "Забелешки"],
+   sheet=["Бр.", "Патник", "Пакет", "ICCID", "SM-DP+ адреса", "Код за активација", "Линк за инсталација", "Предадено", "Инсталирано", "Забелешки"],
    orderlist=["Бр.", "Име и презиме", "Дестинација / пакет", "Датум на патување", "Модел на телефон (по избор)", "Е-пошта (по избор)"],
    orderlist_title="Групна eSIM нарачка – листа", orderlist_note="Еден ред по патник. Пополнетата листа испратете ја на " + SUPPORT + "."),
- "pl": dict(cover="Grupowe zamówienie eSIM", order="Zamówienie", agency="Biuro podróży", date="Data", count="eSIM",
+ "pl": dict(oneclick="Instalacja jednym kliknięciem na iPhonie (iOS 17.4 lub nowszy): dotknij linku w telefonie.", oneclick_link="Zainstaluj eSIM",
+   cover="Grupowe zamówienie eSIM", order="Zamówienie", agency="Biuro podróży", date="Data", count="eSIM",
    th=["Nr", "Podróżny", "Pakiet", "ICCID"], your="Twoja eSIM",
    scan="Zeskanuj ten kod QR telefonem, z którym podróżujesz. Zainstaluj eSIM przed wyjazdem, przez Wi-Fi.",
    manual="Instalacja ręczna (jeśli skanowanie nie jest możliwe)", smdp="Adres SM-DP+", code="Kod aktywacyjny",
@@ -117,7 +124,7 @@ L = {
    tips=["Każdy kod QR można zainstalować tylko raz – nie usuwaj eSIM po instalacji.", "Pakiet obejmuje tylko transmisję danych. Twój numer zostaje na Twojej karcie SIM; połączenia i wiadomości działają przez aplikacje takie jak WhatsApp."],
    support="Pytania: " + SUPPORT, guide_title="Jak zainstalować eSIM",
    guide_intro="Twoje biuro podróży przekazało Ci osobistą eSIM z kodem QR. Zainstaluj ją przed wyjazdem, będąc połączonym z Wi-Fi.",
-   sheet=["Nr", "Podróżny", "Pakiet", "ICCID", "Adres SM-DP+", "Kod aktywacyjny", "Przekazano", "Zainstalowano", "Uwagi"],
+   sheet=["Nr", "Podróżny", "Pakiet", "ICCID", "Adres SM-DP+", "Kod aktywacyjny", "Link do instalacji", "Przekazano", "Zainstalowano", "Uwagi"],
    orderlist=["Nr", "Imię i nazwisko", "Kierunek / pakiet", "Data podróży", "Model telefonu (opcjonalnie)", "E-mail (opcjonalnie)"],
    orderlist_title="Grupowe zamówienie eSIM – lista", orderlist_note="Jeden wiersz na podróżnego. Wypełnioną listę wyślij na " + SUPPORT + "."),
 }
@@ -140,8 +147,10 @@ def read_rows(path):
                 lpa = f"LPA:1${smdp}${code}"
             if not lpa:
                 sys.exit(f"row without lpa or smdp+code: {r}")
+            link = r.get("link") or ("https://esimsetup.apple.com/esim_qrcode_provisioning?carddata="
+                                     + urllib.parse.quote(lpa, safe=":$"))
             rows.append(dict(name=r.get("name") or r.get("traveller") or "", plan=r.get("plan", ""),
-                             iccid=r.get("iccid", ""), lpa=lpa, smdp=smdp, code=code))
+                             iccid=r.get("iccid", ""), lpa=lpa, smdp=smdp, code=code, link=link))
     return rows
 
 
@@ -229,7 +238,14 @@ def order_pdf(rows, a, t, out):
         c.setStrokeColor(LINE); c.roundRect(M, y - q - 8 * mm, q + 8 * mm, q + 8 * mm, 4 * mm, stroke=1, fill=0)
         draw_qr(c, r["lpa"], M + 4 * mm, y - q - 4 * mm, q)
         x2, wtxt = M + q + 16 * mm, W - 2 * M - q - 16 * mm
-        yy = text(c, x2, y - 4, t["scan"], 10.5, width=wtxt, leading=15) - 8
+        yy = text(c, x2, y - 4, t["scan"], 10.5, width=wtxt, leading=15) - 6
+        yy = text(c, x2, yy, t["oneclick"], 9, color=MUTED, width=wtxt, leading=12) - 4
+        bw, bh = min(wtxt, 62 * mm), 9 * mm
+        c.setFillColor(BLUE); c.roundRect(x2, yy - bh + 3 * mm, bw, bh, 2 * mm, stroke=0, fill=1)
+        c.setFillColor(HexColor("#FFFFFF")); c.setFont("Sans-Bold", 10.5)
+        c.drawCentredString(x2 + bw / 2, yy - bh / 2 + 1.2 * mm, t["oneclick_link"] + "  ↗")
+        c.linkURL(r["link"], (x2, yy - bh + 3 * mm, x2 + bw, yy + 3 * mm), relative=0)
+        yy -= bh + 8
         yy = text(c, x2, yy, t["manual"], 9, "Sans-Bold", MUTED, width=wtxt) - 2
         for label, val in ((t["smdp"], r["smdp"]), (t["code"], r["code"]), ("ICCID", r["iccid"])):
             yy = text(c, x2, yy, label, 8.5, color=MUTED)
@@ -266,9 +282,10 @@ def overview_xlsx(rows, a, t, out):
     for k, v in ((t["order"], a.order), (t["agency"], a.agency), (t["date"], a.date), (t["count"], len(rows))):
         ws.append([k, v]); ws.cell(row=ws.max_row, column=1).font = Font(color="55657A")
     ws.append([])
-    ws.append([]); style_sheet(ws, t["sheet"], [6, 28, 26, 24, 30, 34, 13, 12, 30])
+    ws.append([]); style_sheet(ws, t["sheet"], [6, 28, 26, 24, 30, 34, 22, 13, 12, 30])
     for i, r in enumerate(rows, 1):
-        ws.append([i, r["name"], r["plan"], r["iccid"], r["smdp"], r["code"], "", "", ""])
+        ws.append([i, r["name"], r["plan"], r["iccid"], r["smdp"], r["code"], t["oneclick_link"], "", "", ""])
+        cell = ws.cell(row=ws.max_row, column=7); cell.hyperlink = r["link"]; cell.font = Font(color="1D4ED8", underline="single")
     wb.save(out)
 
 
