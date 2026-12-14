@@ -12,8 +12,17 @@ const CONFIRM = {
   de: { subject: 'Eure Partneranfrage bei SofortNetz',
         body: (n) => `<p>Hallo ${n},</p><p>danke für eure Anfrage. Sie ist bei uns angekommen, wir melden uns innerhalb eines Werktags mit einem Vorschlag.</p><p>Viele Grüße<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` },
   en: { subject: 'Your partner request at SofortNetz',
-        body: (n) => `<p>Hello ${n},</p><p>thank you for your request. It has reached us and we will get back to you within one working day with a proposal.</p><p>Best regards<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` }
+        body: (n) => `<p>Hello ${n},</p><p>thank you for your request. It has reached us and we will get back to you within one working day with a proposal.</p><p>Best regards<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` },
+  tr: { subject: 'SofortNetz iş ortaklığı talebiniz',
+        body: (n) => `<p>Merhaba ${n},</p><p>talebiniz için teşekkürler. Talebiniz bize ulaştı; bir iş günü içinde bir öneriyle size dönüyoruz.</p><p>Saygılarımızla<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` },
+  sr: { subject: 'Vaš upit za saradnju sa SofortNetzom',
+        body: (n) => `<p>Poštovani/a ${n},</p><p>hvala na upitu. Stigao je do nas i javićemo vam se s predlogom u roku od jednog radnog dana.</p><p>Srdačan pozdrav<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` },
+  mk: { subject: 'Вашето барање за соработка со SofortNetz',
+        body: (n) => `<p>Почитувани ${n},</p><p>ви благодариме за барањето. Пристигна кај нас и ќе ви одговориме со предлог во рок од еден работен ден.</p><p>Со почит<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` },
+  pl: { subject: 'Wasze zapytanie partnerskie w SofortNetz',
+        body: (n) => `<p>Dzień dobry ${n},</p><p>dziękujemy za zapytanie. Dotarło do nas i w ciągu jednego dnia roboczego odpowiemy z propozycją.</p><p>Pozdrawiamy<br>SofortNetz<br><a href="https://sofortnetz.de">sofortnetz.de</a></p>` }
 };
+const PAGES = { de: '/reisebueros/', en: '/en/travel-agencies/', tr: '/tr/seyahat-acenteleri/', sr: '/sr/turisticke-agencije/', mk: '/mk/turisticki-agencii/', pl: '/pl/biura-podrozy/' };
 const INTEREST = { test: 'Test-eSIM', code: 'Rabattcode & Provision', group: 'Gruppenbestellung (ab 20)' };
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -48,7 +57,7 @@ export async function onRequestPost({ request, env }) {
   if (d.website) return json({ ok: true }); // honeypot
 
   const r = {
-    lang: d.lang === 'de' ? 'de' : 'en',
+    lang: PAGES[d.lang] ? d.lang : 'en', currency: d.currency === 'GBP' ? 'GBP' : 'EUR',
     company: clip(d.company, 120), name: clip(d.name, 100), email: clip(d.email, 254).toLowerCase(),
     country: clip(d.country, 60), type: clip(d.type, 60), groups: clip(d.groups, 30),
     destinations: clip(d.destinations, 200), phone: clip(d.phone, 30), message: clip(d.message, 2000),
@@ -61,9 +70,9 @@ export async function onRequestPost({ request, env }) {
 
   const rows = [
     ['Firma', r.company], ['Ansprechperson', r.name], ['E-Mail', r.email], ['Land', r.country],
-    ['Art', r.type], ['eSIMs pro Reise', r.groups], ['Reiseziele', r.destinations], ['Telefon/WhatsApp', r.phone],
+    ['Art', r.type], ['eSIMs pro Reise', r.groups], ['Rechnungswährung', r.currency], ['Reiseziele', r.destinations], ['Telefon/WhatsApp', r.phone],
     ['Interesse', r.interest.map((k) => INTEREST[k]).join(', ')], ['Partner-Infos per E-Mail', r.news ? 'ja' : 'nein'],
-    ['Seite', r.lang === 'de' ? '/reisebueros/' : '/en/travel-agencies/'], ['Nachricht', r.message]
+    ['Seite', PAGES[r.lang] + ' (' + r.lang + ')'], ['Nachricht', r.message]
   ];
   const table = rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#555;vertical-align:top">${k}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v || '–')}</td></tr>`).join('');
 

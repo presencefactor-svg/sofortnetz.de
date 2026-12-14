@@ -27,7 +27,7 @@
     var data = {
       lang: document.documentElement.lang,
       company: f.company.value, name: f.name.value, email: f.email.value, country: f.country.value,
-      type: f.type.value, groups: f.groups.value, destinations: f.destinations.value, phone: f.phone.value,
+      type: f.type.value, groups: f.groups.value, currency: f.currency.value, destinations: f.destinations.value, phone: f.phone.value,
       interest: Array.prototype.filter.call(form.querySelectorAll('input[name=interest]'), function (b) { return b.checked; }).map(function (b) { return b.value; }),
       message: f.message.value, consent: f.consent.checked, news: f.news.checked, website: f.website.value
     };

@@ -4,10 +4,15 @@
 Builds reisebueros/index.html (de) and en/travel-agencies/index.html (en) from the texts below.
 The form posts to functions/api/b2b.js (Brevo). Run: python3 tools/b2b.py
 """
-import html, pathlib
+import html, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from b2b_i18n import T_MORE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PATHS = {"de": "/reisebueros/", "en": "/en/travel-agencies/"}
+PATHS = {"de": "/reisebueros/", "en": "/en/travel-agencies/", "tr": "/tr/seyahat-acenteleri/",
+         "sr": "/sr/turisticke-agencije/", "mk": "/mk/turisticki-agencii/", "pl": "/pl/biura-podrozy/"}
+LANG_NAMES = {"de": "Deutsch", "en": "English", "tr": "Türkçe", "sr": "Srpski", "mk": "Македонски", "pl": "Polski"}
+HOMES = {"de": "index.html", "en": "en/index.html", "tr": "tr/index.html", "sr": "sr/index.html", "mk": "mk/index.html", "pl": "pl/index.html"}
 CSS = """
 .b2b-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .b2b-hero .page-intro{padding-bottom:30px}
@@ -82,7 +87,7 @@ T = {
           ("02","Rabattcode &amp; Provision","Ihr bekommt einen eigenen Code für eure Reisenden und einen Partnerlink. Für jede Buchung über euren Link erhaltet ihr eine Provision. Konditionen stimmen wir mit euch ab.","Code anfragen ↗","code"),
           ("03","Gruppenbestellung","Ab 20 eSIMs bestellt ihr gesammelt mit Mengenrabatt: eine Rechnung, eine Zahlung, alle eSIMs mit Übersicht und Anleitung.","Gruppe bestellen ↗","group")],
   grp_eyebrow="GRUPPENBESTELLUNG", grp_h2="Ab 20 eSIMs <em>mit Mengenrabatt.</em>",
-  grp_note="Rabatt auf die Preise, die im Shop für das jeweilige Paket angezeigt werden. Über 100 eSIMs: Preis auf Anfrage.",
+  grp_note="Rabatt auf die Preise, die im Shop für das jeweilige Paket angezeigt werden. Rechnung in EUR oder GBP (GBP zum Tageskurs am Rechnungstag). Über 100 eSIMs: Preis auf Anfrage.",
   tiers=[("20–50 eSIMs","−25 %"),("51–100 eSIMs","−30 %")],
   steps=[("Bestellliste","Ihr nennt Reiseziel, Paket, Anzahl und Reisetermin – gern mit Namen der Teilnehmenden."),
          ("Rechnung","Wir schicken euch die Rechnung mit dem Mengenrabatt."),
@@ -101,6 +106,7 @@ T = {
   types=["Reisebüro","Reiseveranstalter","Busreiseunternehmen","Incoming-Agentur","Schule / Verein","Sonstiges"],
   f_groups="eSIMs pro Reise (ca.)",
   groups=["unter 20","20–50","51–100","über 100"],
+  f_currency="Rechnungswährung",
   f_dest="Hauptreiseziele", f_dest_ph="z. B. Kroatien, Montenegro, Deutschland",
   f_phone="Telefon / WhatsApp", f_phone_ph="mit Ländervorwahl, optional",
   f_interest="Interesse an",
@@ -115,7 +121,7 @@ T = {
   err_fields="Bitte füllt alle Pflichtfelder aus und bestätigt die Einwilligung.",
   faq_eyebrow="HÄUFIGE FRAGEN", faq_h2="Was Reisebüros meistens wissen wollen.",
   faq=[("Was kostet die Zusammenarbeit?","Nichts. Es gibt keine Grundgebühr und keine Mindestabnahme. Eure Reisenden zahlen nur das Paket, das sie buchen."),
-       ("Wie wird eine Gruppenbestellung bezahlt?","Per Rechnung, die wir nach eurer Bestellliste erstellen. Erst nach Zahlungseingang kaufen wir die eSIMs und schicken sie euch."),
+       ("Wie wird eine Gruppenbestellung bezahlt?","Per Rechnung in EUR oder GBP, die wir nach eurer Bestellliste erstellen. Erst nach Zahlungseingang kaufen wir die eSIMs und schicken sie euch."),
        ("Wie verteilen wir die eSIMs an die Gruppe?","Ihr bekommt alle QR-Codes, eine Übersicht, welche eSIM zu welcher Person gehört, und eine Installationsanleitung zum Weiterleiten. So gebt ihr jeder Person genau ihre eSIM."),
        ("Welche Handys funktionieren?","Das Gerät muss eSIM unterstützen und darf keine Netzsperre haben. Mit unserem <a href=\"/kompatibilitaet/\">Geräte-Check</a> prüft ihr über 400 Modelle."),
        ("Wie bekommen die Reisenden ihre eSIM?","Nach der Zahlung kommt der QR-Code mit Installationsanleitung per E-Mail, meist innerhalb weniger Minuten. Ein Versand ist nicht nötig."),
@@ -139,7 +145,7 @@ T = {
           ("02","Discount code &amp; commission","You get your own code for your travellers and a partner link. Every booking through your link earns you a commission. We agree the terms with you.","Ask for a code ↗","code"),
           ("03","Group order","From 20 eSIMs you order in one go with a volume discount: one invoice, one payment, every eSIM with an overview and instructions.","Place a group order ↗","group")],
   grp_eyebrow="GROUP ORDERS", grp_h2="From 20 eSIMs <em>with a volume discount.</em>",
-  grp_note="Discount on the price shown in our shop for each plan. Over 100 eSIMs: price on request.",
+  grp_note="Discount on the price shown in our shop for each plan. Invoice in EUR or GBP (GBP at the exchange rate on the invoice date). Over 100 eSIMs: price on request.",
   tiers=[("20–50 eSIMs","−25 %"),("51–100 eSIMs","−30 %")],
   steps=[("Order list","Tell us destination, plan, quantity and travel dates – with participants' names if you like."),
          ("Invoice","We send you the invoice with the volume discount."),
@@ -158,6 +164,7 @@ T = {
   types=["Travel agency","Tour operator","Coach tour company","Incoming agency","School / club","Other"],
   f_groups="eSIMs per trip (approx.)",
   groups=["under 20","20–50","51–100","over 100"],
+  f_currency="Invoice currency",
   f_dest="Main destinations", f_dest_ph="e.g. Croatia, Montenegro, Germany",
   f_phone="Phone / WhatsApp", f_phone_ph="with country code, optional",
   f_interest="Interested in",
@@ -172,7 +179,7 @@ T = {
   err_fields="Please fill in all required fields and confirm your consent.",
   faq_eyebrow="FAQ", faq_h2="What travel agencies usually ask.",
   faq=[("What does working with you cost?","Nothing. There is no fee and no minimum volume. Your travellers only pay for the plan they book."),
-       ("How is a group order paid?","By invoice, which we prepare from your order list. We buy the eSIMs and send them to you once the payment has arrived."),
+       ("How is a group order paid?","By invoice in EUR or GBP, which we prepare from your order list. We buy the eSIMs and send them to you once the payment has arrived."),
        ("How do we hand the eSIMs out to the group?","You get every QR code, an overview of which eSIM belongs to which person, and installation instructions to pass on. That way each person gets exactly their eSIM."),
        ("Which phones work?","The device must support eSIM and must not be network-locked. Our <a href=\"/kompatibilitaet/\">device check</a> covers more than 400 models."),
        ("How do travellers get their eSIM?","After payment the QR code with installation instructions arrives by email, usually within a few minutes. Nothing is shipped."),
@@ -180,17 +187,19 @@ T = {
        ("Which countries are covered?","Germany, Europe, the Balkans and many other destinations. The current list with prices is under <a href=\"/tarife/\">Destinations</a>.")],
  ),
 }
+T.update(T_MORE)
 
 def chrome(lang):
-    src = (ROOT / ("index.html" if lang == "de" else "en/index.html")).read_text()
+    src = (ROOT / HOMES[lang]).read_text()
     a = src.index('<a class="skip"'); b = src.index("</header>") + len("</header>")
     c = src.index("<footer>"); d = src.index("</footer>") + len("</footer>")
     header, footer = src[a:b], src[c:d]
-    # language switcher: point DE/EN at the twin page
-    if lang == "de":
-        header = header.replace('href="https://sofortnetz.de/en/">English', 'href="/en/travel-agencies/" hreflang="en" lang="en">English')
-    else:
-        header = header.replace('href="https://sofortnetz.de/" hreflang="de" lang="de">Deutsch', 'href="/reisebueros/" hreflang="de" lang="de">Deutsch')
+    # language switcher: every language points at its twin B2B page
+    links = "".join(
+        f'<a href="{PATHS[l]}" aria-current="page">{n}</a>' if l == lang else
+        f'<a href="{PATHS[l]}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in LANG_NAMES.items())
+    header = re.sub(r'(<details class="languages"><summary>[^<]*</summary><div>).*?(</div></details>)',
+                    lambda m: m.group(1) + links + m.group(2), header, flags=re.S)
     return header, footer
 
 def page(lang):
@@ -206,11 +215,11 @@ def page(lang):
     tiers = "".join(f"<div><span>{a}</span><b>{b}</b></div>" for a, b in t["tiers"])
     steps = "".join(f"<li><span><b>{h}</b><p>{p}</p></span></li>" for h, p in t["steps"])
     faq = "".join(f"<details><summary>{q}<span>+</span></summary><p>{a}</p></details>" for q, a in t["faq"])
+    alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://sofortnetz.de{p}">' for l, p in PATHS.items()) + '<link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/travel-agencies/">'
     msgs = {k: t[k] for k in ("sending", "ok", "err", "err_fields")}
-    import json
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}, ensure_ascii=False)
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}"><link rel="alternate" hreflang="de" href="https://sofortnetz.de/reisebueros/"><link rel="alternate" hreflang="en" href="https://sofortnetz.de/en/travel-agencies/"><link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/travel-agencies/"><link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261213-i18n" defer></script><script src="/b2b.js?v=20261214" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261213-i18n" defer></script><script src="/b2b.js?v=20261214" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
 <section class="wrap b2b-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions"><a class="button green" href="#anfrage">{t['cta1']} <span>↗</span></a><a class="button outline" href="#anfrage" data-interest="test">{t['cta2']}</a></div></div><aside class="b2b-card"><p class="eyebrow">{t['card_eyebrow']}</p><ul>{card}</ul></aside></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['offers_eyebrow']}</p><h2>{t['offers_h2']}</h2></div></div><div class="b2b-offers">{offers}</div></section>
 <section class="section wrap b2b-group" id="gruppen"><div><p class="eyebrow">{t['grp_eyebrow']}</p><h2>{t['grp_h2']}</h2><div class="b2b-tiers">{tiers}</div><p class="b2b-note">{t['grp_note']}</p></div><ol class="b2b-steps">{steps}</ol></section>
@@ -223,8 +232,9 @@ def page(lang):
 <label>{t['f_country']}<input name="country" required maxlength="60" autocomplete="country-name"></label>
 <label>{t['f_type']}<select name="type" required><option value="">{t['choose']}</option>{types}</select></label>
 <label>{t['f_groups']}<select name="groups"><option value="">{t['choose']}</option>{groups}</select></label>
-<label>{t['f_dest']}<input name="destinations" maxlength="200" placeholder="{t['f_dest_ph']}"></label>
+<label>{t['f_currency']}<select name="currency"><option>EUR</option><option>GBP</option></select></label>
 <label>{t['f_phone']}<input name="phone" type="tel" maxlength="30" placeholder="{t['f_phone_ph']}" autocomplete="tel"></label>
+<label class="full">{t['f_dest']}<input name="destinations" maxlength="200" placeholder="{t['f_dest_ph']}"></label>
 <fieldset class="full"><legend>{t['f_interest']}</legend>{interest}</fieldset>
 <label class="full">{t['f_msg']}<textarea name="message" maxlength="2000" placeholder="{t['f_msg_ph']}"></textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
