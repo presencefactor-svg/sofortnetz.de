@@ -54,6 +54,8 @@ Alle Tarife sind Prepaid: Es gibt nichts zu kündigen. Ist das Datenvolumen verb
 
 Als grobe Orientierung: Karten, Messenger und Surfen verbrauchen 150 bis 300 MB am Tag. Eine Stunde Videocall braucht etwa 1 GB, eine Stunde HD-Streaming etwa 3 GB. Für eine Woche reichen den meisten 5 GB; wer am Laptop über den Hotspot arbeitet, sollte bei 20 GB anfangen.
 
+Du fährst nach Berlin? Unser Ratgeber [eSIM Berlin](/blog/berlin-esim-2026) zeigt, wie viel Datenvolumen ein Städtetrip braucht und wie du schon am BER online bist.
+
 ## eSIM oder deutsche Prepaid-SIM?
 
 Eine Prepaid-Karte aus dem Supermarkt oder Shop bringt eine deutsche Rufnummer und oft günstige Gespräche innerhalb Deutschlands. Der Haken für Besucher: In Deutschland muss vor der Freischaltung jeder SIM-Karte die Identität geprüft werden. Das heißt Video-Ident oder ein Besuch im Shop mit Ausweis – und das kann dauern. Für einen kurzen Aufenthalt ist das unpraktisch.

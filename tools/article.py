@@ -161,7 +161,18 @@ def load(path):
     a["cover"] = f"/images/blog/{cover}.jpg"
     a["cover_small"] = f"/images/blog/{cover}-640.jpg" if (ROOT / f"images/blog/{cover}-640.jpg").exists() else a["cover"]
     a["cover_alt"] = a.get("cover_alt") or a["h1"]
+    a["faq"] = faq_pairs(a["content"]) if a.get("faq") else []
     return a
+
+
+def faq_pairs(content):
+    """Question/answer pairs for FAQPage data: every h3 ending in '?' with the paragraphs that follow it."""
+    pairs = []
+    for q, body in re.findall(r"<h3[^>]*>(.*?\?)</h3>(.*?)(?=<h[23][ >]|$)", content, re.S):
+        answer = " ".join(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(x))).strip() for x in re.findall(r"<p>(.*?)</p>", body, re.S))
+        if answer:
+            pairs.append((html.unescape(re.sub(r"<[^>]+>", "", q)).strip(), answer))
+    return pairs
 
 
 def polish(content):
@@ -329,7 +340,8 @@ def article_page(a, stories):
          "publisher": PUBLISHER, "isAccessibleForFree": True},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": name, "item": SITE + href} for i, (name, href) in enumerate(crumbs)]},
-    ]})
+    ] + ([{"@type": "FAQPage", "@id": full + "#faq", "inLanguage": lang, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a["faq"]]}] if a.get("faq") else [])})
 
     dates = f'<span>{t["published"]} <time datetime="{a["date"]}">{nice_date(a["date"], lang)}</time></span>'
     if a["updated"] != a["date"]:

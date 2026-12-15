@@ -54,6 +54,8 @@ All of these are prepaid: there is nothing to cancel, and when the data or the v
 
 As a rough guide, maps, messaging and browsing use 150–300 MB a day. An hour of video calls takes about 1 GB, an hour of HD streaming about 3 GB. Most visitors on a one-week trip are comfortable with 5 GB; if you work from your laptop over a hotspot, start at 20 GB.
 
+Heading to Berlin? Our [eSIM Berlin](/blog/berlin-esim-2026-en) guide covers how much data a city break needs and how to be online as soon as you land at BER.
+
 ## eSIM or a German prepaid SIM card?
 
 A prepaid SIM from a German shop or supermarket gives you a German number, and often cheap calls within Germany. The catch for visitors: German law requires an identity check before any SIM is activated. That means a video call or a visit to a shop with your passport, and it can take a while – not ideal on a short trip.
