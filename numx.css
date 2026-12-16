@@ -87,7 +87,7 @@
 .cmp-list>*{flex:1}
 .cmp-save[hidden]{display:none!important}
 #preisvergleich .our-offer .price.na{font-size:22px!important;letter-spacing:-.01em;text-shadow:none}
-#preisvergleich .cmp-list .comparison-card,.cmp-row{display:grid!important;grid-template-columns:130px minmax(0,1fr) 100px;grid-template-areas:"name bar price" "note note link";align-items:center;gap:6px 16px;padding:14px 18px!important;border-radius:16px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(197,214,232,.14)!important;transition:transform .25s,border-color .25s,background .25s}
+#preisvergleich .cmp-list .comparison-card,.cmp-row{display:grid!important;grid-template-columns:130px minmax(0,1fr) minmax(100px,auto);grid-template-areas:"name bar price" "note note link";align-items:center;gap:6px 16px;padding:14px 18px!important;border-radius:16px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(197,214,232,.14)!important;transition:transform .25s,border-color .25s,background .25s}
 #preisvergleich .cmp-list .comparison-card:hover{transform:translateX(4px);border-color:rgba(125,211,252,.45)!important;background:rgba(56,189,248,.07)!important}
 #preisvergleich .cmp-list .compare-label,#preisvergleich .cmp-list .compare-spec{display:none}
 #preisvergleich .cmp-list h3{grid-area:name;margin:0!important;font-size:18px!important}
@@ -115,7 +115,8 @@
 @keyframes cmp-step-last{0%,4%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34;box-shadow:none;transform:scale(1)}10%{transform:scale(1.2)}16%{box-shadow:0 0 0 0 rgba(52,211,153,.8)}30%{box-shadow:0 0 0 16px rgba(52,211,153,0)}16%,37%{color:#06231A;border-color:#34D399;background:linear-gradient(135deg,#34D399,#38BDF8);transform:scale(1)}48%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34;box-shadow:none}100%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34}}
 @keyframes cmp-label{0%,4%{color:#64748B}16%,85%{color:#F8FAFC}100%{color:#64748B}}
 @media(max-width:900px){#preisvergleich .comparison-grid{grid-template-columns:1fr}}
-@media(max-width:560px){#preisvergleich .cmp-list .comparison-card,.cmp-row{grid-template-columns:90px minmax(0,1fr) 80px;padding:12px!important}#preisvergleich .our-offer .price{font-size:52px!important}}
+@media(max-width:700px){#preisvergleich .cmp-list .comparison-card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name price" "bar bar" "note note" "link link";gap:8px 12px;padding:14px!important}#preisvergleich .cmp-list .text-link{justify-self:start;white-space:normal}.cmp-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name price" "bar bar"!important;padding:14px!important}}
+@media(max-width:560px){#preisvergleich .our-offer .price{font-size:52px!important}}
 @media(prefers-reduced-motion:reduce){#preisvergleich *,#preisvergleich .our-offer{animation:none!important}.cmp-bar i{transition:none}}
 @media(max-width:1000px){.plan.numx ul{grid-template-columns:1fr}}
 @media(max-width:760px){.numx-grid{grid-template-columns:1fr}.plan.numx{padding:24px}.numx-flag{width:68px;height:51px}.numx-number{font-size:22px}.plan.numx h3{font-size:30px!important}}
