@@ -53,8 +53,10 @@ for(const el of document.querySelectorAll('.filters select'))el.addEventListener
       price.textContent=p?money(p.eur)+' ↗':t('seeTariffs')+' ↗';
     }).catch(()=>{price.textContent=t('seeTariffs')+' ↗';}));
   });
-  const hero=document.querySelector('.sim-bottom b');
-  if(hero)tasks.push(plans('DE').then(list=>{const p=list.find(x=>x.slug==='DE_20_30');hero.textContent=p&&p.purchasable?money(p.eur):t('seeTariffs');}).catch(()=>{hero.textContent=t('seeTariffs');}));
+  const heroes=[...document.querySelectorAll('.sim-bottom b')];
+  if(heroes.length)tasks.push(plans('DE').then(list=>{const p=list.find(x=>x.slug==='DE_20_30');heroes.forEach(h=>h.textContent=p&&p.purchasable?money(p.eur):t('seeTariffs'));}).catch(()=>{heroes.forEach(h=>h.textContent=t('seeTariffs'));}));
+  /* Hero video: paused for visitors who ask for less motion. */
+  const hv=document.querySelector('.hero-video');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();}
   await Promise.allSettled(tasks);
 })();
 

@@ -28,6 +28,18 @@ header{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14p
 .hero-flags img:nth-child(3){right:6%;top:42%;animation-delay:-2.8s}
 .hero-flags img:nth-child(4){right:9%;bottom:20%;animation-delay:-4.2s}
 .hero-flags img:nth-child(5){left:42%;bottom:6%;animation-delay:-5.6s}
+/* Hero with the wolf video (16.12.2026): the video fills the box, the drawing is hidden. */
+.hero .hero-art.has-video{padding:0}
+.hero-art.has-video .hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;border-radius:22px}
+.hero-art.has-video::after{content:"";position:absolute;inset:0;z-index:1;border-radius:22px;background:linear-gradient(180deg,rgba(10,19,36,.15) 0%,transparent 30%,transparent 65%,rgba(10,19,36,.6) 100%);pointer-events:none}
+.hero-art.has-video .orbit,.hero-art.has-video .art-caption,.hero-art.has-video .spark,.hero-art.has-video .sim-card,.hero-art.has-video .hero-flags,.hero-art.has-video .art-foot{display:none}
+.hero-art.has-video .float-tag,.hero-art.has-video .mini-card{z-index:3}
+.hero-art.has-video .float-tag{top:22px;right:18px}
+.hero-price{position:absolute;z-index:3;right:18px;bottom:20px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(10,19,36,.62);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 34px rgba(0,0,0,.45);animation:hero-bob2 6s ease-in-out infinite}
+.hero-price img{width:26px;height:19px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.hero-price .sim-bottom{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#C9D7F2;letter-spacing:.02em}
+.hero-price .sim-bottom b{font-family:Manrope,Arial,sans-serif;font-size:22px;font-weight:800;color:#FACC15;letter-spacing:-.02em;line-height:1.1}
+.hero-art:not(.has-video) .hero-video,.hero-art:not(.has-video) .hero-price{display:none}
 @keyframes hero-spin{to{--hero-a:360deg}}
 @keyframes hero-slide{to{background-position:-220% 0}}
 @keyframes hero-drift{to{transform:translate(18%,10%) scale(1.1)}}
