@@ -31,13 +31,8 @@ CSS = """
 .num-group .section-heading{justify-content:center;text-align:center}
 .num-group h2{display:flex;align-items:center;justify-content:center;gap:12px}
 .num-group h2 img{width:34px;height:25px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
-.num-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px;margin:0 auto}
-.num-card h3{font-size:30px!important;letter-spacing:-.03em}
 .plan-head .with-flag{display:inline-flex;align-items:center;gap:7px;min-width:0}
 .plan-head .with-flag img{display:block;width:20px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.2);flex:none}
-.num-card .pill{background:rgba(52,211,153,.14);color:#6EE7B7;border-color:rgba(52,211,153,.35);font-weight:700}
-.num-card ul li{line-height:1.5}
-.num-hint{font-size:13px;color:#FCD34D;margin:0 0 6px}
 .num-uses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .num-uses div{border-top:1px solid #365173;padding-top:20px}
 .num-uses h3{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}
@@ -49,7 +44,7 @@ CSS = """
 .start-date{display:flex;flex-direction:column;gap:6px;margin:16px 0 4px;font-size:13px;font-weight:600}
 .start-date input{padding:11px 12px;border-radius:10px;border:1px solid #365173;background:#111C33;color:#F8FAFC;font:inherit;color-scheme:dark;max-width:230px}
 @media(max-width:900px){.num-hero{grid-template-columns:1fr;gap:24px}.num-uses{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.num-grid,.num-uses{grid-template-columns:1fr}}
+@media(max-width:640px){.num-uses{grid-template-columns:1fr}}
 """
 
 T = {
@@ -273,19 +268,31 @@ def chrome(lang):
     return header, footer
 
 
+PHONE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>'
+
+
+def numx_card(region, flag, dial, groups, title, duration, items, hint, slug, btn, loading, once, view, price_from=False):
+    """One card of a plan with a phone number. Used here and for the homepage section (tools/nummer.py --home)."""
+    e = html.escape
+    dots = "".join(f"<span>{'•' * n}</span>" for n in groups)
+    lis = "".join(f"<li>{e(i)}</li>" for i in items)
+    return (f'<article class="plan numx"><img class="numx-bgflag" src="/images/flags/{flag}.svg" alt="" width="300" height="225" loading="lazy" decoding="async">'
+            f'<div class="numx-top"><div class="numx-flag"><img src="/images/flags/{flag}.svg" alt="" width="88" height="66" loading="lazy" decoding="async"></div>'
+            f'<div class="numx-dial"><span class="numx-region">{e(region)}</span><span class="numx-number"><i>{dial}</i>{dots}</span></div><span class="numx-ring">{PHONE_SVG}</span></div>'
+            f'<h3>{e(title)}</h3><p class="duration">{e(duration)}</p><hr><ul>{lis}</ul><p class="numx-hint">{e(hint)}</p>'
+            f'<div class="price"{" data-from" if price_from else ""}>{loading} <small>{once}</small></div><button class="button {btn}" data-buy="{slug}">{view} <span>↗</span></button></article>')
+
+
 def card(t, slug, name, minutes, gb, days, uk, featured):
     if uk:
         items = [t["min"].format(n=minutes), t["uk_data"], t["uk_roam"].format(n=gb), t["hotspot"]]
-        flag, pill, hint = "gb", "+44", t["uk_hint"]
+        flag, dial, groups, hint = "gb", "+44", (4, 6), t["uk_hint"]
     else:
         items = [t["us_num"], t["unl_calls"], t["us_data"], t["us_ca"].format(n=gb), t["us_start"] + " · " + t["hotspot"]]
-        flag, pill, hint = "us", "+1", t["us_hint"]
-    lis = "".join(f"<li>{html.escape(i)}</li>" for i in items)
-    btn = "green" if featured else "outline"
-    region = t["uk_h"] if uk else t["us_h"]
-    return (f'<article class="plan num-card"><div class="plan-head"><span class="with-flag"><img src="/images/flags/{flag}.svg" alt="" width="20" height="15" loading="lazy" decoding="async">{html.escape(region)}</span><span class="pill">{pill}</span></div>'
-            f'<h3>{html.escape(name.replace("Europe", "Europa") if t is T["de"] else name)}</h3><p class="duration">{html.escape(t["days"].format(n=days))}</p><hr><ul>{lis}</ul><p class="num-hint">{html.escape(hint)}</p>'
-            f'<div class="price">{t["loading"]} <small>{t["once"]}</small></div><button class="button {btn}" data-buy="{slug}">{t["view"]} <span>↗</span></button></article>')
+        flag, dial, groups, hint = "us", "+1", (3, 3, 4), t["us_hint"]
+    title = name.replace("Europe", "Europa") if t is T["de"] else name
+    return numx_card(t["uk_h"] if uk else t["us_h"], flag, dial, groups, title, t["days"].format(n=days), items, hint, slug,
+                     "green" if featured else "outline", t["loading"], t["once"], t["view"])
 
 
 def page(lang):
@@ -301,10 +308,10 @@ def page(lang):
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://sofortnetz.de{p}">' for l, p in PATHS.items()) + '<link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/esim-with-number/">'
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in t["faq"]]}, ensure_ascii=False)
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261216-num" defer></script><script src="/checkout.js?v=20261216-num" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><link rel="stylesheet" href="/numx.css?v=20261216a"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261216-num" defer></script><script src="/checkout.js?v=20261216-num" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
 <section class="wrap num-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions" style="margin-top:26px"><a class="button green" href="#uk">{t['cta']} <span>↗</span></a></div></div><aside class="num-facts">{facts}</aside></section>
-<section class="section wrap num-group" id="uk"><div class="section-heading"><div><h2><img src="/images/flags/gb.svg" alt="" width="34" height="25">{t['uk_h']}</h2></div></div><div class="num-grid">{uk}</div></section>
-<section class="section wrap num-group" id="usa"><div class="section-heading"><div><h2><img src="/images/flags/us.svg" alt="" width="34" height="25">{t['us_h']}</h2></div></div><div class="num-grid">{us}</div></section>
+<section class="section wrap num-group" id="uk"><div class="section-heading"><div><h2><img src="/images/flags/gb.svg" alt="" width="34" height="25">{t['uk_h']}</h2></div></div><div class="numx-grid">{uk}</div></section>
+<section class="section wrap num-group" id="usa"><div class="section-heading"><div><h2><img src="/images/flags/us.svg" alt="" width="34" height="25">{t['us_h']}</h2></div></div><div class="numx-grid">{us}</div></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['uses_eyebrow']}</p><h2>{t['uses_h2']}</h2></div></div><div class="num-uses">{uses}</div></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['notes_eyebrow']}</p><h2>{t['notes_h2']}</h2></div></div><ul class="num-notes">{notes}</ul></section>
 <section class="section wrap faq-section"><div><p class="eyebrow">{t['faq_eyebrow']}</p><h2>{t['faq_h2']}</h2></div><div class="faq-list">{faq}</div></section>
@@ -312,8 +319,36 @@ def page(lang):
 """
 
 
-for lang, path in PATHS.items():
-    out = ROOT / path.strip("/") / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page(lang), encoding="utf-8")
-    print("wrote", out.relative_to(ROOT))
+HOME_CARDS = re.compile(r'<div class="(?:nummer-grid|numx-grid)">.*?</article></div>', re.S)
+
+
+def home():
+    """Rebuild the two cards of the German homepage section #nummer (texts stay as approved; i18n_home.py translates)."""
+    p = ROOT / "index.html"; src = p.read_text(encoding="utf-8")
+    uk = numx_card("UK + Europa", "gb", "+44", (4, 6), "UK-Nummer", "30 Tage Laufzeit",
+                   ["Eigene UK-Telefonnummer für Anrufe (100 oder 300 Min.)", "Unbegrenztes Datenvolumen in Großbritannien (EE 5G)",
+                    "20–30 GB in über 40 weiteren Ländern Europas", "Hotspot erlaubt", "Sofort per QR-Code – keine Plastik-SIM"],
+                   "Hinweis: Nur Anrufe, kein SMS-Empfang.", "NUM-4_UK_100", "green", "Preis wird geladen …", "einmalig", "Paket ansehen", True)
+    us = numx_card("USA · Mexiko · Kanada", "us", "+1", (3, 3, 4), "US-Nummer", "10 oder 15 Tage Laufzeit",
+                   ["Eigene US-Telefonnummer", "Unbegrenzt telefonieren und SMS in USA, Mexiko und Kanada",
+                    "Unbegrenztes Datenvolumen in USA und Mexiko (AT&T 5G)", "25 GB in Kanada", "Startdatum frei wählbar · Hotspot erlaubt"],
+                   "Hinweis: Startdatum frühestens 2 Tage nach Kauf.", "NUM-4_US_10", "green", "Preis wird geladen …", "einmalig", "Paket ansehen", True)
+    src, n = HOME_CARDS.subn(lambda m: f'<div class="numx-grid">{uk}{us}</div>', src, count=1)
+    if n != 1:
+        raise SystemExit("homepage cards not found")
+    if "/numx.css" not in src:
+        src = src.replace('<link rel="stylesheet" href="/theme-dark.css', '<link rel="stylesheet" href="/numx.css?v=20261216a"><link rel="stylesheet" href="/theme-dark.css', 1)
+    p.write_text(src, encoding="utf-8")
+    print("updated index.html (#nummer cards)")
+
+
+if __name__ == "__main__":
+    import sys
+    if "--home" in sys.argv:
+        home()
+    else:
+        for lang, path in PATHS.items():
+            out = ROOT / path.strip("/") / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page(lang), encoding="utf-8")
+            print("wrote", out.relative_to(ROOT))
