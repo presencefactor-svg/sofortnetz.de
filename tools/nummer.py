@@ -32,6 +32,8 @@ CSS = """
 .num-group h2 img{width:34px;height:25px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .num-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px}
 .num-card h3{font-size:30px!important;letter-spacing:-.03em}
+.plan-head .with-flag{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.plan-head .with-flag img{display:block;width:20px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.2);flex:none}
 .num-card .pill{background:rgba(52,211,153,.14);color:#6EE7B7;border-color:rgba(52,211,153,.35);font-weight:700}
 .num-card ul li{line-height:1.5}
 .num-hint{font-size:13px;color:#FCD34D;margin:0 0 6px}
@@ -281,7 +283,7 @@ def card(t, slug, name, minutes, gb, days, uk, featured):
     btn = "green" if featured else "outline"
     region = t["uk_h"] if uk else t["us_h"]
     return (f'<article class="plan num-card"><div class="plan-head"><span class="with-flag"><img src="/images/flags/{flag}.svg" alt="" width="20" height="15" loading="lazy" decoding="async">{html.escape(region)}</span><span class="pill">{pill}</span></div>'
-            f'<h3>{html.escape(name)}</h3><p class="duration">{html.escape(t["days"].format(n=days))}</p><hr><ul>{lis}</ul><p class="num-hint">{html.escape(hint)}</p>'
+            f'<h3>{html.escape(name.replace("Europe", "Europa") if t is T["de"] else name)}</h3><p class="duration">{html.escape(t["days"].format(n=days))}</p><hr><ul>{lis}</ul><p class="num-hint">{html.escape(hint)}</p>'
             f'<div class="price">{t["loading"]} <small>{t["once"]}</small></div><button class="button {btn}" data-buy="{slug}">{t["view"]} <span>↗</span></button></article>')
 
 
