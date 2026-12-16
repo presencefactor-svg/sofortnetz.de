@@ -21,7 +21,7 @@
 .plan.numx h3{font-size:36px!important;letter-spacing:-.03em;margin:0 0 6px}
 .plan.numx .duration{margin:0 0 18px}
 .plan.numx ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
-.plan.numx ul li{line-height:1.5}
+.plan.numx ul{margin:0}.plan.numx ul li{line-height:1.5;margin:0}
 .numx-hint{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#FCD34D;background:rgba(252,211,77,.08);border:1px solid rgba(252,211,77,.25);border-radius:999px;padding:7px 14px;margin:18px 0 6px}
 .plan.numx .price{margin-top:auto;padding-top:14px;font-size:34px}
 .plan.numx .button{margin-top:16px}
