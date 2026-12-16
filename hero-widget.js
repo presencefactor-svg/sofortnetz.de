@@ -34,6 +34,7 @@
   const cache = new Map();
   const catalog = region => {
     if (!window.SOFORTNETZ_API) return Promise.reject(Error('no api'));
+    if (window.SN_CATALOG) return window.SN_CATALOG(region);
     if (!cache.has(region)) cache.set(region, fetch(window.SOFORTNETZ_API + '/api/catalog?country=' + encodeURIComponent(region))
       .then(r => { if (!r.ok) throw Error('catalog'); return r.json(); }).then(d => d.plans));
     return cache.get(region);

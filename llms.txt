@@ -1,0 +1,42 @@
+# SofortNetz
+
+> SofortNetz (sofortnetz.de) sells prepaid data eSIMs for Germany, Europe, the Balkans and other travel destinations, plus eSIMs with a UK or US phone number. One-time payment, no subscription, no contract. The eSIM (QR code and one-click install link) is delivered by e-mail within minutes after payment. Operated by Factory Direct LTD, London, UK.
+
+Main language is German; the homepage also exists in English (/en/), Turkish (/tr/), Serbian (/sr/), Macedonian (/mk/) and Polish (/pl/). Prices are shown in EUR and loaded live from the tariff catalogue; the binding total is shown on the Stripe payment page before paying.
+
+How to buy: choose a package on the homepage or on /tarife/, press the buy button, enter an e-mail address and pay on the Stripe Checkout page. The phone must support eSIM (see the compatibility checker). Orders can be looked up later on /meine-esims/ with a sign-in link sent by e-mail.
+
+## Packages
+
+- [Homepage with quick-buy](https://sofortnetz.de/): Germany, Europe, Balkan and UK/US number packages
+- [All destinations and tariffs](https://sofortnetz.de/tarife/): searchable catalogue, filter by country (e.g. /tarife/?land=DE)
+- [eSIM Germany](https://sofortnetz.de/esim/deutschland/)
+- [eSIM Europe](https://sofortnetz.de/esim/europa/)
+- [eSIM with UK or US phone number](https://sofortnetz.de/esim-mit-nummer/)
+- [eSIM Bosnia and Herzegovina](https://sofortnetz.de/esim/bosnien-herzegowina/)
+- [eSIM Serbia](https://sofortnetz.de/esim/serbien/)
+- [eSIM Switzerland](https://sofortnetz.de/esim/schweiz/)
+- [eSIM Spain](https://sofortnetz.de/esim/spanien/)
+- [eSIM Turkey](https://sofortnetz.de/esim/tuerkei/)
+- [eSIM USA](https://sofortnetz.de/esim/usa/)
+- [eSIM Japan](https://sofortnetz.de/esim/japan/)
+- [eSIM Thailand](https://sofortnetz.de/esim/thailand/)
+- [eSIM Australia](https://sofortnetz.de/esim/australien/)
+
+## Help
+
+- [How it works](https://sofortnetz.de/so-funktionierts/): buying, installing and activating an eSIM
+- [FAQ](https://sofortnetz.de/faq/)
+- [Is my phone eSIM compatible?](https://sofortnetz.de/kompatibilitaet/)
+- [Travel agencies and group orders](https://sofortnetz.de/reisebueros/)
+- [Guides / blog](https://sofortnetz.de/blog/)
+
+## Legal
+
+- [Imprint](https://sofortnetz.de/impressum/)
+- [Privacy policy](https://sofortnetz.de/datenschutz)
+- [Refund policy](https://sofortnetz.de/refund)
+
+## Contact
+
+- E-mail: support@sofortnetz.de

@@ -54,3 +54,10 @@
 /newsletter.js
   ! Cache-Control
   Cache-Control: public, max-age=600, must-revalidate
+# Self-hosted fonts never change under the same name: one year.
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

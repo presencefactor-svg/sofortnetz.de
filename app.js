@@ -28,7 +28,7 @@ for(const el of document.querySelectorAll('.filters select'))el.addEventListener
   const money = n => new Intl.NumberFormat(SN_LOCALE,{style:'currency',currency:'EUR'}).format(n);
   const requests = new Map();
   const plans = country => {
-    if (!requests.has(country)) requests.set(country,fetch(window.SOFORTNETZ_API+'/api/catalog?country='+encodeURIComponent(country)).then(async r=>{if(!r.ok)throw Error('catalog');return (await r.json()).plans;}));
+    if (!requests.has(country)) requests.set(country,window.SN_CATALOG?window.SN_CATALOG(country):fetch(window.SOFORTNETZ_API+'/api/catalog?country='+encodeURIComponent(country)).then(async r=>{if(!r.ok)throw Error('catalog');return (await r.json()).plans;}));
     return requests.get(country);
   };
   const tasks=[];
@@ -88,3 +88,8 @@ for(const el of document.querySelectorAll('.filters select'))el.addEventListener
   footer.textContent+=t('fetchFail');
  }
 })();
+
+/* Pause looping CSS animations in sections that are out of view (16.12.2026): the gradient borders
+   (--numx-a, --hero-a) are repainted on the main thread on every frame, also far below the fold. */
+(()=>{if(!('IntersectionObserver'in window))return;const els=[...document.querySelectorAll('.announcement,main>section,main>div,main section section,footer')];if(!els.length)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('sn-off',!e.isIntersecting)),{rootMargin:'300px 0px'});els.forEach(el=>io.observe(el));})();

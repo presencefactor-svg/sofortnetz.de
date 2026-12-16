@@ -119,3 +119,9 @@ header{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14p
 @keyframes hero-flag{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
 @media(max-width:700px){.hero-flags img{width:32px;height:24px}}
 @media(prefers-reduced-motion:reduce){.announcement,.hero::before,.hero *,.hero *::before,.hero *::after,.hero .hero-art{animation:none!important}}
+/* Layout stability (16.12.2026, CLS): the title wraps on phones from the first paint, not only after hero-widget.js runs;
+   the quick-buy price keeps one line, so "Preis wird geladen …" and the real price take the same height. */
+@media(max-width:699px){.hero-title{white-space:normal}}
+.qb-amount,.qb-amount.loading{padding:0;grid-column:auto}
+.qb-amount{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.1;min-height:1.1em}
+.qb-price{min-width:0}
