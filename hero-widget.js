@@ -5,6 +5,7 @@
   if (!h) return;
   const fit = () => {
     if (innerWidth < 700) { h.style.removeProperty('font-size'); h.style.whiteSpace = 'normal'; return; }
+    if (CSS.supports('font-size', '1cqw')) return; /* hero.css sizes the title, no JS resize (layout shift) */
     h.style.whiteSpace = 'nowrap';
     const w = h.clientWidth;
     let size = 100;
