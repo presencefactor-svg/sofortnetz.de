@@ -100,6 +100,20 @@
 .cmp-row b{grid-area:name;font-size:18px;color:#FACC15}
 .cmp-row span.cmp-price{grid-area:price;text-align:right;font:800 20px Manrope,Arial,sans-serif;color:#FACC15}
 .cmp-row .cmp-bar i{background:linear-gradient(90deg,#FACC15,#34D399);box-shadow:0 0 16px rgba(250,204,21,.5)}
+.cmp-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:auto 0 18px;padding:22px 6px 6px}
+.cmp-track{position:absolute;left:16.6%;right:16.6%;top:46px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.cmp-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FACC15,#34D399);box-shadow:0 0 12px rgba(52,211,153,.7);animation:cmp-track 6s ease-in-out infinite}
+.cmp-step{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:12.5px;font-weight:600;color:#9FB5D1}
+.cmp-step b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#0F1D34;border:2px solid rgba(255,255,255,.14);color:#64748B;transition:all .3s;animation:cmp-step 6s ease-in-out infinite}
+.cmp-step svg{width:22px;height:22px;fill:currentColor}
+.cmp-step.s2 b,.cmp-step.s2 span{animation-delay:1.8s}.cmp-step.s3 b,.cmp-step.s3 span{animation-delay:3.6s}
+.cmp-step span{animation:cmp-label 6s ease-in-out infinite}
+.cmp-step.s3 b{animation-name:cmp-step-last}
+.cmp-perks{margin:0 0 18px;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6EE7B7;font-weight:700}
+@keyframes cmp-track{0%{width:0}30%{width:50%}60%,85%{width:100%}100%{width:100%;opacity:0}}
+@keyframes cmp-step{0%,4%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34;box-shadow:none;transform:scale(1)}10%{transform:scale(1.15)}16%,85%{color:#0A1020;border-color:#FACC15;background:linear-gradient(135deg,#FACC15,#34D399);box-shadow:0 0 22px rgba(250,204,21,.45);transform:scale(1)}100%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34;box-shadow:none}}
+@keyframes cmp-step-last{0%,4%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34;box-shadow:none;transform:scale(1)}10%{transform:scale(1.2)}16%{box-shadow:0 0 0 0 rgba(52,211,153,.8)}30%{box-shadow:0 0 0 16px rgba(52,211,153,0)}16%,37%{color:#06231A;border-color:#34D399;background:linear-gradient(135deg,#34D399,#38BDF8);transform:scale(1)}48%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34;box-shadow:none}100%{color:#64748B;border-color:rgba(255,255,255,.14);background:#0F1D34}}
+@keyframes cmp-label{0%,4%{color:#64748B}16%,85%{color:#F8FAFC}100%{color:#64748B}}
 @media(max-width:900px){#preisvergleich .comparison-grid{grid-template-columns:1fr}}
 @media(max-width:560px){#preisvergleich .cmp-list .comparison-card,.cmp-row{grid-template-columns:90px minmax(0,1fr) 80px;padding:12px!important}#preisvergleich .our-offer .price{font-size:52px!important}}
 @media(prefers-reduced-motion:reduce){#preisvergleich *,#preisvergleich .our-offer{animation:none!important}.cmp-bar i{transition:none}}
