@@ -90,7 +90,8 @@
   offer.querySelector('.price').after(save);
   let shown = false;
   const draw = () => {
-    const ours = num(offer.querySelector('.price').textContent);
+    const pe = offer.querySelector('.price'), ours = num(pe.textContent);
+    pe.classList.toggle('na', !Number.isFinite(ours) && !/…/.test(pe.textContent));
     const others = rows.map(r => num(r.querySelector('.price').textContent));
     const all = [ours, ...others].filter(Number.isFinite);
     if (!all.length) return;
