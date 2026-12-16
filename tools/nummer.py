@@ -30,7 +30,7 @@ CSS = """
 .num-group{margin-top:10px}
 .num-group h2{display:flex;align-items:center;gap:12px}
 .num-group h2 img{width:34px;height:25px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
-.num-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px}
+.num-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px;margin:0 auto}
 .num-card h3{font-size:30px!important;letter-spacing:-.03em}
 .plan-head .with-flag{display:inline-flex;align-items:center;gap:7px;min-width:0}
 .plan-head .with-flag img{display:block;width:20px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.2);flex:none}
