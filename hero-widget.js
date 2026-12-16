@@ -68,3 +68,40 @@
   /* warm the other catalogues so switching tabs is instant */
   setTimeout(() => ['EU-33', 'BALK-11', 'NUM-4'].forEach(r => catalog(r).catch(() => {})), 1500);
 })();
+
+/* Price comparison: bar chart of all six prices, our own row on top, savings badge. */
+(() => {
+  const sec = document.querySelector('#preisvergleich');
+  if (!sec) return;
+  const lang = (document.documentElement.lang || 'de').slice(0, 2);
+  const locale = { de: 'de-DE', en: 'en-IE', tr: 'tr-TR', sr: 'sr-Latn-RS', mk: 'mk-MK', pl: 'pl-PL' }[lang] || 'de-DE';
+  const SAVE = { de: 'Bis zu {x} günstiger', en: 'Up to {x} cheaper', tr: '{x} daha ucuz', sr: 'Do {x} jeftinije', mk: 'До {x} поевтино', pl: 'Do {x} taniej' };
+  const money = n => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(n);
+  const num = t => { const m = String(t).replace(/\s/g, '').match(/(\d+)[.,](\d{2})/); return m ? Number(m[1] + '.' + m[2]) : NaN; };
+  const list = sec.querySelector('.cmp-list'), offer = sec.querySelector('.our-offer');
+  if (!list || !offer) return;
+  const rows = [...list.querySelectorAll('.comparison-card')];
+  rows.forEach(r => { const b = document.createElement('span'); b.className = 'cmp-bar'; b.innerHTML = '<i></i>'; r.querySelector('h3').after(b); });
+  const own = document.createElement('div');
+  own.className = 'cmp-row'; own.setAttribute('aria-hidden', 'true');
+  own.innerHTML = '<b>SofortNetz</b><span class="cmp-bar"><i></i></span><span class="cmp-price">…</span>';
+  list.prepend(own);
+  const save = document.createElement('p'); save.className = 'cmp-save'; save.hidden = true;
+  offer.querySelector('.price').after(save);
+  let shown = false;
+  const draw = () => {
+    const ours = num(offer.querySelector('.price').textContent);
+    const others = rows.map(r => num(r.querySelector('.price').textContent));
+    const all = [ours, ...others].filter(Number.isFinite);
+    if (!all.length) return;
+    const max = Math.max(...all) * 1.08;
+    own.querySelector('.cmp-price').textContent = Number.isFinite(ours) ? money(ours) : '…';
+    const set = (el, v) => { el.querySelector('.cmp-bar i').style.width = shown && Number.isFinite(v) ? (v / max * 100).toFixed(1) + '%' : '0'; };
+    set(own, ours); rows.forEach((r, i) => set(r, others[i]));
+    const top = Math.max(...others.filter(Number.isFinite));
+    if (Number.isFinite(ours) && Number.isFinite(top) && top > ours) { save.textContent = '✓ ' + (SAVE[lang] || SAVE.de).replace('{x}', money(top - ours)); save.hidden = false; }
+  };
+  new MutationObserver(draw).observe(sec, { subtree: true, childList: true, characterData: true });
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { shown = true; draw(); o.disconnect(); } }, { threshold: .25 }).observe(list);
+  draw();
+})();

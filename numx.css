@@ -67,6 +67,39 @@
 .balkan-band .plan.numx{backdrop-filter:none}
 @media(max-width:1100px){.datax-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.datax-grid{grid-template-columns:1fr}}
+
+/* Price comparison (16.12.2026) */
+#preisvergleich{position:relative;overflow:hidden;background:radial-gradient(60% 50% at 15% 0%,rgba(56,189,248,.12),transparent 70%),radial-gradient(50% 50% at 90% 100%,rgba(52,211,153,.10),transparent 70%),linear-gradient(180deg,#0B1628,#0A1324)!important;border-block:1px solid rgba(125,211,252,.12)!important}
+#preisvergleich .comparison-intro .eyebrow{color:#6EE7B7}
+#preisvergleich .comparison-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:26px;align-items:stretch}
+#preisvergleich .our-offer{position:relative;overflow:hidden;isolation:isolate;padding:30px;border-radius:24px;border:1.5px solid transparent!important;background:radial-gradient(120% 80% at 100% 0%,rgba(250,204,21,.12),transparent 55%) padding-box,linear-gradient(160deg,#16304F,#0C1628) padding-box,conic-gradient(from var(--numx-a),rgba(250,204,21,.15),#FACC15 10%,#34D399 20%,rgba(250,204,21,.15) 32%,rgba(250,204,21,.15)) border-box!important;animation:numx-spin 8s linear infinite;box-shadow:0 30px 70px rgba(2,8,23,.5)!important}
+.cmp-bgflag{position:absolute;z-index:-1;right:-60px;top:-40px;width:260px;height:195px;object-fit:cover;opacity:.07;transform:rotate(-12deg);border-radius:16px}
+.cmp-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.cmp-flag{position:relative;width:64px;height:48px;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.2);animation:numx-wave 5s ease-in-out infinite;transform-origin:left center}
+.cmp-flag img{display:block;width:100%;height:100%;object-fit:cover}
+.cmp-flag::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 46%,transparent 62%);transform:translateX(-130%);animation:numx-shine 4.5s ease-in-out infinite}
+#preisvergleich .our-offer .compare-label{margin:0;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#FACC15,#FDE68A);color:#0A1020!important;font-size:11px}
+#preisvergleich .our-offer h3{font-size:40px!important;letter-spacing:-.03em;margin:0 0 4px}
+#preisvergleich .our-offer .price{font-family:Manrope,Arial,sans-serif;font-size:64px!important;font-weight:800;letter-spacing:-.04em;color:#FACC15!important;text-shadow:0 0 40px rgba(250,204,21,.3);margin:8px 0 6px}
+.cmp-save{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:4px 0 14px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#06231A;background:linear-gradient(90deg,#34D399,#6EE7B7);box-shadow:0 8px 24px rgba(52,211,153,.35);animation:qb-pulse 2.6s ease-in-out infinite}
+#preisvergleich .our-offer .button.green{padding:15px 22px;font-size:15px;border-radius:14px;background:linear-gradient(90deg,#FACC15,#FDE68A)!important;color:#0A1020!important;border:0!important;box-shadow:0 12px 30px rgba(250,204,21,.3)}
+.cmp-list{display:flex;flex-direction:column;gap:10px}
+#preisvergleich .cmp-list .comparison-card,.cmp-row{display:grid!important;grid-template-columns:130px minmax(0,1fr) 100px;grid-template-areas:"name bar price" "note note link";align-items:center;gap:6px 16px;padding:14px 18px!important;border-radius:16px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(197,214,232,.14)!important;transition:transform .25s,border-color .25s,background .25s}
+#preisvergleich .cmp-list .comparison-card:hover{transform:translateX(4px);border-color:rgba(125,211,252,.45)!important;background:rgba(56,189,248,.07)!important}
+#preisvergleich .cmp-list .compare-label,#preisvergleich .cmp-list .compare-spec{display:none}
+#preisvergleich .cmp-list h3{grid-area:name;margin:0!important;font-size:18px!important}
+#preisvergleich .cmp-list .price{grid-area:price;margin:0!important;font-size:20px!important;font-weight:800;text-align:right;font-family:Manrope,Arial,sans-serif}
+#preisvergleich .cmp-list .compare-note{grid-area:note;margin:0!important;min-height:0!important;font-size:11px!important;color:#8FA3BF!important}
+#preisvergleich .cmp-list .text-link{grid-area:link;margin:0!important;font-size:12px;justify-self:end;white-space:nowrap}
+.cmp-bar{grid-area:bar;height:12px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.cmp-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#64748B,#94A3B8);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.cmp-row{background:linear-gradient(90deg,rgba(250,204,21,.14),rgba(52,211,153,.08))!important;border-color:rgba(250,204,21,.45)!important;grid-template-areas:"name bar price"!important}
+.cmp-row b{grid-area:name;font-size:18px;color:#FACC15}
+.cmp-row span.cmp-price{grid-area:price;text-align:right;font:800 20px Manrope,Arial,sans-serif;color:#FACC15}
+.cmp-row .cmp-bar i{background:linear-gradient(90deg,#FACC15,#34D399);box-shadow:0 0 16px rgba(250,204,21,.5)}
+@media(max-width:900px){#preisvergleich .comparison-grid{grid-template-columns:1fr}}
+@media(max-width:560px){#preisvergleich .cmp-list .comparison-card,.cmp-row{grid-template-columns:90px minmax(0,1fr) 80px;padding:12px!important}#preisvergleich .our-offer .price{font-size:52px!important}}
+@media(prefers-reduced-motion:reduce){#preisvergleich *,#preisvergleich .our-offer{animation:none!important}.cmp-bar i{transition:none}}
 @media(max-width:1000px){.plan.numx ul{grid-template-columns:1fr}}
 @media(max-width:760px){.numx-grid{grid-template-columns:1fr}.plan.numx{padding:24px}.numx-flag{width:68px;height:51px}.numx-number{font-size:22px}.plan.numx h3{font-size:30px!important}}
 @media(prefers-reduced-motion:reduce){.plan.numx,.plan.numx *,.plan.numx *::before,.plan.numx *::after{animation:none!important}.plan.numx{opacity:1;translate:none;scale:none}}
