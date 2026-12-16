@@ -84,6 +84,8 @@ def translate(src, lang, table, keep):
     page = page.replace('<a class="logo" href="/"', f'<a class="logo" href="{HOME[lang]}"')
     # footer link to the B2B page of this language (built by tools/b2b.py)
     page = page.replace('<a href="/reisebueros/">', f'<a href="{B2B[lang]}">')
+    # links to the page with the number plans (built by tools/nummer.py)
+    page = page.replace('href="/esim-mit-nummer/"', f'href="{NUM[lang]}"')
     # language menu: current language plain, the others as links
     menu = "".join(f'<a href="https://sofortnetz.de{HOME[l]}" hreflang="{l}" lang="{l}">{NAMES[l]} ↗</a>' if l != lang else f'<a href="{HOME[l]}" aria-current="page">{NAMES[l]}</a>' for l in ["de"] + LANGS)
     page, n = re.subn(r'<details class="languages"><summary>[^<]*</summary><div>.*?</div></details>',
@@ -91,6 +93,9 @@ def translate(src, lang, table, keep):
     if n != 1:
         sys.exit("language menu not found in index.html")
     return page, sorted(set(missing))
+
+NUM = {"en": "/en/esim-with-number/", "tr": "/tr/numarali-esim/", "sr": "/sr/esim-sa-brojem/",
+       "mk": "/mk/esim-so-broj/", "pl": "/pl/esim-z-numerem/"}
 
 B2B = {"en": "/en/travel-agencies/", "tr": "/tr/seyahat-acenteleri/", "sr": "/sr/turisticke-agencije/",
        "mk": "/mk/turisticki-agencii/", "pl": "/pl/biura-podrozy/"}

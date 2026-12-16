@@ -39,7 +39,7 @@ for(const el of document.querySelectorAll('.filters select'))el.addEventListener
     tasks.push(plans(button.dataset.buy.split('_')[0]).then(list=>{
       const p=list.find(x=>x.slug===button.dataset.buy);
       if(!p || !p.purchasable || !Number.isFinite(p.eur))throw Error('unavailable');
-      price.replaceChildren(document.createTextNode(money(p.eur)+' '));
+      price.replaceChildren(document.createTextNode((price.hasAttribute('data-from')?({de:'ab',en:'from',tr:'başlangıç:',sr:'od',mk:'од',pl:'od'}[SN_LANG]||'ab')+' ':'')+money(p.eur)+' '));
       const small=document.createElement('small');small.textContent=t('once');price.append(small);button.disabled=false;
     }).catch(()=>{price.textContent=t('unavailable');}));
   });
