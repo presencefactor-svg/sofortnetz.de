@@ -1,0 +1,44 @@
+/* Homepage hero, animated version (16.12.2026). Loaded after theme-dark.css. */
+@property --hero-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.announcement{background:linear-gradient(90deg,#0B1A33,#10325A 30%,#0F4C5C 50%,#10325A 70%,#0B1A33);background-size:200% 100%;animation:hero-slide 12s linear infinite}
+header{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+.nav .button.small.dark{border:1px solid transparent;background:linear-gradient(#0F1B33,#0F1B33) padding-box,linear-gradient(90deg,#34D399,#38BDF8) border-box;transition:box-shadow .3s}
+.nav .button.small.dark:hover{box-shadow:0 0 22px rgba(56,189,248,.35)}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;z-index:-1;left:-10%;top:-20%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(56,189,248,.16),transparent);filter:blur(10px);animation:hero-drift 14s ease-in-out infinite alternate;pointer-events:none}
+.hero-copy .eyebrow .dot{position:relative;box-shadow:0 0 0 0 rgba(56,189,248,.6);animation:hero-dot 2.2s ease-out infinite}
+.hero h1 em{background:linear-gradient(90deg,#38BDF8,#34D399 35%,#A7F3D0 50%,#34D399 65%,#38BDF8);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hero-slide 7s linear infinite}
+.hero-actions .button.green{position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(56,189,248,.28)}
+.hero-actions .button.green::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:hero-shine 4s ease-in-out infinite}
+.hero-benefits span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+/* the picture on the right */
+.hero .hero-art{border:1.5px solid transparent;border-radius:24px;background:radial-gradient(60% 50% at 80% 10%,rgba(56,189,248,.22),transparent 70%) padding-box,radial-gradient(50% 45% at 10% 95%,rgba(52,211,153,.18),transparent 70%) padding-box,linear-gradient(160deg,#13263F,#0A1324) padding-box,conic-gradient(from var(--hero-a),rgba(56,189,248,.14),#34D399 10%,#38BDF8 20%,rgba(56,189,248,.14) 32%,rgba(56,189,248,.14)) border-box;animation:hero-spin 9s linear infinite;box-shadow:0 30px 80px rgba(2,8,23,.5)}
+.hero .orbit{border-color:rgba(125,211,252,.22);animation:hero-orbit 40s linear infinite}
+.hero .orbit2{animation-duration:55s;animation-direction:reverse}
+.hero .orbit3{animation-duration:70s}
+.hero .spark{animation:hero-rot 12s linear infinite;text-shadow:0 0 24px rgba(56,189,248,.6)}
+.hero .sim-card{background:linear-gradient(140deg,#1E40AF 0%,#2563EB 45%,#0EA5E9 100%);border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px rgba(2,8,23,.55),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden;animation:hero-float 6s ease-in-out infinite}
+.hero .sim-card::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-60%);animation:hero-glare 5s ease-in-out infinite;pointer-events:none}
+.hero .float-tag{animation:hero-bob 5s ease-in-out infinite}
+.hero .mini-card{animation:hero-bob2 6s ease-in-out infinite}
+.hero-flags{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-flags img{position:absolute;width:42px;height:31px;border-radius:7px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.35);animation:hero-flag 7s ease-in-out infinite}
+.hero-flags img:nth-child(1){left:7%;top:24%;animation-delay:0s}
+.hero-flags img:nth-child(2){left:4%;top:56%;animation-delay:-1.4s}
+.hero-flags img:nth-child(3){right:6%;top:42%;animation-delay:-2.8s}
+.hero-flags img:nth-child(4){right:9%;bottom:20%;animation-delay:-4.2s}
+.hero-flags img:nth-child(5){left:42%;bottom:6%;animation-delay:-5.6s}
+@keyframes hero-spin{to{--hero-a:360deg}}
+@keyframes hero-slide{to{background-position:-220% 0}}
+@keyframes hero-drift{to{transform:translate(18%,10%) scale(1.1)}}
+@keyframes hero-dot{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6)}100%{box-shadow:0 0 0 10px rgba(56,189,248,0)}}
+@keyframes hero-shine{0%,60%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+@keyframes hero-orbit{from{transform:rotate(-28deg)}to{transform:rotate(332deg)}}
+@keyframes hero-rot{to{transform:rotate(360deg)}}
+@keyframes hero-float{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(-7deg) translateY(-12px)}}
+@keyframes hero-glare{0%,50%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
+@keyframes hero-bob{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(3deg) translateY(-8px)}}
+@keyframes hero-bob2{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(2deg) translateY(8px)}}
+@keyframes hero-flag{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@media(max-width:700px){.hero-flags img{width:32px;height:24px}}
+@media(prefers-reduced-motion:reduce){.announcement,.hero::before,.hero *,.hero *::before,.hero *::after,.hero .hero-art{animation:none!important}}
