@@ -1,0 +1,47 @@
+'use strict';
+/* Quick-buy widget in the homepage hero (16.12.2026): destination tabs, plan options, live price.
+   The button carries data-buy, so checkout.js opens the normal checkout for the chosen plan. */
+(() => {
+  const box = document.querySelector('.qb');
+  if (!box) return;
+  const lang = (document.documentElement.lang || 'de').slice(0, 2);
+  const locale = { de: 'de-DE', en: 'en-IE', tr: 'tr-TR', sr: 'sr-Latn-RS', mk: 'mk-MK', pl: 'pl-PL' }[lang] || 'de-DE';
+  const money = n => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(n);
+  const amount = box.querySelector('.qb-amount'), cta = box.querySelector('.qb-cta');
+  const cache = new Map();
+  const catalog = region => {
+    if (!window.SOFORTNETZ_API) return Promise.reject(Error('no api'));
+    if (!cache.has(region)) cache.set(region, fetch(window.SOFORTNETZ_API + '/api/catalog?country=' + encodeURIComponent(region))
+      .then(r => { if (!r.ok) throw Error('catalog'); return r.json(); }).then(d => d.plans));
+    return cache.get(region);
+  };
+  let ticket = 0;
+  function select(slug) {
+    cta.dataset.buy = slug;
+    box.querySelectorAll('.qb-opt').forEach(b => b.classList.toggle('on', b.dataset.slug === slug));
+    const mine = ++ticket;
+    amount.classList.add('loading');
+    catalog(slug.split('_')[0]).then(list => {
+      if (mine !== ticket) return;
+      const p = list.find(x => x.slug === slug);
+      amount.textContent = p && p.purchasable && Number.isFinite(p.eur) ? money(p.eur) : '—';
+      cta.disabled = !(p && p.purchasable);
+    }).catch(() => { if (mine === ticket) { amount.textContent = '—'; cta.disabled = false; } })
+      .finally(() => { if (mine === ticket) { amount.classList.remove('loading'); amount.classList.remove('pop'); void amount.offsetWidth; amount.classList.add('pop'); } });
+  }
+  box.addEventListener('click', e => {
+    const tab = e.target.closest('.qb-tab');
+    if (tab) {
+      box.querySelectorAll('.qb-tab').forEach(b => { const on = b === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+      box.querySelectorAll('.qb-panel').forEach(p => { p.hidden = p.dataset.panel !== tab.dataset.tab; });
+      const panel = box.querySelector(`.qb-panel[data-panel="${tab.dataset.tab}"]`);
+      select((panel.querySelector('.qb-opt.on') || panel.querySelector('.qb-opt')).dataset.slug);
+      return;
+    }
+    const opt = e.target.closest('.qb-opt');
+    if (opt) select(opt.dataset.slug);
+  });
+  select(cta.dataset.buy);
+  /* warm the other catalogues so switching tabs is instant */
+  setTimeout(() => ['EU-33', 'BALK-11', 'NUM-4'].forEach(r => catalog(r).catch(() => {})), 1500);
+})();

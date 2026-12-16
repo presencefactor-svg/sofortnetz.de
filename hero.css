@@ -29,6 +29,45 @@ header{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14p
 .hero-benefits li{display:inline-flex;align-items:center;gap:8px}
 .hero-benefits svg{width:18px;height:18px;padding:4px;border-radius:50%;fill:#6EE7B7;background:rgba(52,211,153,.14);box-sizing:content-box}
 @keyframes hero-up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+/* quick-buy widget (16.12.2026) */
+.hero h1{margin-bottom:18px}
+.hero .intro{margin-bottom:0}
+.qb{position:relative;margin-top:26px;max-width:560px;padding:20px 20px 16px;border-radius:22px;border:1.5px solid transparent;background:radial-gradient(80% 60% at 100% 0%,rgba(52,211,153,.12),transparent 60%) padding-box,linear-gradient(160deg,rgba(22,40,68,.92),rgba(11,21,40,.92)) padding-box,conic-gradient(from var(--hero-a),rgba(56,189,248,.18),#34D399 10%,#38BDF8 20%,rgba(56,189,248,.18) 32%,rgba(56,189,248,.18)) border-box;box-shadow:0 30px 70px rgba(2,8,23,.55),0 0 60px rgba(56,189,248,.08);animation:hero-up .8s cubic-bezier(.2,.8,.2,1) .2s both,hero-spin 9s linear infinite}
+.qb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.qb-head b{font-family:Manrope,Arial,sans-serif;font-size:20px;font-weight:800;color:#F8FAFC;letter-spacing:-.02em}
+.qb-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#6EE7B7}
+.qb-live i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:qb-live 1.8s ease-out infinite}
+.qb-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:5px;border-radius:16px;background:rgba(2,8,23,.45);border:1px solid rgba(255,255,255,.08)}
+.qb-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border:0;border-radius:12px;background:transparent;color:#AFC1D9;font:600 11.5px/1.2 inherit;font-family:inherit;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.qb-tab img{width:30px;height:22px;border-radius:5px;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.25);transition:transform .25s}
+.qb-tab:hover{color:#F8FAFC;background:rgba(255,255,255,.05)}
+.qb-tab:hover img{transform:translateY(-2px) scale(1.06)}
+.qb-tab.on{color:#F8FAFC;background:linear-gradient(160deg,rgba(56,189,248,.22),rgba(52,211,153,.16));box-shadow:inset 0 0 0 1px rgba(125,211,252,.45),0 8px 20px rgba(2,8,23,.4)}
+.qb-tab em{position:absolute;top:-7px;right:2px;padding:2px 6px;border-radius:999px;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;color:#06231A;background:linear-gradient(90deg,#34D399,#38BDF8);animation:qb-pulse 2.4s ease-in-out infinite}
+.qb-panel{padding:14px 2px 4px;animation:qb-in .35s ease both}
+.qb-desc{margin:0 0 10px;font-size:13px;color:#9FB5D1}
+.qb-opts{display:flex;flex-wrap:wrap;gap:8px}
+.qb-opt{padding:9px 16px;border-radius:12px;border:1px solid rgba(125,211,252,.25);background:rgba(255,255,255,.04);color:#E2E8F0;font:700 14px/1 inherit;font-family:Manrope,Arial,sans-serif;cursor:pointer;transition:all .2s}
+.qb-opt:hover{border-color:rgba(125,211,252,.6);transform:translateY(-1px)}
+.qb-opt.on{background:#F8FAFC;color:#0A1324;border-color:#F8FAFC;box-shadow:0 6px 18px rgba(248,250,252,.18)}
+.qb-buy{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09)}
+.qb-price{display:flex;flex-direction:column;line-height:1}
+.qb-amount{font-family:Manrope,Arial,sans-serif;font-size:36px;font-weight:800;letter-spacing:-.03em;color:#FACC15;text-shadow:0 0 30px rgba(250,204,21,.25);transition:opacity .2s}
+.qb-amount.loading{opacity:.45}
+.qb-amount.pop{animation:qb-pop .4s cubic-bezier(.2,1.4,.4,1)}
+.qb-price small{margin-top:6px;font-size:12px;color:#9FB5D1}
+.qb-cta{position:relative;overflow:hidden;flex:none;padding:16px 26px!important;font-size:16px!important;border-radius:14px!important;background:linear-gradient(90deg,#10B981,#0EA5E9,#2563EB)!important;background-size:200% 100%!important;box-shadow:0 14px 34px rgba(14,165,233,.4);animation:hero-slide 6s linear infinite,qb-glow 2.6s ease-in-out infinite}
+.qb-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:hero-shine 3.5s ease-in-out infinite}
+.qb-cta:hover{transform:translateY(-2px)}
+.qb-trust{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:#AFC1D9}
+.qb-trust li{display:inline-flex;align-items:center;gap:6px}
+.qb-trust svg{width:14px;height:14px;padding:3px;border-radius:50%;fill:#6EE7B7;background:rgba(52,211,153,.14);box-sizing:content-box}
+@keyframes qb-live{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+@keyframes qb-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes qb-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes qb-pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes qb-glow{0%,100%{box-shadow:0 14px 34px rgba(14,165,233,.35)}50%{box-shadow:0 14px 44px rgba(16,185,129,.55)}}
+@media(max-width:600px){.qb{padding:16px 14px 14px}.qb-tab{font-size:10px;padding:8px 2px 7px}.qb-tab img{width:24px;height:18px}.qb-buy{flex-direction:column;align-items:stretch}.qb-cta{justify-content:center}.qb-amount{font-size:32px}}
 /* the picture on the right */
 .hero .hero-art{border:1.5px solid transparent;border-radius:24px;background:radial-gradient(60% 50% at 80% 10%,rgba(56,189,248,.22),transparent 70%) padding-box,radial-gradient(50% 45% at 10% 95%,rgba(52,211,153,.18),transparent 70%) padding-box,linear-gradient(160deg,#13263F,#0A1324) padding-box,conic-gradient(from var(--hero-a),rgba(56,189,248,.14),#34D399 10%,#38BDF8 20%,rgba(56,189,248,.14) 32%,rgba(56,189,248,.14)) border-box;animation:hero-spin 9s linear infinite;box-shadow:0 30px 80px rgba(2,8,23,.5)}
 .hero .orbit{border-color:rgba(125,211,252,.22);animation:hero-orbit 40s linear infinite}
