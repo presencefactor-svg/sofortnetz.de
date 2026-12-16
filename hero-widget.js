@@ -1,4 +1,27 @@
 'use strict';
+/* Homepage title: one line in capitals, sized to run from the left edge of the quick-buy box to the right edge of the video. */
+(() => {
+  const h = document.querySelector('.hero-title');
+  if (!h) return;
+  const fit = () => {
+    if (innerWidth < 700) { h.style.removeProperty('font-size'); h.style.whiteSpace = 'normal'; return; }
+    h.style.whiteSpace = 'nowrap';
+    const w = h.clientWidth;
+    let size = 100;
+    h.style.setProperty('font-size', size + 'px', 'important');
+    const span = document.createElement('span');
+    span.style.cssText = 'display:inline-block;white-space:nowrap';
+    while (h.firstChild) span.appendChild(h.firstChild);
+    h.appendChild(span);
+    size = Math.floor(size * w / span.getBoundingClientRect().width * 1000) / 1000;
+    h.style.setProperty('font-size', size + 'px', 'important');
+    while (span.firstChild) h.insertBefore(span.firstChild, span);
+    span.remove();
+  };
+  fit();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 100); });
+})();
 /* Quick-buy widget in the homepage hero (16.12.2026): destination tabs, plan options, live price.
    The button carries data-buy, so checkout.js opens the normal checkout for the chosen plan. */
 (() => {
