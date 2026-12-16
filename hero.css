@@ -31,7 +31,7 @@ header{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14p
 .hero-benefits svg{width:18px;height:18px;padding:4px;border-radius:50%;fill:#6EE7B7;background:rgba(52,211,153,.14);box-sizing:content-box}
 @keyframes hero-up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 /* quick-buy widget (16.12.2026) */
-.hero{padding-top:44px!important;align-items:stretch!important;row-gap:42px!important}
+.hero{padding-top:44px!important;padding-bottom:26px!important;align-items:stretch!important;row-gap:42px!important}
 .hero-title{grid-column:1/-1;margin:0!important;font-size:clamp(30px,6.2vw,96px)!important;line-height:.95!important;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;overflow:hidden;animation:hero-up .8s cubic-bezier(.2,.8,.2,1) both}
 .hero-copy{display:flex;flex-direction:column}
 .hero-copy .qb{flex:1;display:flex;flex-direction:column}
