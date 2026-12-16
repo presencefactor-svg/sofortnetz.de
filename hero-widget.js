@@ -95,11 +95,11 @@
     const all = [ours, ...others].filter(Number.isFinite);
     if (!all.length) return;
     const max = Math.max(...all) * 1.08;
-    own.querySelector('.cmp-price').textContent = Number.isFinite(ours) ? money(ours) : '…';
+    const op = own.querySelector('.cmp-price'), ot = Number.isFinite(ours) ? money(ours) : '…'; if (op.textContent !== ot) op.textContent = ot;
     const set = (el, v) => { el.querySelector('.cmp-bar i').style.width = shown && Number.isFinite(v) ? (v / max * 100).toFixed(1) + '%' : '0'; };
     set(own, ours); rows.forEach((r, i) => set(r, others[i]));
     const top = Math.max(...others.filter(Number.isFinite));
-    if (Number.isFinite(ours) && Number.isFinite(top) && top > ours) { save.textContent = '✓ ' + (SAVE[lang] || SAVE.de).replace('{x}', money(top - ours)); save.hidden = false; }
+    if (Number.isFinite(ours) && Number.isFinite(top) && top > ours) { const st = '✓ ' + (SAVE[lang] || SAVE.de).replace('{x}', money(top - ours)); if (save.textContent !== st) save.textContent = st; save.hidden = false; }
   };
   new MutationObserver(draw).observe(sec, { subtree: true, childList: true, characterData: true });
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { shown = true; draw(); o.disconnect(); } }, { threshold: .25 }).observe(list);
