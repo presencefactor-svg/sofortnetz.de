@@ -57,6 +57,14 @@
 .plan.numx.featured{border:1.5px solid transparent}
 .plan.numx.datax.featured{background:radial-gradient(120% 80% at 100% 0%,var(--numx-glow),transparent 55%) padding-box,linear-gradient(160deg,#1A2B45 0%,#0E1A2E 100%) padding-box,conic-gradient(from var(--numx-a),var(--numx-dim),var(--numx-c1) 10%,var(--numx-c2) 20%,var(--numx-dim) 32%,var(--numx-dim)) border-box;box-shadow:0 0 50px rgba(255,206,0,.12)}
 .datax-grid .plan.numx:nth-child(2){animation-delay:-2s}.datax-grid .plan.numx:nth-child(3){animation-delay:-4s}.datax-grid .plan.numx:nth-child(4){animation-delay:-6s}
+.plan.numx.t-yu{--numx-c1:#E63946;--numx-c2:#FCD116;--numx-dim:rgba(230,57,70,.14);--numx-glow:rgba(230,57,70,.10)}
+.datax-also{display:flex;flex-direction:column;gap:7px;margin:-4px 0 14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.datax-also-flags{display:flex;gap:6px}
+.datax-also-flags img{display:block;width:24px;height:17px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.25);animation:datax-pop 4s ease-in-out infinite}
+.datax-also-flags img:nth-child(2){animation-delay:.25s}.datax-also-flags img:nth-child(3){animation-delay:.5s}.datax-also-flags img:nth-child(4){animation-delay:.75s}.datax-also-flags img:nth-child(5){animation-delay:1s}
+.datax-also span:last-child{font-size:12px;line-height:1.45;color:#DCE6FA;font-weight:600}
+@keyframes datax-pop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-4px)}86%{transform:translateY(0)}}
+.balkan-band .plan.numx{backdrop-filter:none}
 @media(max-width:1100px){.datax-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.datax-grid{grid-template-columns:1fr}}
 @media(max-width:1000px){.plan.numx ul{grid-template-columns:1fr}}
