@@ -283,6 +283,21 @@ def numx_card(region, flag, dial, groups, title, duration, items, hint, slug, bt
             f'<div class="price"{" data-from" if price_from else ""}>{loading} <small>{once}</small></div><button class="button {btn}" data-buy="{slug}">{view} <span>↗</span></button></article>')
 
 
+BARS = '<span class="datax-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
+
+
+def datax_card(theme, flag, region, gb, duration, items, slug, featured_badge, loading, once, view):
+    """Card of a data plan (Germany, Europe) in the same style as the number plans."""
+    e = html.escape
+    lis = "".join(f"<li>{e(i)}</li>" for i in items)
+    badge = f'<span class="datax-badge">{e(featured_badge)}</span>' if featured_badge else ""
+    return (f'<article class="plan numx datax t-{theme}{" featured" if featured_badge else ""}">{badge}<img class="numx-bgflag" src="/images/flags/{flag}.svg" alt="" width="220" height="165" loading="lazy" decoding="async">'
+            f'<div class="numx-top"><div class="numx-flag"><img src="/images/flags/{flag}.svg" alt="" width="62" height="46" loading="lazy" decoding="async"></div>'
+            f'<div class="numx-dial"><span class="numx-region">{e(region)}</span>{BARS}</div></div>'
+            f'<h3>{gb} <span>GB</span></h3><p class="duration">{e(duration)}</p><hr><ul>{lis}</ul>'
+            f'<div class="price">{loading} <small>{once}</small></div><button class="button {"green" if featured_badge else "outline"}" data-buy="{slug}">{view} <span>↗</span></button></article>')
+
+
 def card(t, slug, name, minutes, gb, days, uk, featured):
     if uk:
         items = [t["min"].format(n=minutes), t["uk_data"], t["uk_roam"].format(n=gb), t["hotspot"]]
@@ -308,7 +323,7 @@ def page(lang):
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://sofortnetz.de{p}">' for l, p in PATHS.items()) + '<link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/esim-with-number/">'
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in t["faq"]]}, ensure_ascii=False)
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><link rel="stylesheet" href="/numx.css?v=20261216b"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261216-num" defer></script><script src="/checkout.js?v=20261216-num" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><link rel="stylesheet" href="/numx.css?v=20261216c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261216-num" defer></script><script src="/checkout.js?v=20261216-num" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
 <section class="wrap num-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions" style="margin-top:26px"><a class="button green" href="#uk">{t['cta']} <span>↗</span></a></div></div><aside class="num-facts">{facts}</aside></section>
 <section class="section wrap num-group" id="uk"><div class="section-heading"><div><h2><img src="/images/flags/gb.svg" alt="" width="34" height="25">{t['uk_h']}</h2></div></div><div class="numx-grid">{uk}</div></section>
 <section class="section wrap num-group" id="usa"><div class="section-heading"><div><h2><img src="/images/flags/us.svg" alt="" width="34" height="25">{t['us_h']}</h2></div></div><div class="numx-grid">{us}</div></section>
@@ -333,11 +348,20 @@ def home():
                    ["Eigene US-Telefonnummer", "Unbegrenzt telefonieren und SMS in USA, Mexiko und Kanada",
                     "Unbegrenztes Datenvolumen in USA und Mexiko (AT&T 5G)", "25 GB in Kanada", "Startdatum frei wählbar · Hotspot erlaubt"],
                    "Hinweis: Startdatum frühestens 2 Tage nach Kauf.", "NUM-4_US_10", "green", "Preis wird geladen …", "einmalig", "Paket ansehen", True)
+    de = "".join(datax_card("de", "de", "Deutschland", gb, "30 Tage Laufzeit", ["Digitales Datenpaket", "Ohne monatliches Abo", "Installationslink per E-Mail"],
+                            f"DE_{gb}_30", "UNSER TIPP FÜR DEUTSCHLAND" if gb == 20 else "", "Preis wird geladen …", "einmalig", "Paket ansehen") for gb in (5, 10, 20, 50))
+    eu = "".join(datax_card("eu", "eu", "Europa (33 Gebiete)", gb, "30 Tage Laufzeit", ["Gilt in 33 Ländern und Gebieten", "Ohne monatliches Abo", "Installationslink per E-Mail"],
+                            f"EU-33_{gb}_30", "", "Preis wird geladen …", "einmalig", "Paket ansehen") for gb in (3, 5, 10, 20))
+    for sec, cards in (("deutschland", de), ("europa", eu)):
+        src, k = re.subn(r'(id="' + sec + r'".*?)<div class="(?:plans-grid|datax-grid)">.*?</article></div>',
+                         lambda m: m.group(1) + f'<div class="datax-grid">{cards}</div>', src, count=1, flags=re.S)
+        if k != 1:
+            raise SystemExit(sec + " cards not found")
     src, n = HOME_CARDS.subn(lambda m: f'<div class="numx-grid">{uk}{us}</div>', src, count=1)
     if n != 1:
         raise SystemExit("homepage cards not found")
     if "/numx.css" not in src:
-        src = src.replace('<link rel="stylesheet" href="/theme-dark.css', '<link rel="stylesheet" href="/numx.css?v=20261216b"><link rel="stylesheet" href="/theme-dark.css', 1)
+        src = src.replace('<link rel="stylesheet" href="/theme-dark.css', '<link rel="stylesheet" href="/numx.css?v=20261216c"><link rel="stylesheet" href="/theme-dark.css', 1)
     p.write_text(src, encoding="utf-8")
     print("updated index.html (#nummer cards)")
 
