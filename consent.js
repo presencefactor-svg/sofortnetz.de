@@ -148,7 +148,7 @@
   /* Newsletter popup (10 % code) lives in /newsletter.js; it waits until this notice has been answered. */
   if (!window.__snNewsletterLoader) {
     window.__snNewsletterLoader = true;
-    var nl = document.createElement('script'); nl.src = '/newsletter.js?v=20261214'; nl.async = true;
+    var nl = document.createElement('script'); nl.src = '/newsletter.js?v=20261217'; nl.async = true;
     document.head.appendChild(nl);
   }
 })();

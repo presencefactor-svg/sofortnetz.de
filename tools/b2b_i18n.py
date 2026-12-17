@@ -55,7 +55,7 @@ T_MORE = {
        ("eSIM'leri gruba nasıl dağıtırız?","Her kişi için tek tıkla kurulum bağlantısını ve QR kodunu, hangi eSIM'in kime ait olduğunu gösteren bir liste ve iletebileceğiniz bir kurulum kılavuzu alırsınız. Böylece herkes tam olarak kendi eSIM'ini alır."),
        ("Hangi telefonlar uyumlu?","Cihaz eSIM desteklemeli ve operatör kilitli olmamalıdır. <a href=\"/kompatibilitaet/\">Cihaz kontrolümüz</a> 400'den fazla modeli kapsar."),
        ("Yolcular eSIM'lerini nasıl alır?","Ödemeden sonra QR kodu ve kurulum talimatı e-postayla gelir, genellikle birkaç dakika içinde. Kargo gerekmez."),
-       ("Telefon numarası dahil mi?","Hayır. Paketlerimiz yalnızca veri içerir. Aramalar ve mesajlar WhatsApp gibi uygulamalarla yapılır; yolcunun kendi numarası normal SIM kartında ulaşılabilir kalır."),
+       ("Telefon numarası dahil mi?","Paketlerin çoğu yalnızca veri içerir: aramalar ve mesajlar WhatsApp gibi uygulamalarla yapılır, yolcunun kendi numarası normal SIM kartında ulaşılabilir kalır. Birleşik Krallık ve ABD için <a href=\"/tr/numarali-esim/\">yerel telefon numaralı eSIM'ler</a> de var."),
        ("Hangi ülkeler için paket var?","Almanya, Avrupa, Balkanlar ve birçok başka destinasyon için. Fiyatlarıyla güncel liste <a href=\"/tarife/\">Destinasyonlar</a> sayfasında.")],
  ),
  "sr": dict(
@@ -112,7 +112,7 @@ T_MORE = {
        ("Kako delimo eSIM-ove grupi?","Za svaku osobu dobijate link za instalaciju jednim klikom i QR kod, pregled koji eSIM pripada kojoj osobi i uputstvo za instalaciju koje prosleđujete. Tako svako dobija baš svoj eSIM."),
        ("Koji telefoni rade?","Uređaj mora da podržava eSIM i ne sme biti zaključan na operatera. Naša <a href=\"/kompatibilitaet/\">provera uređaja</a> pokriva više od 400 modela."),
        ("Kako putnici dobijaju eSIM?","Posle plaćanja QR kod s uputstvom za instalaciju stiže mejlom, obično za nekoliko minuta. Ništa se ne šalje poštom."),
-       ("Da li je uključen broj telefona?","Ne. Naši paketi su samo za prenos podataka. Pozivi i poruke idu preko aplikacija kao što je WhatsApp, a putnikov broj ostaje dostupan na njegovoj običnoj SIM kartici."),
+       ("Da li je uključen broj telefona?","Većina paketa je samo za prenos podataka: pozivi i poruke idu preko aplikacija kao što je WhatsApp, a putnikov broj ostaje dostupan na njegovoj običnoj SIM kartici. Za Veliku Britaniju i SAD postoje i <a href=\"/sr/esim-sa-brojem/\">eSIM-ovi s lokalnim brojem telefona</a>."),
        ("Za koje zemlje postoje paketi?","Za Nemačku, Evropu, Balkan i mnoge druge destinacije. Aktuelna lista s cenama je na stranici <a href=\"/tarife/\">Destinacije</a>.")],
  ),
  "mk": dict(
@@ -169,7 +169,7 @@ T_MORE = {
        ("Како ги делиме eSIM на групата?","За секое лице добивате линк за инсталација со еден клик и QR-код, преглед кој eSIM на кого му припаѓа и упатство за инсталација што го препраќате. Така секој го добива токму својот eSIM."),
        ("Кои телефони работат?","Уредот мора да поддржува eSIM и да не е заклучен на оператор. Нашата <a href=\"/kompatibilitaet/\">проверка на уреди</a> опфаќа повеќе од 400 модели."),
        ("Како патниците го добиваат eSIM?","По плаќањето, QR-кодот со упатство за инсталација стигнува по е-пошта, обично за неколку минути. Ништо не се испраќа по пошта."),
-       ("Дали е вклучен телефонски број?","Не. Нашите пакети се само за податоци. Повиците и пораките одат преку апликации како WhatsApp, а бројот на патникот останува достапен на неговата обична SIM-картичка."),
+       ("Дали е вклучен телефонски број?","Повеќето пакети се само за податоци: повиците и пораките одат преку апликации како WhatsApp, а бројот на патникот останува достапен на неговата обична SIM-картичка. За Велика Британија и САД има и <a href=\"/mk/esim-so-broj/\">eSIM со локален телефонски број</a>."),
        ("За кои земји има пакети?","За Германија, Европа, Балканот и многу други дестинации. Актуелната листа со цени е на страницата <a href=\"/tarife/\">Дестинации</a>.")],
  ),
  "pl": dict(
@@ -226,7 +226,7 @@ T_MORE = {
        ("Jak rozdać eSIM grupie?","Otrzymujecie dla każdej osoby link do instalacji jednym kliknięciem i kod QR, zestawienie, która eSIM należy do kogo, i instrukcję instalacji do przekazania. Dzięki temu każdy dostaje właśnie swoją eSIM."),
        ("Które telefony działają?","Urządzenie musi obsługiwać eSIM i nie może mieć blokady operatora. Nasze <a href=\"/kompatibilitaet/\">sprawdzanie urządzeń</a> obejmuje ponad 400 modeli."),
        ("Jak podróżni otrzymują eSIM?","Po płatności kod QR z instrukcją instalacji przychodzi e-mailem, zwykle w ciągu kilku minut. Nic nie jest wysyłane pocztą."),
-       ("Czy w pakiecie jest numer telefonu?","Nie. Nasze pakiety obejmują tylko transmisję danych. Połączenia i wiadomości działają przez aplikacje takie jak WhatsApp, a własny numer podróżnego pozostaje dostępny na zwykłej karcie SIM."),
+       ("Czy w pakiecie jest numer telefonu?","Większość pakietów obejmuje tylko transmisję danych: połączenia i wiadomości działają przez aplikacje takie jak WhatsApp, a własny numer podróżnego pozostaje dostępny na zwykłej karcie SIM. Dla Wielkiej Brytanii i USA są też <a href=\"/pl/esim-z-numerem/\">eSIM z lokalnym numerem telefonu</a>."),
        ("Na jakie kraje są pakiety?","Na Niemcy, Europę, Bałkany i wiele innych kierunków. Aktualna lista z cenami jest na stronie <a href=\"/tarife/\">Kierunki</a>.")],
  ),
 }

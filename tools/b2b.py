@@ -17,6 +17,8 @@ CSS = """
 .b2b-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .b2b-hero .page-intro{padding-bottom:30px}
 .b2b-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.b2b-guide{margin:18px 0 0;font-size:14.5px}
+.b2b-guide a{color:#7DD3FC;text-decoration:underline;text-underline-offset:3px}
 .b2b-card{background:linear-gradient(160deg,#162A52,#111C33);border:1px solid #38BDF8;border-radius:20px;padding:30px;box-shadow:0 30px 70px rgba(2,8,23,.5)}
 .b2b-card .eyebrow{margin-bottom:14px}
 .b2b-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -129,7 +131,7 @@ T = {
        ("Wie verteilen wir die eSIMs an die Gruppe?","Ihr bekommt für jede Person einen Link zur Ein-Klick-Installation und den QR-Code, eine Übersicht, welche eSIM zu welcher Person gehört, und eine Installationsanleitung zum Weiterleiten. So gebt ihr jeder Person genau ihre eSIM."),
        ("Welche Handys funktionieren?","Das Gerät muss eSIM unterstützen und darf keine Netzsperre haben. Mit unserem <a href=\"/kompatibilitaet/\">Geräte-Check</a> prüft ihr über 400 Modelle."),
        ("Wie bekommen die Reisenden ihre eSIM?","Nach der Zahlung kommt der QR-Code mit Installationsanleitung per E-Mail, meist innerhalb weniger Minuten. Ein Versand ist nicht nötig."),
-       ("Ist eine Telefonnummer dabei?","Nein. Unsere Pakete sind reine Datentarife. Anrufe und Nachrichten laufen über Apps wie WhatsApp, die eigene Nummer bleibt auf der normalen SIM erreichbar."),
+       ("Ist eine Telefonnummer dabei?","Die meisten Pakete sind reine Datentarife: Anrufe und Nachrichten laufen über Apps wie WhatsApp, die eigene Nummer bleibt auf der normalen SIM erreichbar. Für Großbritannien und die USA gibt es auch <a href=\"/esim-mit-nummer/\">eSIMs mit eigener Telefonnummer</a>."),
        ("Für welche Länder gibt es Pakete?","Für Deutschland, Europa, den Balkan und viele weitere Reiseziele. Die aktuelle Liste mit Preisen findet ihr unter <a href=\"/tarife/\">Reiseziele</a>.")],
  ),
  "en": dict(
@@ -186,7 +188,7 @@ T = {
        ("How do we hand the eSIMs out to the group?","You get a one-click installation link and a QR code for each person, an overview of which eSIM belongs to which person, and installation instructions to pass on. That way each person gets exactly their eSIM."),
        ("Which phones work?","The device must support eSIM and must not be network-locked. Our <a href=\"/kompatibilitaet/\">device check</a> covers more than 400 models."),
        ("How do travellers get their eSIM?","After payment the QR code with installation instructions arrives by email, usually within a few minutes. Nothing is shipped."),
-       ("Is a phone number included?","No. Our plans are data only. Calls and messages work through apps such as WhatsApp, and the traveller's own number stays reachable on their normal SIM."),
+       ("Is a phone number included?","Most plans are data only: calls and messages work through apps such as WhatsApp, and the traveller's own number stays reachable on their normal SIM. For the UK and the USA there are also <a href=\"/en/esim-with-number/\">eSIMs with a local phone number</a>."),
        ("Which countries are covered?","Germany, Europe, the Balkans and many other destinations. The current list with prices is under <a href=\"/tarife/\">Destinations</a>.")],
  ),
 }
@@ -231,7 +233,7 @@ def page(lang):
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}, ensure_ascii=False)
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261213-i18n" defer></script><script src="/b2b.js?v=20261214" defer></script><script type="application/ld+json">{ld}</script><style>{CSS}</style></head><body>{header}<main id="main">
-<section class="wrap b2b-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions"><a class="button green" href="#anfrage">{t['cta1']} <span>↗</span></a><a class="button outline" href="#anfrage" data-interest="test">{t['cta2']}</a></div></div><aside class="b2b-card"><p class="eyebrow">{t['card_eyebrow']}</p><ul>{card}</ul></aside></section>
+<section class="wrap b2b-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions"><a class="button green" href="#anfrage">{t['cta1']} <span>↗</span></a><a class="button outline" href="#anfrage" data-interest="test">{t['cta2']}</a></div><p class="b2b-guide"><a href="{GUIDE_LINK[lang][0]}">{GUIDE_LINK[lang][1]}</a></p></div><aside class="b2b-card"><p class="eyebrow">{t['card_eyebrow']}</p><ul>{card}</ul></aside></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['offers_eyebrow']}</p><h2>{t['offers_h2']}</h2></div></div><div class="b2b-offers">{offers}</div></section>
 <section class="section wrap b2b-group" id="gruppen"><div><p class="eyebrow">{t['grp_eyebrow']}</p><h2>{t['grp_h2']}</h2><div class="b2b-tiers">{tiers}</div><p class="b2b-note">{t['grp_note']}</p><ul class="b2b-valid">{valid}</ul><p class="b2b-note small">{t['valid_x']}</p></div><ol class="b2b-steps">{steps}</ol></section>
 <section class="section wrap"><div class="section-heading"><div><p class="eyebrow">{t['uses_eyebrow']}</p><h2>{t['uses_h2']}</h2></div></div><div class="b2b-uses">{uses}</div></section>
@@ -257,6 +259,149 @@ def page(lang):
 <section class="section wrap faq-section"><div><p class="eyebrow">{t['faq_eyebrow']}</p><h2>{t['faq_h2']}</h2></div><div class="faq-list">{faq}</div></section>
 </main>{footer}<dialog id="purchase"><button class="close" aria-label="×">×</button><div id="purchase-content"></div></dialog></body></html>
 """
+
+
+# ---------------------------------------------------------------------------
+# Free agency guide: download pages (en, sr, mk) -> functions/api/guide.js
+# PDFs are built by tools/agency_guide.py into downloads/.
+GUIDE_PATHS = {"en": "/en/agency-guide/", "sr": "/sr/vodic-za-agencije/", "mk": "/mk/vodic-za-agencii/"}
+GUIDE_FILES = {
+    "en": ("sofortnetz-agency-guide-en.pdf", "sofortnetz-esim-traveller-flyer-en.pdf"),
+    "sr": ("sofortnetz-vodic-za-agencije-sr.pdf", "sofortnetz-esim-letak-za-putnike-sr.pdf"),
+    "mk": ("sofortnetz-vodic-za-agencii-mk.pdf", "sofortnetz-esim-letok-za-patnici-mk.pdf"),
+}
+# link from every B2B page to the guide in its language (de/tr/pl -> English guide)
+GUIDE_LINK = {
+    "de": ("/en/agency-guide/", "Kostenloser Leitfaden für Reisebüros (PDF, Englisch) ↗"),
+    "en": ("/en/agency-guide/", "Free guide for travel agencies (PDF) ↗"),
+    "tr": ("/en/agency-guide/", "Acenteler için ücretsiz rehber (PDF, İngilizce) ↗"),
+    "sr": ("/sr/vodic-za-agencije/", "Besplatan vodič za agencije (PDF) ↗"),
+    "mk": ("/mk/vodic-za-agencii/", "Бесплатен водич за агенции (PDF) ↗"),
+    "pl": ("/en/agency-guide/", "Bezpłatny poradnik dla biur podróży (PDF, po angielsku) ↗"),
+}
+GT = {
+ "en": dict(
+  title="Free guide: eSIM for travel agencies (PDF) | SofortNetz",
+  desc="Free PDF guide for travel agencies and tour operators: what an eSIM is, which phones work, how group orders work and how your agency earns from it. With a leaflet for travellers.",
+  eyebrow="FREE GUIDE FOR TRAVEL AGENCIES",
+  h1="eSIM for your travellers.<br><em>The guide for agencies.</em>",
+  intro="Four pages that explain what an eSIM is, how to offer it to groups and how your agency earns from it – plus a one-page leaflet you can hand to your travellers.",
+  inside_title="What's inside",
+  inside=["What an eSIM is – explained so you can explain it to travellers",
+          "Example: a group of 30 in the Balkans, with prices and your margin",
+          "Which phones work",
+          "How a group order works, step by step",
+          "Timeline for the trip and the questions travellers ask",
+          "Bonus: a leaflet for travellers with space for your agency's name"],
+  form_title="Get the guide", form_intro="Enter your details and download the guide straight away. We'll also email you the links.",
+  f_company="Company *", f_name="Name *", f_email="Email *", f_country="Country *", f_type="Type of business",
+  consent='I agree that SofortNetz stores my details to send me the guide. More in the <a href="/datenschutz">privacy policy</a>. *',
+  news="Send me occasional partner news and offers by email (unsubscribe at any time).",
+  submit="Download the guide",
+  ok_title="Your guide is ready", ok_text="Download it below. We have also emailed you the links.",
+  dl_guide="Guide (PDF)", dl_flyer="Leaflet for travellers (PDF)",
+  more="Want a free test eSIM or group prices? See our offer for travel agencies →",
+ ),
+ "sr": dict(
+  title="Besplatan vodič: eSIM za turističke agencije (PDF) | SofortNetz",
+  desc="Besplatan PDF vodič za turističke agencije i organizatore putovanja: šta je eSIM, koji telefoni rade, kako izgleda grupna narudžba i kako agencija zarađuje. Uz letak za putnike.",
+  eyebrow="BESPLATAN VODIČ ZA TURISTIČKE AGENCIJE",
+  h1="eSIM za vaše putnike.<br><em>Vodič za agencije.</em>",
+  intro="Četiri strane koje objašnjavaju šta je eSIM, kako da ga ponudite grupama i kako vaša agencija na njemu zarađuje – uz letak na jednoj strani koji dajete putnicima.",
+  inside_title="Šta je unutra",
+  inside=["Šta je eSIM – objašnjeno tako da ga lako objasnite putnicima",
+          "Primer: grupa od 30 putnika na Balkanu, s cenama i vašom zaradom",
+          "Koji telefoni rade",
+          "Kako izgleda grupna narudžba, korak po korak",
+          "Vremenski plan za putovanje i pitanja koja putnici postavljaju",
+          "Bonus: letak za putnike s mestom za naziv vaše agencije"],
+  form_title="Preuzmite vodič", form_intro="Unesite podatke i odmah preuzmite vodič. Linkove vam šaljemo i mejlom.",
+  f_company="Firma *", f_name="Ime i prezime *", f_email="E-mail *", f_country="Zemlja *", f_type="Vrsta firme",
+  consent='Saglasan/na sam da SofortNetz čuva moje podatke radi slanja vodiča. Više u <a href="/datenschutz">politici privatnosti</a>. *',
+  news="Želim povremeno da primam partnerske novosti i ponude mejlom (odjava u bilo kom trenutku).",
+  submit="Preuzmite vodič",
+  ok_title="Vaš vodič je spreman", ok_text="Preuzmite ga ispod. Linkove smo vam poslali i mejlom.",
+  dl_guide="Vodič (PDF)", dl_flyer="Letak za putnike (PDF)",
+  more="Želite besplatan probni eSIM ili grupne cene? Pogledajte ponudu za agencije →",
+ ),
+ "mk": dict(
+  title="Бесплатен водич: eSIM за туристички агенции (PDF) | SofortNetz",
+  desc="Бесплатен PDF водич за туристички агенции и организатори на патувања: што е eSIM, кои телефони работат, како изгледа групна нарачка и како агенцијата заработува. Со леток за патниците.",
+  eyebrow="БЕСПЛАТЕН ВОДИЧ ЗА ТУРИСТИЧКИ АГЕНЦИИ",
+  h1="eSIM за вашите патници.<br><em>Водич за агенции.</em>",
+  intro="Четири страници што објаснуваат што е eSIM, како да им го понудите на групите и како вашата агенција заработува од него – со леток на една страница што им го давате на патниците.",
+  inside_title="Што има внатре",
+  inside=["Што е eSIM – објаснето така што лесно ќе им го објасните на патниците",
+          "Пример: група од 30 патници на Балканот, со цени и вашата заработка",
+          "Кои телефони работат",
+          "Како изгледа групна нарачка, чекор по чекор",
+          "Временски план за патувањето и прашања што ги поставуваат патниците",
+          "Бонус: леток за патниците со место за името на вашата агенција"],
+  form_title="Преземете го водичот", form_intro="Внесете ги податоците и веднаш преземете го водичот. Линковите ви ги праќаме и по е-пошта.",
+  f_company="Фирма *", f_name="Име и презиме *", f_email="Е-пошта *", f_country="Земја *", f_type="Вид на фирма",
+  consent='Се согласувам SofortNetz да ги чува моите податоци за да ми го испрати водичот. Повеќе во <a href="/datenschutz">политиката за приватност</a>. *',
+  news="Сакам повремено да добивам партнерски новости и понуди по е-пошта (одјава во секое време).",
+  submit="Преземете го водичот",
+  ok_title="Вашиот водич е подготвен", ok_text="Преземете го подолу. Линковите ви ги испративме и по е-пошта.",
+  dl_guide="Водич (PDF)", dl_flyer="Леток за патниците (PDF)",
+  more="Сакате бесплатен пробен eSIM или групни цени? Погледнете ја понудата за агенции →",
+ ),
+}
+GUIDE_CSS = """
+.g-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:56px;padding-bottom:40px}
+.g-cover{position:relative;justify-self:center;width:min(330px,100%);isolation:isolate}
+.g-cover img{position:relative;z-index:2;width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 40px 80px rgba(2,8,23,.6);transform:rotate(-3deg)}
+.g-cover img.back{position:absolute;inset:0;z-index:1;transform:rotate(6deg) translate(70px,18px);opacity:.9}
+.g-inside{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.g-inside li{position:relative;padding-left:30px;color:#DCE6F2;font-size:15px;line-height:1.55}
+.g-inside li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:rgba(52,211,153,.16);color:#6EE7B7;font-size:12px;display:grid;place-items:center}
+.g-done{display:none;grid-column:1/-1;background:linear-gradient(160deg,#123524,#0D172B);border:1px solid #34D399;border-radius:16px;padding:24px}
+.g-done h3{margin:0 0 6px;font-size:22px}.g-done p{margin:0 0 16px}
+.g-done .b2b-actions{margin-top:0}
+.g-more{margin-top:22px;font-size:14px}.g-more a{color:#7DD3FC;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.g-hero{grid-template-columns:1fr;gap:30px;padding-top:24px;overflow:hidden}.g-cover{width:min(260px,70%);margin-bottom:20px}.g-cover img.back{transform:rotate(6deg) translate(34px,12px)}}
+"""
+
+
+def guide_page(lang):
+    t, b = GT[lang], T[lang]; e = html.escape
+    url = "https://sofortnetz.de" + GUIDE_PATHS[lang]
+    header, footer = chrome(lang)
+    for l, p in GUIDE_PATHS.items():  # language menu: guide pages where they exist
+        header = header.replace(f'href="{PATHS[l]}"', f'href="{p}"')
+    gfile, ffile = GUIDE_FILES[lang]
+    inside = "".join(f"<li>{x}</li>" for x in t["inside"])
+    types = "".join(f"<option>{x}</option>" for x in b["types"])
+    msgs = {"sending": b["sending"], "err": b["err"], "err_fields": b["err_fields"]}
+    alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://sofortnetz.de{p}">' for l, p in GUIDE_PATHS.items()) + '<link rel="alternate" hreflang="x-default" href="https://sofortnetz.de/en/agency-guide/">'
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['title']}</title><meta name="description" content="{e(t['desc'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0A1020"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://sofortnetz.de/images/guide/cover-{lang}.png"><link rel="canonical" href="{url}">{alternates}<link rel="icon" href="/favicon.svg?v=20261109c" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207-flags"><link rel="stylesheet" href="/theme-dark.css?v=20261109c"><script src="/api-config.js?v=20261017" defer></script><script src="/app.js?v=20261213-i18n" defer></script><script src="/guide.js?v=20261217" defer></script><style>{CSS}{GUIDE_CSS}</style></head><body>{header}<main id="main">
+<section class="wrap g-hero"><div class="page-intro"><p class="eyebrow">{t['eyebrow']}</p><h1>{t['h1']}</h1><p>{t['intro']}</p><div class="b2b-actions"><a class="button green" href="#preuzmi">{t['submit']} <span>↓</span></a></div></div>
+<div class="g-cover"><img class="back" src="/images/guide/flyer-{lang}.png" alt="" width="595" height="842"><img src="/images/guide/cover-{lang}.png" alt="{e(t['title'].split(' | ')[0])}" width="595" height="842"></div></section>
+<section class="section wrap b2b-form-wrap" id="preuzmi"><div><p class="eyebrow">PDF</p><h2>{t['inside_title']}</h2><ul class="g-inside">{inside}</ul><p class="g-more"><a href="{PATHS[lang]}">{t['more']}</a></p></div>
+<form class="b2b-form" id="guide-form" novalidate data-msgs='{e(json.dumps(msgs, ensure_ascii=False))}' data-lang="{lang}">
+<p class="full" style="margin:0"><b style="font-size:20px">{t['form_title']}</b><br><span style="font-size:14px;color:#9FB5D1">{t['form_intro']}</span></p>
+<label>{t['f_company']}<input name="company" required maxlength="120" autocomplete="organization"></label>
+<label>{t['f_name']}<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>{t['f_email']}<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label>{t['f_country']}<input name="country" required maxlength="60" autocomplete="country-name"></label>
+<label class="full">{t['f_type']}<select name="type"><option value="">{b['choose']}</option>{types}</select></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="check full"><input type="checkbox" name="consent" required><span>{t['consent']}</span></label>
+<label class="check full"><input type="checkbox" name="news"><span>{t['news']}</span></label>
+<button class="button green" type="submit">{t['submit']} <span>↓</span></button>
+<p class="b2b-status" role="status" aria-live="polite"></p>
+<div class="g-done" id="guide-done"><h3>{t['ok_title']}</h3><p>{t['ok_text']}</p><div class="b2b-actions"><a class="button green" href="/downloads/{gfile}" download>{t['dl_guide']} <span>↓</span></a><a class="button outline" href="/downloads/{ffile}" download>{t['dl_flyer']}</a></div></div>
+</form></section>
+</main>{footer}<dialog id="purchase"><button class="close" aria-label="×">×</button><div id="purchase-content"></div></dialog></body></html>
+"""
+
+
+for lang, path in GUIDE_PATHS.items():
+    out = ROOT / path.strip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(guide_page(lang))
+    print("wrote", out.relative_to(ROOT))
+
 
 for lang, path in PATHS.items():
     out = ROOT / path.strip("/") / "index.html"

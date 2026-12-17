@@ -76,3 +76,8 @@ Tekstovi koje ubacuju `app.js` i `checkout.js` (cijene, kartice, kupovina) prevo
   CSV i izlaz nikad ne idu u ovaj repozitorij (javan je).
 - Footer „Entdecken" ima link na B2B stranicu: njemačke stranice i blog šablon (`tools/templates/*.html`) → `/reisebueros/`,
   jezičke početne → B2B stranica tog jezika (mapa `B2B` u `tools/i18n_home.py`, tekst u `tools/i18n/<jezik>.json`).
+- Besplatan vodič za agencije: PDF-ovi u `downloads/` (vodič + letak za putnike, en/sr/mk) iz `tools/agency_guide.py`
+  (tekstovi `tools/agency_guide_texts.py`, font Fira Sans, Playwright). Slike naslovnica: `images/guide/` (iz PDF-a, pdftoppm).
+  Stranice za preuzimanje `/en/agency-guide/`, `/sr/vodic-za-agencije/`, `/mk/vodic-za-agencii/` gradi `tools/b2b.py`
+  (zajedno s B2B stranicama); forma → `guide.js` → `functions/api/guide.js` (mail s linkovima, obavijest na support@,
+  Brevo lista Partners samo uz kućicu).
