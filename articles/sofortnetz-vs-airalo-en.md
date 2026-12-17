@@ -72,6 +72,8 @@ SofortNetz needs no app and no account: choose a plan, pay, and get your QR code
 
 For most trips with a fixed data allowance, SofortNetz is the cheaper choice – clearly so in this comparison, and with twice the validity. Airalo scores with its app and wider range of unlimited plans, but you pay noticeably more for it.
 
+Need data for Germany? Our [best eSIM for Germany 2026](/blog/best-esim-germany-2026) comparison puts six providers and their 10 GB prices side by side.
+
 Before you buy, check our [compatibility list](/kompatibilitaet/) to make sure your phone supports eSIM.
 
 [Compare plans now →](/tarife/)

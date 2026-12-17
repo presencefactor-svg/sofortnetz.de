@@ -20,6 +20,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = ["en", "tr", "sr", "mk", "pl"]
 NAMES = {"de": "Deutsch", "en": "English", "tr": "Türkçe", "sr": "Srpski", "mk": "Македонски", "pl": "Polski"}
 HOME = {"de": "/", "en": "/en/", "tr": "/tr/", "sr": "/sr/", "mk": "/mk/", "pl": "/pl/"}
+DE_GUIDE = {"en": "/blog/best-esim-germany-2026", "tr": "/blog/almanya-en-iyi-esim-2026", "sr": "/blog/najbolja-esim-nemacka-2026",
+            "mk": "/blog/najdobra-esim-germaniija-2026", "pl": "/blog/najlepsza-esim-niemcy-2026"}
 ATTRS = ("alt", "title", "aria-label", "placeholder")
 WIDGET = re.compile(r"(<!--blog-widget:start-->).*?(<!--blog-widget:end-->)", re.S)
 LETTER = re.compile(r"[A-Za-zÄÖÜäöüß]")
@@ -86,6 +88,8 @@ def translate(src, lang, table, keep):
     page = page.replace('<a href="/reisebueros/">', f'<a href="{B2B[lang]}">')
     # links to the page with the number plans (built by tools/nummer.py)
     page = page.replace('href="/esim-mit-nummer/"', f'href="{NUM[lang]}"')
+    # "best eSIM for Germany" comparison in this page's language (story beste-esim-deutschland)
+    page = page.replace('href="/blog/beste-esim-deutschland-2026"', f'href="{DE_GUIDE[lang]}"')
     # language menu: current language plain, the others as links
     menu = "".join(f'<a href="https://sofortnetz.de{HOME[l]}" hreflang="{l}" lang="{l}">{NAMES[l]} ↗</a>' if l != lang else f'<a href="{HOME[l]}" aria-current="page">{NAMES[l]}</a>' for l in ["de"] + LANGS)
     page, n = re.subn(r'<details class="languages"><summary>[^<]*</summary><div>.*?</div></details>',

@@ -409,9 +409,9 @@ def index_pages(stories):
 
 
 def index_page(chunk, n, total, url, all_items):
-    title = "eSIM Ratgeber & News 2026 – Vergleiche, Reiseziele, Tipps | SofortNetz" + (f" – Seite {n}" if n > 1 else "")
-    description = ("Der SofortNetz Ratgeber: eSIM-Vergleiche mit echten Preisen, Tipps für Reiseziele wie Japan, die USA und die Türkei "
-                   "sowie Anleitungen für Deutschland – auf Deutsch, Englisch und weiteren Sprachen.")
+    title = "eSIM-Vergleich 2026: Welcher Anbieter ist der beste? | SofortNetz" + (f" – Seite {n}" if n > 1 else "")
+    description = ("Welche eSIM ist die beste und sofort nutzbar? Anbieter, Netze und echte Preise im Vergleich für "
+                   "Deutschland, Europa, Japan und die USA – plus Tipps zur Einrichtung.")
     lead_image = chunk[0]["cover"] if chunk else "/images/blog/placeholder.jpg"
     page_url = lambda k: "/blog/" if k == 1 else f"/blog/seite/{k}/"
     extra = ""

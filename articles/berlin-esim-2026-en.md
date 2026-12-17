@@ -22,6 +22,8 @@ An **eSIM for Berlin** is a digital data plan you buy online, install with a QR 
 - **Data only:** there is no German phone number. WhatsApp, FaceTime and similar apps keep working with your usual number.
 - **Validity starts in Germany:** you can buy and install the eSIM days or weeks before you travel.
 
+Travelling beyond Berlin? Our comparison of the [best eSIM for Germany in 2026](/blog/best-esim-germany-2026) shows what 10 GB costs at six providers.
+
 ## How much does an eSIM for Berlin cost?
 
 There is no separate "Berlin-only" eSIM: every eSIM for Berlin is a Germany plan. That works in your favour – the same plan keeps working on a day trip to Potsdam, the Baltic coast or Leipzig.

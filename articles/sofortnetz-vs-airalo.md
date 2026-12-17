@@ -71,6 +71,8 @@ SofortNetz braucht keine App und kein Konto: Du wählst den Tarif, bezahlst und 
 
 Für die meisten Reisen mit festem Datenvolumen ist SofortNetz die günstigere Wahl – in unserem Vergleich deutlich, und mit doppelter Laufzeit. Airalo punktet mit seiner App und mehr Unlimited-Tarifen, verlangt dafür aber spürbar mehr.
 
+Du brauchst Daten für Deutschland? Im Vergleich [Beste eSIM für Deutschland 2026](/blog/beste-esim-deutschland-2026) stehen sechs Anbieter mit ihren Preisen für 10 GB nebeneinander.
+
 Bevor du kaufst: Prüfe in unserer [Kompatibilitätsliste](/kompatibilitaet/), ob dein Smartphone eSIM unterstützt.
 
 [Jetzt Tarife vergleichen →](/tarife/)

@@ -22,6 +22,8 @@ Eine **eSIM für Berlin** ist ein digitaler Datentarif, den du online kaufst, pe
 - **Nur Daten:** Du bekommst keine deutsche Rufnummer. WhatsApp, FaceTime und Co. laufen mit deiner gewohnten Nummer weiter.
 - **Laufzeit startet erst in Deutschland:** Du kannst die eSIM Tage oder Wochen vorher kaufen und installieren.
 
+Du reist nicht nur nach Berlin? Was 10 GB für ganz Deutschland bei sechs Anbietern kosten, steht im Vergleich [Beste eSIM für Deutschland 2026](/blog/beste-esim-deutschland-2026).
+
 ## Was kostet eine eSIM für Berlin?
 
 Eine eigene „Berlin-eSIM“ gibt es technisch nicht: Jede eSIM für Berlin ist ein Deutschland-Tarif. Das ist ein Vorteil – der Tarif läuft auch bei einem Ausflug nach Potsdam, an die Ostsee oder nach Leipzig weiter.
