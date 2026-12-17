@@ -137,3 +137,36 @@ html[lang=sr] .hero-title{--k:16.15}
 html[lang=mk] .hero-title{--k:17.95}
 html[lang=pl] .hero-title{--k:19.5}
 }
+
+/* Full-width backgrounds for the hero and the Deutschland section (17.12.2026).
+   Both used to sit on the plain page background; now each has its own band like the
+   Balkan, Nummer and Europa sections. The band is a pseudo-element under the content. */
+html,body{overflow-x:clip}
+.hero,#deutschland{position:relative;isolation:isolate}
+.hero::after,#deutschland::after{content:"";position:absolute;z-index:-2;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;pointer-events:none}
+
+/* Hero: night sky over the airport (matches the wolf video), teal and blue light,
+   a fading dot grid and two dashed flight routes. */
+.hero::after{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-40 520 C 260 300, 520 250, 760 330' stroke='%2338BDF8' stroke-opacity='.22' stroke-width='1.4' stroke-dasharray='2 9'/%3E%3Cpath d='M820 600 C 1000 360, 1220 260, 1480 250' stroke='%232DD4BF' stroke-opacity='.2' stroke-width='1.4' stroke-dasharray='2 9'/%3E%3C/g%3E%3Cg fill='%237DD3FC'%3E%3Ccircle cx='760' cy='330' r='3' fill-opacity='.45'/%3E%3Ccircle cx='760' cy='330' r='9' fill-opacity='.08'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,
+    radial-gradient(42% 60% at 12% 8%,rgba(45,212,191,.16),transparent 70%),
+    radial-gradient(40% 70% at 82% 58%,rgba(59,130,246,.26),transparent 72%),
+    radial-gradient(60% 50% at 50% 110%,rgba(14,165,233,.12),transparent 70%),
+    radial-gradient(65% 90% at 50% 0%,transparent 35%,#081430 80%),
+    radial-gradient(rgba(148,184,255,.12) 1px,transparent 1.4px) 0 0/24px 24px,
+    linear-gradient(180deg,#060C1C 0%,#081430 55%,#0A1834 100%);
+  border-bottom:1px solid rgba(56,189,248,.14)}
+/* Deutschland: deep graphite blue with the flag colours as soft light and a thin
+   black-red-gold line at the top. */
+#deutschland::after{
+  background:
+    linear-gradient(90deg,#111 0 33.3%,#DD0000 33.3% 66.6%,#FFCC00 66.6%) top/100% 3px no-repeat,
+    radial-gradient(34% 55% at 88% 6%,rgba(255,204,0,.13),transparent 70%),
+    radial-gradient(30% 50% at 4% 96%,rgba(221,0,0,.14),transparent 70%),
+    radial-gradient(50% 60% at 50% 45%,rgba(30,58,138,.22),transparent 75%),
+    repeating-linear-gradient(-58deg,rgba(255,255,255,.018) 0 1px,transparent 1px 28px),
+    linear-gradient(180deg,#0B1123 0%,#0D1530 50%,#0A1020 100%)}
+#deutschland::before{content:"";position:absolute;z-index:-1;right:calc(50% - 50vw);top:0;width:min(46vw,620px);height:100%;pointer-events:none;
+  background:linear-gradient(-58deg,transparent 46%,rgba(255,255,255,.05) 46% 48.5%,rgba(221,0,0,.10) 48.5% 51%,rgba(255,204,0,.10) 51% 53.5%,transparent 53.5%);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
