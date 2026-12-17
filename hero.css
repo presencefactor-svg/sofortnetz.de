@@ -179,4 +179,6 @@ html,body{overflow-x:clip}
 .qb-tab>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .qb-tab::after{content:attr(data-short);font-size:12px;font-weight:700;letter-spacing:.06em}
 .qb-tab em{right:-2px;top:-9px;font-size:8px;padding:1px 5px}
+.qb-opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.qb-opt{min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
 }
