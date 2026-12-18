@@ -70,14 +70,22 @@
       '.sn-sale-paid i{width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}' +
       '.sn-sale-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#AFC1D9;font-size:16px;line-height:1;cursor:pointer}' +
       '.sn-sale-x:hover{background:rgba(255,255,255,.08);color:#fff}' +
-      '@media(max-width:600px){.sn-sale{left:10px;bottom:14px;font-size:12.5px}}' +
+      '@media(max-width:600px){.sn-sale{left:10px;bottom:14px;gap:10px;padding:9px 30px 9px 9px;font-size:12px}.sn-sale-flag{width:36px;height:36px;border-radius:10px}.sn-sale-flag img{width:24px;height:18px}.sn-sale-paid{display:none}}' +
       '@media(prefers-reduced-motion:reduce){.sn-sale{transition:opacity .2s;transform:none}}';
     document.head.appendChild(st);
   }
 
   var box, shown = 0, queue = [];
+  /* On phones the notice would cover the buy button of the quick-buy box, so it waits until that box is off screen. */
+  function coversBuy() {
+    if (innerWidth > 600) return false;
+    var q = document.querySelector('.qb');
+    if (!q) return false;
+    var r = q.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  }
   function blocked() {
-    return !!document.querySelector('.sn-consent, .eb-consent, .nl-overlay, dialog[open], .order-modal[open]');
+    return coversBuy() || !!document.querySelector('.sn-consent, .eb-consent, .nl-overlay, dialog[open], .order-modal[open]');
   }
   function build() {
     css();

@@ -154,7 +154,7 @@
   /* "Customer bought …" notice, bottom left (/sales-toast.js); it also waits for this notice. */
   if (!window.__snSalesLoader) {
     window.__snSalesLoader = true;
-    var st = document.createElement('script'); st.src = '/sales-toast.js?v=20261218b'; st.async = true;
+    var st = document.createElement('script'); st.src = '/sales-toast.js?v=20261218c'; st.async = true;
     document.head.appendChild(st);
   }
 })();
