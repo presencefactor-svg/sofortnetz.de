@@ -76,13 +76,14 @@
   }
 
   var box, shown = 0, queue = [];
-  /* On phones the notice would cover the buy button of the quick-buy box, so it waits until that box is off screen. */
+  /* The notice must not cover the price or buy button of the quick-buy box: it waits while that box reaches into
+     the bottom-left corner where the notice sits (on phones: while the box is on screen at all). */
   function coversBuy() {
-    if (innerWidth > 600) return false;
     var q = document.querySelector('.qb');
     if (!q) return false;
     var r = q.getBoundingClientRect();
-    return r.bottom > 0 && r.top < innerHeight;
+    if (innerWidth <= 600) return r.bottom > 0 && r.top < innerHeight;
+    return r.left < 380 && r.bottom > innerHeight - 130 && r.top < innerHeight;
   }
   function blocked() {
     return coversBuy() || !!document.querySelector('.sn-consent, .eb-consent, .nl-overlay, dialog[open], .order-modal[open]');
