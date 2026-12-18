@@ -131,7 +131,7 @@
     return a;
   }
   function run(sales) {
-    queue = shuffle((sales || []).filter(function (s) { return s && /^[A-Z]{2}$/.test(s.country) && s.amount > 0; }));
+    queue = shuffle((sales || []).filter(function (s) { return s && /^[A-Z]{2}$/.test(s.country) && s.amount > 0 && (s.slug || /\d\s*GB\b/i.test(s.name || '')); }));
     if (queue.length) setTimeout(next, FIRST);
   }
 
