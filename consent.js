@@ -151,4 +151,10 @@
     var nl = document.createElement('script'); nl.src = '/newsletter.js?v=20261217'; nl.async = true;
     document.head.appendChild(nl);
   }
+  /* "Customer bought …" notice, bottom left (/sales-toast.js); it also waits for this notice. */
+  if (!window.__snSalesLoader) {
+    window.__snSalesLoader = true;
+    var st = document.createElement('script'); st.src = '/sales-toast.js?v=20261218'; st.async = true;
+    document.head.appendChild(st);
+  }
 })();
