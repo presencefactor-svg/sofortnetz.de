@@ -21,11 +21,12 @@
     pl: { who: 'Klient', line: function (p, a) { return 'kupił ' + p + ' za ' + a; }, paid: 'Opłacono przez Stripe', close: 'Zamknij', eu: 'Europa', balkan: 'Bałkany', uk: 'numer z Wielkiej Brytanii', us: 'numer z USA' }
   };
   var L = T[lang] || T.de;
+  var LOC = lang === 'sr' ? 'sr-Latn' : lang; /* Serbian page is in Latin script */
   var FLAGS = 'al at au ba be bg ch cy cz de dk ee eu fi fr gb gi gr hu ie is it jp li lt lu lv mk mt nl no pl pt ro se si sk tr us'.split(' ');
   var PNG = { es: 1, hr: 1, me: 1, rs: 1 };
 
   function regionName(cc) {
-    try { return new Intl.DisplayNames([lang], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; }
+    try { return new Intl.DisplayNames([LOC], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; }
   }
   function flagSrc(cc) {
     var c = cc.toLowerCase();
@@ -47,7 +48,7 @@
     return n ? 'eSIM ' + n.replace(/^eSIM\s+/i, '') : 'eSIM';
   }
   function price(s) {
-    try { return new Intl.NumberFormat(lang, { style: 'currency', currency: String(s.currency || 'eur').toUpperCase() }).format(s.amount / 100); }
+    try { return new Intl.NumberFormat(LOC, { style: 'currency', currency: String(s.currency || 'eur').toUpperCase() }).format(s.amount / 100); }
     catch (e) { return (s.amount / 100).toFixed(2) + ' €'; }
   }
 
