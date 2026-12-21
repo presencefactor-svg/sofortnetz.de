@@ -68,3 +68,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 #preisvergleich .comparison-card:not(.our-offer) .compare-label{color:#ACD1EC}
 /* Sections out of view pause their looping animations (app.js sets .sn-off). Saves main-thread work on phones. */
 .sn-off,.sn-off *,.sn-off *::before,.sn-off *::after{animation-play-state:paused!important}
+
+/* Promotional prices (21.12.2026): a PROMO pill on the card, the previous price struck through beside the new one. */
+.plan-head .pill.promo{background:#DD2222;border-color:#DD2222;color:#fff;font-weight:700;letter-spacing:.06em}
+.plan.featured .promo-flag{top:30px}
+.plan:has(.ribbon) .promo-flag{top:30px}
+.plan .promo-flag{position:absolute;top:10px;right:10px;z-index:2;background:#DD2222;color:#fff;font-size:9px;font-weight:700;letter-spacing:.08em;border-radius:4px;padding:3px 7px;line-height:1.4}
+.price .was{font-size:.62em;color:#8A95A5;font-weight:500;text-decoration-thickness:1.5px;margin-right:.18em}
+.checkout-price .was{font-size:.5em;color:#8A95A5;font-weight:500;text-decoration-thickness:1.5px;margin-right:.18em}
+@media(max-width:600px){.plan .pill.promo{display:inline-block}}
