@@ -1,4 +1,4 @@
-/* SofortNetz: cookie consent and Google tag (Analytics).
+/* SofortNetz: cookie consent and Google tag (Analytics + Google Ads conversion measurement, 21.12.2026).
    Nothing is loaded from Google and no analytics cookie is set until the visitor clicks "Akzeptieren"
    (basic consent mode). The choice is kept in localStorage and can be changed any time through the
    "Cookie-Einstellungen" link this script adds to the footer, or any element with data-cookie-settings.
@@ -9,16 +9,22 @@
   window.__snConsent = true;
 
   var TAG_ID = 'GT-WB5Q4FPF';
+  /* Google Ads conversion "Kauf" (purchase). Fill in from Google Ads → Goals → Conversions → the action → Tag setup.
+     Empty = only the GA4 "purchase" event is sent (it can be imported into Google Ads as a conversion). */
+  window.SN_ADS = window.SN_ADS || { id: '', purchaseLabel: '' };
   var KEY = 'sn_consent';
+  /* Version 2 (21.12.2026): the notice also asks for Google Ads measurement. A "granted" saved before that covers
+     Analytics only, so ads stay denied and the notice is shown again once. */
+  var CONSENT_VERSION = 2;
   var ASK_AGAIN_DAYS = { granted: 365, denied: 180 };
 
   var TEXT = {
-    de: { title: 'Cookies & Statistik', body: 'Wir möchten Google Analytics nutzen, um zu verstehen, wie unsere Website genutzt wird, und sie zu verbessern. Dafür werden Cookies gesetzt und Daten an Google übertragen, auch in die USA. Das geschieht nur mit deiner Einwilligung. Du kannst sie jederzeit über „Cookie-Einstellungen“ unten auf der Seite widerrufen.', more: 'Datenschutz', no: 'Ablehnen', yes: 'Akzeptieren', link: 'Cookie-Einstellungen' },
-    en: { title: 'Cookies & statistics', body: 'We would like to use Google Analytics to understand how our website is used and to improve it. This sets cookies and sends data to Google, including to the USA. It only happens with your consent. You can withdraw it at any time via “Cookie settings” at the bottom of the page.', more: 'Privacy policy', no: 'Decline', yes: 'Accept', link: 'Cookie settings' },
-    tr: { title: 'Çerezler ve istatistik', body: 'Web sitemizin nasıl kullanıldığını anlamak ve onu geliştirmek için Google Analytics kullanmak istiyoruz. Bunun için çerezler yerleştirilir ve veriler ABD dahil Google’a aktarılır. Bu yalnızca sizin onayınızla gerçekleşir. Onayınızı sayfanın altındaki “Çerez ayarları” bağlantısından istediğiniz zaman geri alabilirsiniz.', more: 'Gizlilik politikası', no: 'Reddet', yes: 'Kabul et', link: 'Çerez ayarları' },
-    sr: { title: 'Kolačići i statistika', body: 'Želimo da koristimo Google Analytics kako bismo razumeli kako se naš sajt koristi i unapredili ga. Pri tome se postavljaju kolačići i podaci se prenose Google-u, uključujući i u SAD. To se dešava samo uz tvoju saglasnost. Možeš je povući u svakom trenutku preko linka „Podešavanja kolačića“ na dnu stranice.', more: 'Zaštita podataka', no: 'Odbij', yes: 'Prihvati', link: 'Podešavanja kolačića' },
-    mk: { title: 'Колачиња и статистика', body: 'Сакаме да користиме Google Analytics за да разбереме како се користи нашата веб-страница и да ја подобриме. Притоа се поставуваат колачиња и податоците се пренесуваат до Google, вклучително и во САД. Тоа се случува само со твоја согласност. Можеш да ја повлечеш во секое време преку „Поставки за колачиња“ на дното на страницата.', more: 'Заштита на податоци', no: 'Одбиј', yes: 'Прифати', link: 'Поставки за колачиња' },
-    pl: { title: 'Pliki cookie i statystyki', body: 'Chcemy korzystać z Google Analytics, aby rozumieć, jak używana jest nasza strona, i ją ulepszać. W tym celu zapisywane są pliki cookie, a dane trafiają do Google, także do USA. Dzieje się to tylko za Twoją zgodą. Możesz ją w każdej chwili wycofać, klikając „Ustawienia cookie” na dole strony.', more: 'Polityka prywatności', no: 'Odrzuć', yes: 'Akceptuję', link: 'Ustawienia cookie' }
+    de: { title: 'Cookies, Statistik & Werbemessung', body: 'Wir möchten Google Analytics nutzen, um zu verstehen, wie unsere Website genutzt wird, und mit Google Ads messen, ob unsere Anzeigen zu Bestellungen führen. Dafür werden Cookies gesetzt und Daten an Google übertragen, auch in die USA. Das geschieht nur mit deiner Einwilligung. Du kannst sie jederzeit über „Cookie-Einstellungen“ unten auf der Seite widerrufen.', more: 'Datenschutz', no: 'Ablehnen', yes: 'Akzeptieren', link: 'Cookie-Einstellungen' },
+    en: { title: 'Cookies, statistics & ad measurement', body: 'We would like to use Google Analytics to understand how our website is used, and Google Ads to measure whether our ads lead to orders. This sets cookies and sends data to Google, including to the USA. It only happens with your consent. You can withdraw it at any time via “Cookie settings” at the bottom of the page.', more: 'Privacy policy', no: 'Decline', yes: 'Accept', link: 'Cookie settings' },
+    tr: { title: 'Çerezler, istatistik ve reklam ölçümü', body: 'Web sitemizin nasıl kullanıldığını anlamak için Google Analytics’i, reklamlarımızın siparişe dönüşüp dönüşmediğini ölçmek için Google Ads’i kullanmak istiyoruz. Bunun için çerezler yerleştirilir ve veriler ABD dahil Google’a aktarılır. Bu yalnızca sizin onayınızla gerçekleşir. Onayınızı sayfanın altındaki “Çerez ayarları” bağlantısından istediğiniz zaman geri alabilirsiniz.', more: 'Gizlilik politikası', no: 'Reddet', yes: 'Kabul et', link: 'Çerez ayarları' },
+    sr: { title: 'Kolačići, statistika i merenje oglasa', body: 'Želimo da koristimo Google Analytics kako bismo razumeli kako se naš sajt koristi, i Google Ads da izmerimo da li naši oglasi dovode do porudžbina. Pri tome se postavljaju kolačići i podaci se prenose Google-u, uključujući i u SAD. To se dešava samo uz tvoju saglasnost. Možeš je povući u svakom trenutku preko linka „Podešavanja kolačića“ na dnu stranice.', more: 'Zaštita podataka', no: 'Odbij', yes: 'Prihvati', link: 'Podešavanja kolačića' },
+    mk: { title: 'Колачиња, статистика и мерење на огласи', body: 'Сакаме да користиме Google Analytics за да разбереме како се користи нашата веб-страница, и Google Ads за да измериме дали нашите огласи водат до нарачки. Притоа се поставуваат колачиња и податоците се пренесуваат до Google, вклучително и во САД. Тоа се случува само со твоја согласност. Можеш да ја повлечеш во секое време преку „Поставки за колачиња“ на дното на страницата.', more: 'Заштита на податоци', no: 'Одбиј', yes: 'Прифати', link: 'Поставки за колачиња' },
+    pl: { title: 'Pliki cookie, statystyki i pomiar reklam', body: 'Chcemy korzystać z Google Analytics, aby rozumieć, jak używana jest nasza strona, oraz z Google Ads, aby mierzyć, czy nasze reklamy prowadzą do zamówień. W tym celu zapisywane są pliki cookie, a dane trafiają do Google, także do USA. Dzieje się to tylko za Twoją zgodą. Możesz ją w każdej chwili wycofać, klikając „Ustawienia cookie” na dole strony.', more: 'Polityka prywatności', no: 'Odrzuć', yes: 'Akceptuję', link: 'Ustawienia cookie' }
   };
   var lang = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase();
   var t = TEXT[lang] || TEXT.de;
@@ -30,8 +36,9 @@
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
 
   var tagLoaded = false;
-  function loadTag() {
-    gtag('consent', 'update', { analytics_storage: 'granted' });
+  function loadTag(ads) {
+    /* ad_personalization stays denied: no remarketing, only measuring orders that came from an ad. */
+    gtag('consent', 'update', ads ? { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' } : { analytics_storage: 'granted' });
     if (tagLoaded) return;
     tagLoaded = true;
     gtag('js', new Date());
@@ -59,11 +66,12 @@
       var v = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!v || !ASK_AGAIN_DAYS[v.choice]) return null;
       if (Date.now() - v.time > ASK_AGAIN_DAYS[v.choice] * 864e5) return null;
+      if (v.choice === 'granted' && (v.v || 1) < CONSENT_VERSION) return 'granted-v1';
       return v.choice;
     } catch (e) { return null; }
   }
   function save(choice) {
-    try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, time: Date.now() })); } catch (e) { /* private mode: ask again next visit */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, time: Date.now(), v: CONSENT_VERSION })); } catch (e) { /* private mode: ask again next visit */ }
   }
 
   /* ---- banner ---- */
@@ -85,8 +93,8 @@
   function decide(choice) {
     save(choice);
     closeBanner();
-    if (choice === 'granted') { loadTag(); return; }
-    gtag('consent', 'update', { analytics_storage: 'denied' });
+    if (choice === 'granted') { loadTag(true); return; }
+    gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied' });
     removeAnalyticsCookies();
     /* The tag keeps running in an open page once loaded; a reload makes the withdrawal take full effect. */
     if (tagLoaded) location.reload();
@@ -139,7 +147,8 @@
       openBanner();
     });
     var choice = read();
-    if (choice === 'granted') loadTag();
+    if (choice === 'granted') loadTag(true);
+    else if (choice === 'granted-v1') { loadTag(false); openBanner(); }
     else if (!choice) openBanner();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
