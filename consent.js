@@ -11,7 +11,7 @@
   var TAG_ID = 'GT-WB5Q4FPF';
   /* Google Ads conversion "Kauf" (purchase). Fill in from Google Ads → Goals → Conversions → the action → Tag setup.
      Empty = only the GA4 "purchase" event is sent (it can be imported into Google Ads as a conversion). */
-  window.SN_ADS = window.SN_ADS || { id: '', purchaseLabel: '' };
+  window.SN_ADS = window.SN_ADS || { id: 'AW-18648079099', purchaseLabel: 'ZYr8CJLWrtEdEPu1jLxF' };
   var KEY = 'sn_consent';
   /* Version 2 (21.12.2026): the notice also asks for Google Ads measurement. A "granted" saved before that covers
      Analytics only, so ads stay denied and the notice is shown again once. */
@@ -39,13 +39,26 @@
   function loadTag(ads) {
     /* ad_personalization stays denied: no remarketing, only measuring orders that came from an ad. */
     gtag('consent', 'update', ads ? { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' } : { analytics_storage: 'granted' });
-    if (tagLoaded) return;
+    if (tagLoaded) { if (ads) loadAds(); return; }
     tagLoaded = true;
     gtag('js', new Date());
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + TAG_ID;
     document.head.appendChild(s);
+    if (ads) loadAds();
+  }
+  /* Google Ads tag (SOFORT NETZ 413-132-7058): only with consent to ad measurement; no personalised ads. */
+  var adsLoaded = false;
+  function loadAds() {
+    var a = window.SN_ADS;
+    if (adsLoaded || !a || !a.id) return;
+    adsLoaded = true;
+    gtag('config', a.id, { allow_ad_personalization_signals: false });
+    var s2 = document.createElement('script');
+    s2.async = true;
+    s2.src = 'https://www.googletagmanager.com/gtag/js?id=' + a.id;
+    document.head.appendChild(s2);
   }
 
   function removeAnalyticsCookies() {
