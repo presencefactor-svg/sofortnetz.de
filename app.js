@@ -1,6 +1,6 @@
 'use strict';
 /* Cookie consent and the Google tag live in /consent.js, one file for all pages. */
-(function(){if(window.__snConsentLoader)return;window.__snConsentLoader=true;var s=document.createElement('script');s.src='/consent.js?v=20261221b';s.async=true;document.head.appendChild(s);})();
+(function(){if(window.__snConsentLoader)return;window.__snConsentLoader=true;var s=document.createElement('script');s.src='/consent.js?v=20261223';s.async=true;document.head.appendChild(s);})();
 /* Texts written by this script, per page language (<html lang>). German is the default. */
 const SN_LANG=(document.documentElement.lang||'de').slice(0,2).toLowerCase();
 const SN_LOCALE={de:'de-DE',en:'en-IE',tr:'tr-TR',sr:'sr-Latn-RS',mk:'mk-MK',pl:'pl-PL'}[SN_LANG]||'de-DE';

@@ -87,6 +87,45 @@
     try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, time: Date.now(), v: CONSENT_VERSION })); } catch (e) { /* private mode: ask again next visit */ }
   }
 
+  /* ---- Order source (23.12.2026) ----
+     The checkout sends this along with an order, so we can see which page, referring site or campaign link a sale
+     came from: host name of the referring site (never the full address), UTM parameters, partner link, landing page.
+     Without consent only the current page view is used and nothing is stored in the browser. With consent the first
+     page view of the visit is kept in sessionStorage (gone when the tab is closed). */
+  var SRC_KEY = 'sn_src';
+  function pageSource() {
+    var q = null, ref = '', utm = '', click = '', via = '';
+    try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+    try {
+      var h = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
+      if (h && h !== location.hostname && !/(^|\.)(sofortnetz\.de|stripe\.com|paypal\.com)$/.test(h)) ref = h.replace(/^www\./, '').slice(0, 80);
+    } catch (e) { ref = ''; }
+    if (q) {
+      var parts = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(function (k) { return (q.get(k) || '').replace(/\//g, '-').slice(0, 45); });
+      if (parts.join('')) utm = parts.join('/');
+      click = (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 'gclid' : q.get('fbclid') ? 'fbclid' : q.get('ttclid') ? 'ttclid' : q.get('msclkid') ? 'msclkid' : '';
+      via = (q.get('via') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    }
+    return { ref: ref, utm: utm, click: click, via: via, lp: location.pathname.slice(0, 120) };
+  }
+  function keepSource() {
+    try { if (!sessionStorage.getItem(SRC_KEY)) sessionStorage.setItem(SRC_KEY, JSON.stringify(pageSource())); } catch (e) { /* storage blocked */ }
+  }
+  function dropSource() {
+    try { sessionStorage.removeItem(SRC_KEY); } catch (e) { /* storage blocked */ }
+  }
+  window.SN_SRC = function () {
+    var now = pageSource(), first = null, out = { page: location.pathname.slice(0, 120) };
+    try { var c = read(); if (c === 'granted' || c === 'granted-v1') first = JSON.parse(sessionStorage.getItem(SRC_KEY) || 'null'); } catch (e) { first = null; }
+    if (!first || typeof first !== 'object') first = null;
+    /* A campaign or partner link on this very page is newer than the first page view of the visit. */
+    var s = (now.ref || now.utm || now.click || now.via || !first) ? now : first;
+    ['ref', 'utm', 'click', 'via'].forEach(function (k) { if (typeof s[k] === 'string' && s[k]) out[k] = s[k]; });
+    if (first && typeof first.lp === 'string') out.lp = first.lp.slice(0, 120);
+    else if (now.ref || now.utm || now.click || now.via) out.lp = now.lp;
+    return out;
+  };
+
   /* ---- banner ---- */
   var CSS = '.sn-consent{position:fixed;left:16px;bottom:16px;z-index:2147483000;width:calc(100% - 32px);max-width:440px;box-sizing:border-box;padding:22px 22px 20px;background:#111C33;color:#F8FAFC;border:1px solid #2A3E5E;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);font:15px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}' +
     '.sn-consent h2{margin:0 0 8px;font:800 18px/1.25 Figtree,system-ui,sans-serif;letter-spacing:-.01em;color:#F8FAFC}' +
@@ -106,7 +145,8 @@
   function decide(choice) {
     save(choice);
     closeBanner();
-    if (choice === 'granted') { loadTag(true); return; }
+    if (choice === 'granted') { keepSource(); loadTag(true); return; }
+    dropSource();
     gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied' });
     removeAnalyticsCookies();
     /* The tag keeps running in an open page once loaded; a reload makes the withdrawal take full effect. */
@@ -160,8 +200,8 @@
       openBanner();
     });
     var choice = read();
-    if (choice === 'granted') loadTag(true);
-    else if (choice === 'granted-v1') { loadTag(false); openBanner(); }
+    if (choice === 'granted') { keepSource(); loadTag(true); }
+    else if (choice === 'granted-v1') { keepSource(); loadTag(false); openBanner(); }
     else if (!choice) openBanner();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
