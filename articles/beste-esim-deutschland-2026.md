@@ -60,7 +60,7 @@ Du fährst nach Berlin? Unser Ratgeber [eSIM Berlin](/blog/berlin-esim-2026) zei
 
 Eine Prepaid-Karte aus dem Supermarkt oder Shop bringt eine deutsche Rufnummer und oft günstige Gespräche innerhalb Deutschlands. Der Haken für Besucher: In Deutschland muss vor der Freischaltung jeder SIM-Karte die Identität geprüft werden. Das heißt Video-Ident oder ein Besuch im Shop mit Ausweis – und das kann dauern. Für einen kurzen Aufenthalt ist das unpraktisch.
 
-Eine Reise-eSIM überspringt diesen Schritt. Du kaufst sie online vor der Abreise, installierst sie zu Hause und bist online, sobald das Flugzeug landet. Dafür verzichtest du auf die Rufnummer.
+Eine Reise-eSIM überspringt diesen Schritt. Du kaufst sie online vor der Abreise, installierst sie zu Hause und bist online, sobald das Flugzeug landet. Dafür verzichtest du auf die Rufnummer. Wie schnell beide Wege wirklich sind, steht im Ratgeber [eSIM sofort nutzen](/blog/esim-sofort-kaufen).
 
 ## Hat eine eSIM für Deutschland eine Rufnummer?
 

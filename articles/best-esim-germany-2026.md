@@ -66,7 +66,7 @@ A travel eSIM skips that step. You buy it online before you leave, install it at
 
 No – not at SofortNetz, and not with most travel eSIMs. They are data plans. You keep your own SIM in the phone for calls and texts to your usual number, and use the eSIM for mobile data. WhatsApp, Signal, iMessage and FaceTime keep working with your existing number.
 
-If you need a German number, for example for a longer stay, a bank or a landlord, a local prepaid or contract SIM is the right choice.
+If you need a German number, for example for a longer stay, a bank or a landlord, a local prepaid or contract SIM is the right choice. Our guide to a [Germany eSIM with a phone number](/blog/germany-esim-with-phone-number) explains the carriers and the ID check.
 
 ## Networks and coverage
 
