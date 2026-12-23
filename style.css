@@ -77,3 +77,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .price .was{font-size:.62em;color:#8A95A5;font-weight:500;text-decoration-thickness:1.5px;margin-right:.18em}
 .checkout-price .was{font-size:.5em;color:#8A95A5;font-weight:500;text-decoration-thickness:1.5px;margin-right:.18em}
 @media(max-width:600px){.plan .pill.promo{display:inline-block}}
+
+/* Product image in the purchase dialog (Google feed products, 23.12.2026) */
+#purchase-content .plan-image{float:left;width:150px;height:150px;border-radius:14px;margin:0 20px 14px 0}
+#purchase-content .plan-image~.package-details{clear:both}
+@media(max-width:540px){#purchase-content .plan-image{width:104px;height:104px;margin:0 14px 12px 0}}

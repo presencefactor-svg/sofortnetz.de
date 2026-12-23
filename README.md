@@ -81,3 +81,10 @@ Tekstovi koje ubacuju `app.js` i `checkout.js` (cijene, kartice, kupovina) prevo
   Stranice za preuzimanje `/en/agency-guide/`, `/sr/vodic-za-agencije/`, `/mk/vodic-za-agencii/` gradi `tools/b2b.py`
   (zajedno s B2B stranicama); forma → `guide.js` → `functions/api/guide.js` (mail s linkovima, obavijest na support@,
   Brevo lista Partners samo uz kućicu).
+
+## Google feed (Merchant Center)
+
+- `https://sofortnetz.de/api/google-feed.xml` pravi `functions/api/google-feed.xml.js`: izabrani paketi (`PLANS`), njemački, EUR,
+  cijene uživo iz partnerskog feeda. Ako katalog nije dostupan, vraća 503 (Google zadrži zadnju dobru verziju).
+- Novi paket: dodaj slug u `PLANS` i u `FEED` u `checkout.js`, pa `python3 tools/feed_images.py` (slike `images/esim/<slug>.jpg`).
+- Naslov u feedu i u prozoru paketa (`planTitle` u `checkout.js`) mora ostati isti.
