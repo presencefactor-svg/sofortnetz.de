@@ -3,6 +3,7 @@ title: "eSIM sofort kaufen und nutzen: per E-Mail, ohne Ausweis | SofortNetz"
 h1: "eSIM sofort kaufen und nutzen: was in Minuten klappt und was nicht"
 description: "eSIM sofort nutzen: Eine Daten-eSIM kommt in wenigen Minuten per E-Mail, ohne Ausweis. Mit deutscher Nummer brauchst du eine Identitätsprüfung. So geht beides."
 teaser: "Eine Daten-eSIM ist wenige Minuten nach der Zahlung da. Eine Prepaid-eSIM mit deutscher Nummer braucht vorher eine Ausweisprüfung. Der Unterschied und die schnellste Einrichtung."
+faq: true
 lang: de
 date: 2026-12-23
 story: esim-sofort

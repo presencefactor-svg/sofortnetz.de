@@ -3,6 +3,7 @@ title: "Internet in Bosnien und Serbien 2026: Roaming oder eSIM? | SofortNetz"
 h1: "Internet in Bosnien und Serbien 2026: Roaming, SIM-Karte oder eSIM?"
 description: "Bosnien und Serbien gehören nicht zum EU-Roaming. Was Telekom, Vodafone, o2 und 1&1 verlangen, wann eine lokale SIM lohnt und welche eSIM günstiger ist."
 teaser: "Hinter der kroatischen Grenze endet das EU-Roaming. Was Daten in Bosnien und Serbien mit deutschem Vertrag kosten und wann eine eSIM oder lokale SIM die bessere Wahl ist."
+faq: true
 lang: de
 date: 2026-12-23
 story: internet-bosnien-serbien

@@ -168,7 +168,7 @@ def load(path):
 def faq_pairs(content):
     """Question/answer pairs for FAQPage data: every h3 ending in '?' with the paragraphs that follow it."""
     pairs = []
-    for q, body in re.findall(r"<h3[^>]*>(.*?\?)</h3>(.*?)(?=<h[23][ >]|$)", content, re.S):
+    for q, body in re.findall(r"<h3[^>]*>((?:(?!</h3>).)*?\?)</h3>(.*?)(?=<h[23][ >]|$)", content, re.S):
         answer = " ".join(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(x))).strip() for x in re.findall(r"<p>(.*?)</p>", body, re.S))
         if answer:
             pairs.append((html.unescape(re.sub(r"<[^>]+>", "", q)).strip(), answer))

@@ -3,6 +3,7 @@ title: "Germany eSIM with Phone Number: Your Options in 2026 | SofortNetz"
 h1: "Germany eSIM with a phone number: what you can get and what it takes"
 description: "Can you get a Germany eSIM with a phone number? Yes, from German prepaid carriers after an ID check. Who needs a +49 number, and when a data eSIM is enough."
 teaser: "A German +49 number comes from a German carrier and needs an ID check. Most visitors only need data. How to tell which one you are, and how to combine both."
+faq: true
 lang: en
 date: 2026-12-23
 story: germany-esim-phone-number
