@@ -1,11 +1,11 @@
 ---
-title: "Best eSIM for Germany 2026: 6 Providers Compared | SofortNetz"
-h1: "Best eSIM for Germany in 2026: prices, plans and setup"
-description: "Best eSIM for Germany in 2026: what 10 GB costs at six providers, SofortNetz plans from €1.16, networks, setup, and whether you get a German phone number."
+title: "Best eSIM for Germany 2027: 6 Providers Compared | SofortNetz"
+h1: "Best eSIM for Germany in 2027: prices, plans and setup"
+description: "Best eSIM for Germany in 2027: what 10 GB costs at six providers, SofortNetz plans from €1.18, networks, setup, and whether you get a German phone number."
 teaser: "What 10 GB for Germany costs at six providers, which plan fits which trip, and what a travel eSIM can and cannot do."
 lang: en
 date: 2026-06-08
-updated: 2026-12-13
+updated: 2026-12-29
 story: beste-esim-deutschland
 category: vergleich
 ---
@@ -14,22 +14,22 @@ The best eSIM for Germany is the one that gives you enough data for your stay, o
 
 ## The short answer
 
-- **Cheapest 10 GB in our comparison:** SofortNetz at €8.65 for 30 days. The other five providers charge between €10.00 and €16.50 for the same amount.
+- **Cheapest 10 GB in our comparison:** SofortNetz at €8.80 for 30 days. The other five providers charge between €10.00 and €16.50 for the same amount.
 - **Networks:** SofortNetz Germany plans use the O2 and Vodafone networks, with 5G where it is available.
 - **No contract, no ID check:** you pay once, get a QR code by email and install it yourself.
 - **Data only:** a travel eSIM does not come with a German phone number. Calls go through WhatsApp, FaceTime or similar apps.
 
 ## Germany eSIM prices compared: 10 GB for 30 days
 
-We check these prices automatically every morning and show them live on our [homepage](/en/#preisvergleich). This is how they stood on 12 December 2026:
+We check these prices automatically every morning and show them live on our [homepage](/en/#preisvergleich). This is how they stood on 29 December 2026:
 
 | Provider | 10 GB · 30 days | Note |
 |---|---|---|
-| **SofortNetz** | **€8.65** | Price from our plan catalogue, 13 December 2026 |
+| **SofortNetz** | **€8.80** | Price from our plan catalogue, 29 December 2026 |
 | [Ubigi](https://cellulardata.ubigi.com/rates-and-coverage/germany-data-plans/germany-10gb-30-days/?wmc-currency=EUR){: rel="nofollow noopener" target="_blank"} | €10.00 | Direct EUR price |
-| [Nomad](https://www.nomadesim.com/germany-eSIM/10gb-30day){: rel="nofollow noopener" target="_blank"} | €12.93 | Direct EUR price |
-| [Jetpac](https://www.jetpacglobal.com/product-details/germany-esim){: rel="nofollow noopener" target="_blank"} | ≈ €13.32 | $14.50, converted to euros |
-| [Saily](https://saily.com/esim-germany/){: rel="nofollow noopener" target="_blank"} | €15.99 | Last confirmed 10 December 2026 |
+| [Nomad](https://www.nomadesim.com/germany-eSIM/10gb-30day){: rel="nofollow noopener" target="_blank"} | €11.22 | Direct EUR price |
+| [Jetpac](https://www.jetpacglobal.com/product-details/germany-esim){: rel="nofollow noopener" target="_blank"} | ≈ €13.55 | $14.50, converted to euros |
+| [Saily](https://saily.com/esim-germany/){: rel="nofollow noopener" target="_blank"} | €14.99 | Direct EUR price |
 | [Airalo](https://www.airalo.com/germany-esim){: rel="nofollow noopener" target="_blank"} | €16.50 | Direct EUR price |
 
 This is one plan size, not the whole market. Networks, extras such as hotspot or top-ups, and promotions differ between providers, and prices change – check the provider's page before you buy.
@@ -38,15 +38,15 @@ This is one plan size, not the whole market. Networks, extras such as hotspot or
 
 | Data | Validity | Price | Good for |
 |---|---|---|---|
-| 1 GB | 7 days | €1.16 | A stopover or a weekend with mostly Wi-Fi |
-| 3 GB | 15 days | €3.03 | A city break: maps, messages, tickets |
-| 3 GB | 30 days | €3.23 | Light use over a longer stay |
-| 5 GB | 30 days | €4.81 | One to two weeks of normal use |
-| 10 GB | 30 days | €8.65 | Two to four weeks, some video and hotspot |
-| 20 GB | 30 days | €15.36 | Remote work, lots of video calls |
-| 50 GB | 30 days | €34.34 | A month without Wi-Fi at home |
+| 1 GB | 7 days | €1.18 | A stopover or a weekend with mostly Wi-Fi |
+| 3 GB | 15 days | €3.08 | A city break: maps, messages, tickets |
+| 3 GB | 30 days | €3.29 | Light use over a longer stay |
+| 5 GB | 30 days | €4.90 | One to two weeks of normal use |
+| 10 GB | 30 days | €8.80 | Two to four weeks, some video and hotspot |
+| 20 GB | 30 days | €14.99 | Remote work, lots of video calls |
+| 50 GB | 30 days | €29.99 | A month without Wi-Fi at home |
 
-*Prices from our plan catalogue on 13 December 2026. They can move slightly from day to day; the current price is always shown on the [Germany plans page](/esim/deutschland/) and again before you pay. You can pay in euros or US dollars.*
+*Prices from our plan catalogue on 29 December 2026. They can move slightly from day to day; the current price is always shown on the [Germany plans page](/esim/deutschland/) and again before you pay. You can pay in euros or US dollars.*
 
 All of these are prepaid: there is nothing to cancel, and when the data or the validity runs out the plan simply ends.
 

@@ -1,11 +1,11 @@
 ---
-title: "Beste eSIM für Deutschland 2026: 6 Anbieter im Preisvergleich | SofortNetz"
-h1: "Beste eSIM für Deutschland 2026: Preise, Tarife und Einrichtung"
-description: "Beste eSIM für Deutschland 2026: Was 10 GB bei sechs Anbietern kosten, SofortNetz-Tarife ab 1,16 €, Netze, Einrichtung und die Frage nach der Rufnummer."
+title: "Beste eSIM für Deutschland 2027: 6 Anbieter im Preisvergleich | SofortNetz"
+h1: "Beste eSIM für Deutschland 2027: Preise, Tarife und Einrichtung"
+description: "Beste eSIM für Deutschland 2027: Was 10 GB bei sechs Anbietern kosten, SofortNetz-Tarife ab 1,18 €, Netze, Einrichtung und die Frage nach der Rufnummer."
 teaser: "Was 10 GB für Deutschland bei sechs Anbietern kosten, welcher Tarif zu welcher Reise passt und was eine Reise-eSIM kann – und was nicht."
 lang: de
 date: 2026-06-08
-updated: 2026-12-13
+updated: 2026-12-29
 story: beste-esim-deutschland
 category: vergleich
 ---
@@ -14,22 +14,22 @@ Die beste eSIM für Deutschland bringt genug Datenvolumen für deinen Aufenthalt
 
 ## Das Wichtigste in Kürze
 
-- **Günstigste 10 GB im Vergleich:** SofortNetz mit 8,65 € für 30 Tage. Die fünf anderen Anbieter verlangen für dieselbe Menge zwischen 10,00 € und 16,50 €.
+- **Günstigste 10 GB im Vergleich:** SofortNetz mit 8,80 € für 30 Tage. Die fünf anderen Anbieter verlangen für dieselbe Menge zwischen 10,00 € und 16,50 €.
 - **Netze:** Die Deutschland-Tarife von SofortNetz nutzen die Netze von O2 und Vodafone, mit 5G, wo es verfügbar ist.
 - **Kein Vertrag, keine Ausweisprüfung:** Du zahlst einmal, bekommst den QR-Code per E-Mail und installierst die eSIM selbst.
 - **Nur Daten:** Eine Reise-eSIM hat keine deutsche Rufnummer. Telefonieren läuft über WhatsApp, FaceTime und ähnliche Apps.
 
 ## eSIM Deutschland im Preisvergleich: 10 GB für 30 Tage
 
-Diese Preise prüfen wir jeden Morgen automatisch und zeigen sie live auf unserer [Startseite](/#preisvergleich). Stand vom 12. Dezember 2026:
+Diese Preise prüfen wir jeden Morgen automatisch und zeigen sie live auf unserer [Startseite](/#preisvergleich). Stand vom 29. Dezember 2026:
 
 | Anbieter | 10 GB · 30 Tage | Hinweis |
 |---|---|---|
-| **SofortNetz** | **8,65 €** | Preis aus unserem Tarifkatalog, 13. Dezember 2026 |
+| **SofortNetz** | **8,80 €** | Preis aus unserem Tarifkatalog, 29. Dezember 2026 |
 | [Ubigi](https://cellulardata.ubigi.com/rates-and-coverage/germany-data-plans/germany-10gb-30-days/?wmc-currency=EUR){: rel="nofollow noopener" target="_blank"} | 10,00 € | Direkter EUR-Preis |
-| [Nomad](https://www.nomadesim.com/germany-eSIM/10gb-30day){: rel="nofollow noopener" target="_blank"} | 12,93 € | Direkter EUR-Preis |
-| [Jetpac](https://www.jetpacglobal.com/product-details/germany-esim){: rel="nofollow noopener" target="_blank"} | ≈ 13,32 € | 14,50 USD, in Euro umgerechnet |
-| [Saily](https://saily.com/esim-germany/){: rel="nofollow noopener" target="_blank"} | 15,99 € | Zuletzt bestätigt am 10. Dezember 2026 |
+| [Nomad](https://www.nomadesim.com/germany-eSIM/10gb-30day){: rel="nofollow noopener" target="_blank"} | 11,22 € | Direkter EUR-Preis |
+| [Jetpac](https://www.jetpacglobal.com/product-details/germany-esim){: rel="nofollow noopener" target="_blank"} | ≈ 13,55 € | 14,50 USD, in Euro umgerechnet |
+| [Saily](https://saily.com/esim-germany/){: rel="nofollow noopener" target="_blank"} | 14,99 € | Direkter EUR-Preis |
 | [Airalo](https://www.airalo.com/germany-esim){: rel="nofollow noopener" target="_blank"} | 16,50 € | Direkter EUR-Preis |
 
 Das ist eine Tarifgröße, nicht der gesamte Markt. Netze, Extras wie Hotspot oder Aufladen und Aktionen unterscheiden sich, und Preise ändern sich – prüfe vor dem Kauf die Seite des Anbieters.
@@ -38,15 +38,15 @@ Das ist eine Tarifgröße, nicht der gesamte Markt. Netze, Extras wie Hotspot od
 
 | Daten | Laufzeit | Preis | Passt für |
 |---|---|---|---|
-| 1 GB | 7 Tage | 1,16 € | Zwischenstopp oder Wochenende mit viel WLAN |
-| 3 GB | 15 Tage | 3,03 € | Städtereise: Karten, Nachrichten, Tickets |
-| 3 GB | 30 Tage | 3,23 € | Wenig Nutzung über einen längeren Aufenthalt |
-| 5 GB | 30 Tage | 4,81 € | Ein bis zwei Wochen normale Nutzung |
-| 10 GB | 30 Tage | 8,65 € | Zwei bis vier Wochen, etwas Video und Hotspot |
-| 20 GB | 30 Tage | 15,36 € | Remote-Arbeit, viele Videocalls |
-| 50 GB | 30 Tage | 34,34 € | Ein Monat ohne WLAN in der Unterkunft |
+| 1 GB | 7 Tage | 1,18 € | Zwischenstopp oder Wochenende mit viel WLAN |
+| 3 GB | 15 Tage | 3,08 € | Städtereise: Karten, Nachrichten, Tickets |
+| 3 GB | 30 Tage | 3,29 € | Wenig Nutzung über einen längeren Aufenthalt |
+| 5 GB | 30 Tage | 4,90 € | Ein bis zwei Wochen normale Nutzung |
+| 10 GB | 30 Tage | 8,80 € | Zwei bis vier Wochen, etwas Video und Hotspot |
+| 20 GB | 30 Tage | 14,99 € | Remote-Arbeit, viele Videocalls |
+| 50 GB | 30 Tage | 29,99 € | Ein Monat ohne WLAN in der Unterkunft |
 
-*Preise aus unserem Tarifkatalog vom 13. Dezember 2026. Sie können sich von Tag zu Tag leicht ändern; den aktuellen Preis siehst du immer auf der Seite [eSIM Deutschland](/esim/deutschland/) und noch einmal vor der Zahlung.*
+*Preise aus unserem Tarifkatalog vom 29. Dezember 2026. Sie können sich von Tag zu Tag leicht ändern; den aktuellen Preis siehst du immer auf der Seite [eSIM Deutschland](/esim/deutschland/) und noch einmal vor der Zahlung.*
 
 Alle Tarife sind Prepaid: Es gibt nichts zu kündigen. Ist das Datenvolumen verbraucht oder die Laufzeit vorbei, endet der Tarif einfach.
 

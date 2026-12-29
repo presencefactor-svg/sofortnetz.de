@@ -1,10 +1,11 @@
 ---
-title: "Najlepsza eSIM do Niemiec 2026: porównanie cen 6 dostawców | SofortNetz"
-h1: "Najlepsza eSIM do Niemiec w 2026 roku: ceny, pakiety i instalacja"
-description: "Najlepsza eSIM do Niemiec 2026: ile kosztuje 10 GB u sześciu dostawców, pakiety SofortNetz od 1,16 €, sieci, instalacja i kiedy wystarczy roaming z Polski."
+title: "Najlepsza eSIM do Niemiec 2027: porównanie cen 6 dostawców | SofortNetz"
+h1: "Najlepsza eSIM do Niemiec w 2027 roku: ceny, pakiety i instalacja"
+description: "Najlepsza eSIM do Niemiec 2027: ile kosztuje 10 GB u sześciu dostawców, pakiety SofortNetz od 1,18 €, sieci, instalacja i kiedy wystarczy roaming z Polski."
 teaser: "Ile kosztuje 10 GB na Niemcy u sześciu dostawców, który pakiet pasuje do jakiego wyjazdu i kiedy eSIM opłaca się bardziej niż roaming z polskiej karty."
 lang: pl
 date: 2026-12-13
+updated: 2026-12-29
 story: beste-esim-deutschland
 category: vergleich
 ---
@@ -13,7 +14,7 @@ Najlepsza eSIM do Niemiec to taka, która daje wystarczająco dużo danych na ca
 
 ## W skrócie
 
-- **Najtańsze 10 GB w porównaniu:** SofortNetz, 8,65 € za 30 dni. Pięciu pozostałych dostawców bierze za tę samą ilość danych od 10,00 € do 16,50 €.
+- **Najtańsze 10 GB w porównaniu:** SofortNetz, 8,80 € za 30 dni. Pięciu pozostałych dostawców bierze za tę samą ilość danych od 10,00 € do 16,50 €.
 - **Sieci:** pakiety SofortNetz na Niemcy korzystają z sieci O2 i Vodafone, z 5G tam, gdzie jest dostępne.
 - **Bez umowy i bez weryfikacji tożsamości:** płacisz raz, dostajesz kod QR e-mailem i instalujesz eSIM samodzielnie.
 - **Tylko dane:** podróżna eSIM nie ma niemieckiego numeru telefonu. Rozmowy prowadzisz przez WhatsApp, Messenger czy FaceTime.
@@ -30,15 +31,15 @@ Na weekend w Berlinie polska karta zwykle wystarczy. Przy pracy sezonowej, deleg
 
 ## Porównanie cen eSIM na Niemcy: 10 GB na 30 dni
 
-Te ceny sprawdzamy automatycznie każdego ranka i pokazujemy na żywo na naszej [stronie głównej](/pl/#preisvergleich). Stan na 12 grudnia 2026:
+Te ceny sprawdzamy automatycznie każdego ranka i pokazujemy na żywo na naszej [stronie głównej](/pl/#preisvergleich). Stan na 29 grudnia 2026:
 
 | Dostawca | 10 GB · 30 dni | Uwaga |
 |---|---|---|
-| **SofortNetz** | **8,65 €** | Cena z naszego katalogu taryf, 13 grudnia 2026 |
+| **SofortNetz** | **8,80 €** | Cena z naszego katalogu taryf, 29 grudnia 2026 |
 | [Ubigi](https://cellulardata.ubigi.com/rates-and-coverage/germany-data-plans/germany-10gb-30-days/?wmc-currency=EUR){: rel="nofollow noopener" target="_blank"} | 10,00 € | Cena bezpośrednio w EUR |
-| [Nomad](https://www.nomadesim.com/germany-eSIM/10gb-30day){: rel="nofollow noopener" target="_blank"} | 12,93 € | Cena bezpośrednio w EUR |
-| [Jetpac](https://www.jetpacglobal.com/product-details/germany-esim){: rel="nofollow noopener" target="_blank"} | ≈ 13,32 € | 14,50 USD, przeliczone na euro |
-| [Saily](https://saily.com/esim-germany/){: rel="nofollow noopener" target="_blank"} | 15,99 € | Ostatnio potwierdzona 10 grudnia 2026 |
+| [Nomad](https://www.nomadesim.com/germany-eSIM/10gb-30day){: rel="nofollow noopener" target="_blank"} | 11,22 € | Cena bezpośrednio w EUR |
+| [Jetpac](https://www.jetpacglobal.com/product-details/germany-esim){: rel="nofollow noopener" target="_blank"} | ≈ 13,55 € | 14,50 USD, przeliczone na euro |
+| [Saily](https://saily.com/esim-germany/){: rel="nofollow noopener" target="_blank"} | 14,99 € | Cena bezpośrednio w EUR |
 | [Airalo](https://www.airalo.com/germany-esim){: rel="nofollow noopener" target="_blank"} | 16,50 € | Cena bezpośrednio w EUR |
 
 To jeden rozmiar pakietu, a nie cały rynek. Dostawcy różnią się sieciami, dodatkami (hotspot, doładowania) i promocjami, a ceny się zmieniają – przed zakupem sprawdź stronę dostawcy.
@@ -47,15 +48,15 @@ To jeden rozmiar pakietu, a nie cały rynek. Dostawcy różnią się sieciami, d
 
 | Dane | Ważność | Cena | Dla kogo |
 |---|---|---|---|
-| 1 GB | 7 dni | 1,16 € | Przesiadka albo weekend, głównie na Wi-Fi |
-| 3 GB | 15 dni | 3,03 € | Wyjazd do miasta: mapy, wiadomości, bilety |
-| 3 GB | 30 dni | 3,23 € | Niewielkie zużycie przy dłuższym pobycie |
-| 5 GB | 30 dni | 4,81 € | Tydzień lub dwa zwykłego korzystania |
-| 10 GB | 30 dni | 8,65 € | Dwa do czterech tygodni, trochę wideo i hotspot |
-| 20 GB | 30 dni | 15,36 € | Praca zdalna, dużo wideorozmów |
-| 50 GB | 30 dni | 34,34 € | Miesiąc bez Wi-Fi w miejscu zakwaterowania |
+| 1 GB | 7 dni | 1,18 € | Przesiadka albo weekend, głównie na Wi-Fi |
+| 3 GB | 15 dni | 3,08 € | Wyjazd do miasta: mapy, wiadomości, bilety |
+| 3 GB | 30 dni | 3,29 € | Niewielkie zużycie przy dłuższym pobycie |
+| 5 GB | 30 dni | 4,90 € | Tydzień lub dwa zwykłego korzystania |
+| 10 GB | 30 dni | 8,80 € | Dwa do czterech tygodni, trochę wideo i hotspot |
+| 20 GB | 30 dni | 14,99 € | Praca zdalna, dużo wideorozmów |
+| 50 GB | 30 dni | 29,99 € | Miesiąc bez Wi-Fi w miejscu zakwaterowania |
 
-*Ceny z naszego katalogu taryf z 13 grudnia 2026. Mogą się nieznacznie zmieniać z dnia na dzień; aktualną cenę zawsze widzisz na stronie [pakietów na Niemcy](/esim/deutschland/) i jeszcze raz przed płatnością. Płacisz kartą w euro lub dolarach, przeliczeniem na złote zajmuje się Twój bank.*
+*Ceny z naszego katalogu taryf z 29 grudnia 2026. Mogą się nieznacznie zmieniać z dnia na dzień; aktualną cenę zawsze widzisz na stronie [pakietów na Niemcy](/esim/deutschland/) i jeszcze raz przed płatnością. Płacisz kartą w euro lub dolarach, przeliczeniem na złote zajmuje się Twój bank.*
 
 Wszystkie pakiety są przedpłacone: nie ma czego wypowiadać. Gdy skończą się dane albo minie okres ważności, pakiet po prostu wygasa.
 
