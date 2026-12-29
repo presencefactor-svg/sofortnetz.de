@@ -1,6 +1,6 @@
 ---
-title: "Internet in der Schweiz 2026: Roaming-Kosten und eSIM ab 1,18 € | SofortNetz"
-h1: "Internet in der Schweiz 2026: Was Roaming kostet und wie es günstiger geht"
+title: "Internet in der Schweiz 2027: Roaming-Kosten und eSIM ab 1,18 € | SofortNetz"
+h1: "Internet in der Schweiz 2027: Was Roaming kostet und wie es günstiger geht"
 description: "Die Schweiz gehört nicht zum EU-Roaming. Was Telekom, Vodafone, o2 und 1&1 verlangen, die Falle in Grenzgebieten und eSIM-Tarife ab 1,18 € mit Sunrise und Salt."
 teaser: "In der Schweiz endet das EU-Roaming. Wer bei Vodafone, o2 oder 1&1 ist, zahlt pro Tag extra. Was die Anbieter verlangen und was eine eSIM für die Schweiz kostet."
 faq: true
@@ -81,7 +81,7 @@ Alle Tarife: [eSIM Schweiz](/esim/schweiz/).
 
 ## Schweiz und weitere Länder auf einer Reise
 
-Fährst du über Österreich nach Italien oder machst eine Rundreise mit Frankreich, nimm die Europa-eSIM. Sie gilt in 33 Ländern, auch in der Schweiz und in Liechtenstein. 10 GB kosten 12,05 €, 20 GB derzeit 20,00 €. Mehr dazu: [eSIM Europa](/blog/esim-europa-2026).
+Fährst du über Österreich nach Italien oder machst eine Rundreise mit Frankreich, nimm die Europa-eSIM. Sie gilt in 33 Ländern, auch in der Schweiz und in Liechtenstein. 10 GB kosten 12,05 €, 20 GB derzeit 20,00 €. Mehr dazu: [eSIM Europa](/blog/esim-europa).
 
 ## Oder eine Schweizer Prepaid-Karte?
 

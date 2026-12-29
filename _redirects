@@ -2,3 +2,6 @@
 /worldwide.htm      /tarife/            301
 /worldwide.html     /tarife/            301
 /compatibility.html /kompatibilitaet/   301
+
+# Renamed 29.12.2026 before indexing: no year in blog URLs, the year stays in the title.
+/blog/esim-europa-2026 /blog/esim-europa 301

@@ -1,6 +1,6 @@
 ---
-title: "eSIM Europa 2026: 33 Länder, Preise ab 1,32 € | SofortNetz"
-h1: "eSIM Europa 2026: Ein Datenpaket für 33 Länder"
+title: "eSIM Europa 2027: 33 Länder, Preise ab 1,32 € | SofortNetz"
+h1: "eSIM Europa 2027: Ein Datenpaket für 33 Länder"
 description: "Eine eSIM für 33 Länder: alle EU-Staaten plus Schweiz, Großbritannien und Norwegen. Länderliste mit Netzen, Preise ab 1,32 € und wann du sie wirklich brauchst."
 teaser: "Eine eSIM für die ganze EU, die Schweiz und Großbritannien: welche Länder drin sind, was sie kostet und wann du mit deutschem Vertrag gar keine brauchst."
 faq: true
