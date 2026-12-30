@@ -139,8 +139,16 @@
     '@media(max-width:520px){.sn-consent{left:10px;bottom:10px;width:calc(100% - 20px);padding:18px}}';
   var banner = null;
 
+  /* The homepages carry the notice in their HTML (tools/i18n_home.py), so it is part of the first paint on a phone.
+     A small script in their <head> sets the class "sn-ask" when it has to be shown; same rule as read() below. */
+  function dropStatic() {
+    document.documentElement.classList.remove('sn-ask');
+    var el = document.querySelector('.sn-consent[data-static]');
+    if (el) el.remove();
+  }
   function closeBanner() {
     if (banner) { banner.remove(); banner = null; }
+    dropStatic();
   }
   function decide(choice) {
     save(choice);
@@ -154,6 +162,14 @@
   }
   function openBanner() {
     if (banner) return;
+    var ready = document.querySelector('.sn-consent[data-static]');
+    if (ready && document.documentElement.classList.contains('sn-ask')) {
+      banner = ready;
+      ready.querySelector('[data-consent="no"]').addEventListener('click', function () { decide('denied'); });
+      ready.querySelector('[data-consent="yes"]').addEventListener('click', function () { decide('granted'); });
+      return;
+    }
+    dropStatic();
     if (!document.getElementById('sn-consent-css')) {
       var st = document.createElement('style');
       st.id = 'sn-consent-css';
@@ -207,16 +223,16 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  /* Newsletter popup (10 % code) lives in /newsletter.js; it waits until this notice has been answered. */
-  if (!window.__snNewsletterLoader) {
-    window.__snNewsletterLoader = true;
-    var nl = document.createElement('script'); nl.src = '/newsletter.js?v=20261217'; nl.async = true;
-    document.head.appendChild(nl);
+  /* Extras that wait until this notice has been answered; loaded after the page itself so they do not slow it down.
+     /newsletter.js = newsletter popup (10 % code), /sales-toast.js = "Customer bought …" notice, bottom left. */
+  function loadExtras() {
+    [['__snNewsletterLoader', '/newsletter.js?v=20261217'], ['__snSalesLoader', '/sales-toast.js?v=20261218e']].forEach(function (x) {
+      if (window[x[0]]) return;
+      window[x[0]] = true;
+      var s = document.createElement('script'); s.src = x[1]; s.async = true;
+      document.head.appendChild(s);
+    });
   }
-  /* "Customer bought …" notice, bottom left (/sales-toast.js); it also waits for this notice. */
-  if (!window.__snSalesLoader) {
-    window.__snSalesLoader = true;
-    var st = document.createElement('script'); st.src = '/sales-toast.js?v=20261218e'; st.async = true;
-    document.head.appendChild(st);
-  }
+  if (document.readyState === 'complete') loadExtras();
+  else window.addEventListener('load', loadExtras);
 })();

@@ -1,6 +1,6 @@
 'use strict';
 /* Cookie consent and the Google tag live in /consent.js, one file for all pages. */
-(function(){if(window.__snConsentLoader)return;window.__snConsentLoader=true;var s=document.createElement('script');s.src='/consent.js?v=20261223';s.async=true;document.head.appendChild(s);})();
+(function(){if(window.__snConsentLoader)return;window.__snConsentLoader=true;/* The homepages load it themselves in <head>: the notice is the largest text on a phone (LCP). */if(window.__snConsent||document.querySelector('script[src^="/consent.js"]'))return;var s=document.createElement('script');s.src='/consent.js?v=20261230';s.async=true;document.head.appendChild(s);})();
 /* Texts written by this script, per page language (<html lang>). German is the default. */
 const SN_LANG=(document.documentElement.lang||'de').slice(0,2).toLowerCase();
 const SN_LOCALE={de:'de-DE',en:'en-IE',tr:'tr-TR',sr:'sr-Latn-RS',mk:'mk-MK',pl:'pl-PL'}[SN_LANG]||'de-DE';
@@ -67,8 +67,6 @@ for(const el of document.querySelectorAll('.filters select'))el.addEventListener
   });
   const heroes=[...document.querySelectorAll('.sim-bottom b')];
   if(heroes.length)tasks.push(plans('DE').then(list=>{const p=list.find(x=>x.slug==='DE_20_30');heroes.forEach(h=>h.textContent=p&&p.purchasable?money(p.eur):t('seeTariffs'));}).catch(()=>{heroes.forEach(h=>h.textContent=t('seeTariffs'));}));
-  /* Hero video: paused for visitors who ask for less motion. */
-  const hv=document.querySelector('.hero-video');if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();}
   await Promise.allSettled(tasks);
 })();
 
@@ -105,3 +103,10 @@ for(const el of document.querySelectorAll('.filters select'))el.addEventListener
    (--numx-a, --hero-a) are repainted on the main thread on every frame, also far below the fold. */
 (()=>{if(!('IntersectionObserver'in window))return;const els=[...document.querySelectorAll('.announcement,main>section,main>div,main section section,footer')];if(!els.length)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('sn-off',!e.isIntersecting)),{rootMargin:'300px 0px'});els.forEach(el=>io.observe(el));})();
+
+/* Hero video (30.12.2026): downloaded and played only once it is on screen; on phones it sits below the
+   first screen, where only the poster is needed. Not played for visitors who ask for less motion. */
+(()=>{const v=document.querySelector('.hero-video');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const play=()=>{const r=v.play();if(r)r.catch(()=>{});};
+if(!('IntersectionObserver'in window)){play();return;}
+new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)play();else v.pause();},{threshold:.4}).observe(v);})();
